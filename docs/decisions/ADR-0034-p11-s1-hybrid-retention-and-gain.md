@@ -1,442 +1,654 @@
 # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expandable, sparsely read memory retain and gain capabilities better than adapters, dense training or plain look-up?
 
-**Status: DRAFT — NOT APPROVED. Draft 1, not reviewed. Nothing in this document authorises implementation, a download, a package install, a model load, a run or a decision.**
+**Status: DRAFT — NOT APPROVED. Draft 2. Draft 1 (commit `30214b5c`) was reviewed once (Review 1: APPROVABLE AFTER FIXES, 6 blocking and 18 required defects); this draft applies that review and has not been reviewed again. Nothing in this document authorises a download, a package install, a model load, a run or a decision.**
 
-- Date: 2026-11-23 (Panama time). Drafted by the `arbor-lead` subagent (Claude Fable 5.2, `claude-fable-5-2`, from session metadata) on the scientific lead's brief. No task was delegated for this draft: no implementer, auditor or clerk ran. The drafter read records only, on branch `claude/p11-s1-spec` cut from `origin/main` at `b6a73837`. It ran no model, no test, no download and no heavy computation.
+- Date: 2026-11-23 (Panama time). Drafts 1 and 2 by the `arbor-lead` subagent (Claude Fable 5.2, `claude-fable-5-2`, from session metadata) on the scientific lead's briefs. Review 1 by the `arbor-auditor` subagent (Claude Opus 5.5, `claude-opus-5-5`, as its own header states): `experiments/_scratch/reviews_20261123/REVIEW_ADR0034_1.md` in the consolidation worktree. The drafter delegated nothing, read records only, and ran no model, test, download or heavy computation. Branch `claude/p11-s1-spec`, cut from `origin/main` at `b6a73837`.
 - `SPEC: PENDING ASTRA REVIEW`. `Astra review: NOT_PERFORMED`. Claude review is not Astra review.
-- ArborLM is unproven research. This document claims no result. P1 to P10-I, M0 (ADR-0033) and ADR-0032, with their thresholds, labels, records and rulings, stand exactly as recorded. No existing file is edited.
-- Marks used: **[V-n1]** a figure taken from `docs/reviews/adr-0032-model-level-2026-11-20/LITERATURE_NOTE_1.md` through ADR-0033, not re-read at its source; **[D] UNVERIFIED** from the drafter's memory; **[E]** an estimate. None is a fact of this specification until re-read or measured.
-- **[KNOWN].** No pretrained model has been loaded, trained or scored in this project's model-level work. No rule below was written after seeing a score of any arm.
+- ArborLM is unproven research. This document claims no result. P1 to P10-I, M0 (ADR-0033) and ADR-0032, with their thresholds, labels, records and rulings, stand exactly as recorded. No existing ADR, code, config or result is edited.
+- Marks: **[V-n1]** a figure from `docs/reviews/adr-0032-model-level-2026-11-20/LITERATURE_NOTE_1.md` through ADR-0033, not re-read at its source; **[D] UNVERIFIED** from the drafter's or the reviewer's memory (model dimensions in particular); **[E]** an estimate. None is a fact of this specification until re-read or measured.
+- **[KNOWN].** No pretrained model has been loaded, trained or scored for this study. No rule below was written after seeing a score of any arm.
+- Section 18 maps every defect of Review 1 to the change made.
 
 > **For the human lead.**
-> - **What P11-S1 is.** The first test of your hybrid: one small pretrained Qwen model, kept frozen, with a memory that grows by adding rows and reads only a few of them per token. It is taught two new capabilities one after the other. The same teaching is given to four alternatives: a conventional adapter (LoRA) of the same size, dense training of the same backbone, a larger dense Qwen model, and plain look-up of the stored teaching text. The untouched backbone is the reference for everything.
-> - **Two readings, never averaged.** GAIN: what each system can newly do, on held-out items. RETENTION: what it still can do afterwards, both what the backbone could do before and the capability taught first after the second is taught.
-> - **What it can tell you.** Whether, at this size and on these tasks, the hybrid is ahead of, level with or behind each alternative on each reading. Every outcome has a label fixed in advance, most of them negative or inconclusive (section 9).
-> - **What it cannot tell you.** Anything about parity with the teachers, about efficiency, about storage on SSD, about two teachers, or about scales beyond this one. It runs on development items, never on M0's sealed items.
-> - **What is new and unproven in it.** The memory has never been attached to a pretrained token-level model. Addresses learned from natural text have never been shown to work: every earlier addressing result used synthetic records with the answer position given, and the P10-I-S2 store used addresses supplied by rule. A failure of addressing is a likely outcome and has its own label.
-> - **Cost (ESTIMATE, nothing measured).** No download beyond the model set you choose for M0; P11-S1 needs three of its models (about 19.3 GB in set B). Registered run: about 46 to 176 hours of machine time at the full design, about 25 to 94 at the reduced design that the code falls back to on a cost projection. Before the freeze: about 21 to 60 hours (teaching material, calibration, rehearsals). Uncertain by a factor of about three.
-> - **It cannot be frozen before M0 delivers** (section 11). M0 stands at an engineering stop today. What can be built now, without M0, is listed in section 11.2.
-> - **Yours alone:** the twelve decisions of section 16.
+> - **What P11-S1 is.** The first test of your hybrid: one small pretrained Qwen model, kept frozen, with a memory that grows by adding blocks of rows and reads eight rows per block at each token. It is taught two new capabilities, one after the other. The same teaching goes to the alternatives: conventional adapters (LoRA) of the same size with a learned selector, dense training of the same backbone, plain look-up of the stored teaching text and, if the time allows, a larger dense Qwen model. The untouched backbone is the reference.
+> - **Two readings, never averaged.** GAIN: what each system can newly do, on held-out items. RETENTION: what it still can do afterwards, both what the backbone could already do and the capability taught first.
+> - **What changed since draft 1, in one paragraph.** The size was cut to fit 6 days. Draft 1's design does not fit: on the reviewer's central figures it needs about 180 hours for the run. The design expected to fit now has **one teaching order (drawn by a registered seed), five training seeds, three trained arms (hybrid, adapters, dense training) plus look-up**; the larger dense model is then **NOT TESTED (COST)**, the second order is not run, and the backbone's retention is gated on four evaluations and only monitored on two more (section 13). Central estimate for that run: about 46 hours; the rule admits it up to about 59 projected hours.
+> - **What it cannot tell you.** Anything about parity with the teachers, efficiency, SSD, two teachers, or other sizes. It runs on development items, never on M0's sealed items.
+> - **What is new and unproven in it.** The memory has never been attached to a pretrained token-level model, and addresses learned from natural text have never been shown to work. A cheap pilot on calibration items stops the study before the registered run if the hybrid cannot learn invented facts at all (section 8.3).
+> - **Statistics, plainly.** Under M0's approved rule (a lineage is a cluster) and the 5 to 7 lineages per part that M0's audit found, the private evaluations cannot be powered at any size and most lines would read INCONCLUSIVE. Either M0 is repaired to hundreds of lineages, as its own design requires, or you allow lineages to be fixed strata (ADR-0033 choice 19). Both power statements are in section 9.5. The draft assumes neither.
+> - **Cost (ESTIMATE, nothing measured).** No download beyond the M0 model set; P11-S1 needs 19.3 GB of set B. Registered run, expected design: about 46 hours central (1.9 days), range about 20 to 110. Before the freeze: about 32 hours central (1.3 days), range 16 to 90, capped at 72 hours (3 days).
+> - **It cannot be frozen before M0 delivers** (section 12.1). Implementation on a toy model can start now (section 12.2).
+> - **Yours alone:** the sixteen decisions of section 17.
 
 ## 1. Question, readings, verdict lines and non-claims
 
 **Direction (the human lead, 2026-11-23, verbatim).** "my preference for ArborML is not flat versus dense. It's a hybrid: a capable dense pretrained backbone, complemented by an expandable trainable memory system that retrieves only what is needed. The unresolved scientific question is whether that combination can retain and gain capabilities better than simply training a larger dense network or using conventional adapters."
 
-**Question.** One pretrained student S₀ is taught capability 1, then capability 2, in both orders. On held-out items, scored with M0's harness:
+**Question.** One pretrained student S₀ is taught one capability, then a second. On held-out items, scored with M0's harness:
 
 1. **GAIN.** Does each system acquire each taught capability, and is the hybrid ahead of, level with or behind each alternative right after the capability is taught?
 2. **RETENTION.** After the second capability is taught, does each system keep (a) the capability taught first and (b) what S₀ could already do on evaluations that were never taught? Is the hybrid's retention better than, level with or worse than each alternative's?
 
-The two readings are computed separately for every arm and every comparison. No number, label or table combines a gain with a retention figure, and no average is taken over capabilities, evaluations, parts or orders for any label.
+The two readings are computed separately for every arm and comparison. **Every reading is computed per teaching order and never pooled over orders.** No number or label combines a gain with a retention figure, and no average is taken over capabilities, evaluations, parts or orders for any label.
 
-**Four verdict lines, one per alternative**, each a label from the closed table of section 9: hybrid against the adapter (line A); against dense training of the same backbone (line D1); against the larger dense model (line D2); against plain look-up (line R). A fifth line states the hybrid's own readings against the untouched backbone. A study-level summary follows by a fixed rule.
+**Verdict lines, one per alternative**, each a label from the closed table of section 10: hybrid against the adapters (line A); against dense training of the same backbone (line D1); against the larger dense model (line D2); against plain look-up (line R). Line H states the hybrid's own readings. A study summary follows by a fixed rule.
 
-**Standing of the evidence.** Model-level in kind (a pretrained model, task evaluations) and limited in scope: the comparisons are with conventional adaptation of the same student and with one larger model of its family, on development items. Every label, table and summary carries directly above it the fixed line:
+**Standing of the evidence.** Model-level in kind (a pretrained model, task evaluations) and limited in scope. Every label, table and summary carries directly above it:
 
 > "P11-S1: one small pretrained student, two taught capabilities, development items only; comparison with conventional adaptation, not with the teachers; capability parity with the reference models is untested; no efficiency claim."
 
 **Non-claims, whatever the outcome.**
 
-- Not parity. None of ADR-0032's labels (PARITY, NO HARM, RETENTION HOLDS, MATCHES CONVENTIONAL ADAPTATION, the section 7 labels) is printed. P11-S1 uses its own labels.
-- Not efficiency. Rows read per token, parameters, bytes and seconds are recorded as cost and budget records. Logical counts support no efficiency statement, and measured seconds on a shared machine support no throughput claim.
-- Not two-teacher transfer. One teacher supplies material; the second teacher, complementarity and composition are outside this study.
-- Not scale. One backbone size, one memory size per step, two capabilities.
-- Not code writing. If the taught procedure is C1, it is called code tracing.
-- Not a property of memories in general. The hybrid here is one design (section 4).
-- No outcome is reported as an achievement. A favourable label is a statement about these arms on these items at these sizes.
+- Not parity. None of ADR-0032's labels is printed. P11-S1 has its own.
+- Not efficiency. Rows read, parameters, bytes and seconds are budget and cost records. Logical counts support no efficiency statement; seconds on a shared machine support no throughput claim.
+- Not two-teacher transfer; not scale; not code writing (C1 is code tracing).
+- Not a verdict on memories in general, nor on the hybrid idea in general. The hybrid here is one plain design (section 4.2), given no more design effort than its alternatives. A negative label speaks about this design.
+- No outcome is reported as an achievement.
 
 ## 2. What binds this specification, and how P11-S1 stands beside the M ladder
 
-- ADR-0032, section E2: the two levels of evidence, the margin rule, the power rule, the label structure, the order of the M ladder. The human lead reviews them today and may overrule them.
-- His standing words: capability parity is mandatory and comes before efficiency; predictive loss on a small frozen backbone is component evidence only; no average may hide a regression; frozen experiments are not modified and no unproven capability is assumed.
-- ADR-0033 (M0): the harness, the one-system rule, the splits and seals, the generators.
+- ADR-0032 section E2: the two levels of evidence, the margin rule, the power rule, the label structure, the order of the M ladder. Its retention rule is followed: retention is read "in every registered order", and with fewer than all orders "a registered subset is drawn by a registered seed before any score" and "the verdict is the conjunction over the orders run".
+- ADR-0033 (M0) as approved: the harness, the one-system rule, the splits and seals, the generators, and **the cluster is the lineage**.
+- The human lead's standing words: parity is mandatory and precedes efficiency; no average may hide a regression; frozen experiments are not modified and no unproven capability is assumed.
 
-**The overlap with the M ladder, stated plainly.** P11-S1 covers ground that ADR-0032 gives to rungs M1a (attachment), M1.5 (teaching material), M1b (no harm), M2 (one look-up and one other capability against conventional adaptation) and M3 (retention over a sequence), in one study and against conventional adaptation only. The ladder's order was approved by the lead under the weekend delegation and each rung needs its own specification. P11-S1 does not replace any rung and consumes none of M0's sealed items or reserved development items (section 6.4). Whether it stands beside the ladder under its own labels (recommended) or is declared to be those rungs is decision 1 of section 16.
+**Overlap with the M ladder.** P11-S1 covers ground ADR-0032 gives to rungs M1a, M1.5, M1b, M2 and M3, in one study and against conventional adaptation only. It replaces no rung and consumes none of M0's sealed items or reserved development items. Whether it stands beside the ladder (recommended) or is declared to be those rungs is decision 1.
 
-## 3. Models
+## 3. Models and loader
 
-P11-S1 chooses no model. It uses the set the human lead chooses for M0 (ADR-0033 choice 1) and three of its four models. Figures as ADR-0033 section 4.2 gives them, all [V-n1], all re-read from the repository listing at the pinned revision at M0's stage D0b:
+P11-S1 chooses no model. It uses the set the human lead chooses for M0 (ADR-0033 choice 1). Figures as ADR-0033 section 4.2 gives them [V-n1]:
 
-| Role in P11-S1 | Set B | Set A |
+| Role | Set B | Set A |
 |---|---|---|
 | Student S₀ (arms 0, H, A, D1, R) | `Qwen/Qwen2.5-0.5B-Instruct`, 494,032,768 parameters, 0.99 GB | `Qwen/Qwen3-0.6B`, 751,632,384, 1.50 GB |
 | Larger dense model (arm D2): M0's sibling | `Qwen/Qwen2.5-1.5B-Instruct`, 1,543,714,304, 3.09 GB | `Qwen/Qwen3-1.7B`, 2,031,739,904, 4.06 GB |
-| Teacher, source of teaching material for the procedure | `Qwen/Qwen2.5-7B-Instruct`, 7,615,616,512, 15.23 GB | `Qwen/Qwen3-8B`, 8,190,735,360, 16.38 GB |
+| Teacher, source of the procedure's material | `Qwen/Qwen2.5-7B-Instruct`, 15.23 GB | `Qwen/Qwen3-8B`, 16.38 GB |
 | **Bytes P11-S1 needs** | **19.31 GB** | **21.94 GB** |
-| Not used by P11-S1 | `zai-org/GLM-4-9B-0414`, 18.80 GB | the same |
 
-**Downloads.** None beyond M0's. The cumulative total after M0 is 40.8 GB (set B) or 43.4 GB (set A) by ADR-0033 section 4.1, under the 50 GB limit. If the human lead wants P11-S1's models fetched before the rest of M0's set, that is a part of M0's stage D0b brought forward, with M0's ledger, licence re-reading and repository-code check unchanged; it is decision 3. Worked figures below use set B.
+**Downloads.** None beyond M0's. Fetching these three ahead of the rest of M0's set is a part of M0's stage D0b brought forward, possible only after M0's choice 1, with M0's ledger, licence reading and repository-code check unchanged (decision 3). Worked figures use set B.
 
-**Loader.** The locked environment holds `torch==2.8.0` and `psutil==7.0.0` and nothing else (read from `pyproject.toml` and `uv.lock` on 2026-11-23). It has no tokenizer, no weight-file reader and no model classes. P11-S1 proposes **no amendment of its own** to `uv.lock` or `pyproject.toml`. It uses the route the human lead chooses for M0 (ADR-0033 choice 8), because ADR-0033 section 5 binds every later study to the model code M0 measured. P11-S1 adds one requirement that M0 does not have: gradients flow through the student, and a module is inserted inside its forward pass. Under option 3 (the models re-implemented in plain torch and checked once against the library, the pattern P10-S2 used for its 135M-parameter student) that is code the project owns. Under option 2 (a separate hash-pinned package set) it is done by forward hooks on library modules in that second environment, and the training path then also runs outside the lock. The drafter's recommendation for P11-S1 is option 3 (decision 4). LoRA is written inside the study in plain torch under every option; no adapter package is added.
+**Loader.** The locked environment holds `torch==2.8.0` and `psutil==7.0.0` only (read from `pyproject.toml` and `uv.lock`). P11-S1 proposes **no amendment** to either file. It uses M0's route (ADR-0033 choice 8), which is the human lead's and is not assumed here. The drafter's recommendation for this study is option 3 (plain torch on the locked environment), because the study trains through the model. Whatever the route, P11-S1 adds its own **loader gate G-LOAD**, run on the real student before any training:
+
+1. *Gradient check.* On the toy model (float64) every trainable module's autograd gradient is compared with central finite differences; on the real student (float32) the same for 16 registered parameters of each trained arm. Relative tolerance 1e-4 (toy) and 1e-2 (real).
+2. *Tokens.* The training path uses no tokenizer at run time. Every prompt, teaching text and look-up prompt is tokenised once, in M0's one-off library step, and stored as hashed ids; the check is that M0's tokenisation record covers every stored sequence. Option 3 therefore does not need Qwen's Unicode-class pre-tokenizer in the locked environment. That one-off step needs the library somewhere, which is M0's choice 8.
+3. *Forward equivalence* is M0's own gate and is cited by hash.
+
+A failure of G-LOAD is **ENGINEERING STOP (LOADER)**, before any score.
 
 ## 4. Arms
 
-Every trained arm gets the same teaching material, the same number of updates, the same batch size, the same optimiser, the same size of rate search and the same stay-as-you-were term (section 6.3).
+Every trained arm gets the same teaching material, updates, batch, optimiser, stay-as-you-were term (section 6.3), calibration budget (section 8) and numeric precision rule (section 4.9).
 
 ### 4.1 Arm 0 — the untouched backbone
 
-S₀ as M0 measures it. Reference for every gain and every retention reading. The untouched sibling is scored too (arm 0-big), as the reference for arm D2.
+S₀ as M0 measures it. The untouched sibling is arm 0-big.
 
 ### 4.2 Arm H — the hybrid (the system under test)
 
 The backbone is frozen bit for bit. One read site: after block L of the student, at every token position.
 
-**Expansion block.** Teaching step j adds block j: N rows, each a key k ∈ R^64 and a value V ∈ R^d (d the student's width; 896 for set B [D] UNVERIFIED); a query head q_j(h) = W_j·h + b_j from the hidden state h at the read site; a no-read score c_j (one learned number); a scalar gate g_j with initial value 0.
+**A memory block.** Teaching step j adds block j:
 
-**Read.** For row s of block j the score is a_s = cos(q_j(h), k_s). Over all rows of all blocks, the 8 largest scores are selected, ties to the lowest row index. Weights are a softmax at temperature 0.2 over the 8 selected scores and one extra entry, the no-read score of the newest block, whose value is the zero vector. The read r = Σ w_s · g_σ(s) · V_s is added to the output of block L. A position where the no-read entry takes the weight adds nearly nothing.
+- N rows, each a key k ∈ R^64 and a value V ∈ R^d (d the student's width; 896 for set B [D]);
+- a query head q_j(h) = W_j·h + b_j from the hidden state h at the read site;
+- a no-read score c_j, one learned number;
+- a gate g_j, one number, initial value exactly 0.
 
-**Growth.** At step 2 a new block is appended. Block 1 (keys, values, query head, gate) is frozen bit for bit. One top-8 runs over both blocks. Retention is therefore empirical, not by construction: new rows can displace old rows from the top-8.
+**Read, per block.** In block j the score of row s is cos(q_j(h), k_s). The 8 largest scores of that block are selected, ties to the lowest row index within the block. Weights are a softmax at temperature 0.2 over those 8 scores and the block's own no-read score, whose value is the zero vector. The block's read is r_j = Σ w_s·V_s. **The total read is Σ_j g_j·r_j, added to the output of block L. A block whose gate is exactly zero is skipped, not computed.**
 
-**Sizes (proposed).** N = 4,096 rows per block. Parameters per block: 4,096 × (896 + 64) + (896 × 64 + 64) + 1 + 1 = 3,989,570, about 0.81 % of the student. Two blocks: 7,979,140.
+**Growth.** Step 2 appends block 2. Block 1 (keys, values, head, no-read score, gate) is frozen bit for bit. Because each block has its own top-8, its own softmax and its own gate, **appending a block with gate 0 changes nothing: the model's outputs equal the step-1 model's bit for bit** (gate G-ATT, section 11.1, the same kind of check the adapters get). Block 1's read stays the same for every input for ever. Retention is still empirical: once trained, block 2 adds its own read on every input, including the first capability's.
 
-**What is carried from earlier studies.** The flat key-value store with cosine keys, a top-8 read by exact scan of every key, read temperature 0.2, addition to the residual stream, the zero-initialised gate and append-and-freeze growth (ADR-0017 section 5.1; ADR-0022 sections 5 and 6.3; ADR-0025 arm M-append). No tree, no index, no router.
+**Initialisation.** Keys: standard normal, seeded. Values: normal with standard deviation 0.02 (not zero: with both the gate and the values at zero no gradient would flow). Query head: W normal with standard deviation 1/√d, b = 0. No-read score 0. Gate 0.
 
-**What is NEW and unproven, each a way this arm can fail.**
+**Sizes (proposed).** N = 4,096. Parameters per block: 4,096 × (896 + 64) + (896 × 64 + 64) + 1 + 1 = **3,989,570** (0.81 % of the student). Two blocks: 7,979,140. Rows read per position: 8 per block, 16 after step 2; printed as a logical count.
 
-1. **Learned addresses on natural text.** The query is computed from the model's own hidden state at every position. No address, task marker, answer position or word code is supplied by rule. Earlier evidence: P9-I, every learned query interface collapsed onto 1 to 6 rows; P10-S0 and P10-I-S0, addressing qualified up to one fact per row on synthetic records of a 27,392-parameter byte model with the answer position given. None of it is evidence for this setting.
-2. **The attachment itself**: width 896 against 32, tokens against bytes, a pretrained model against one trained here.
-3. **The no-read entry** and a per-block query head. Neither has been tested.
-4. **Key width 64** (earlier stores used 16 with rule-made codes).
+**Carried from earlier studies:** the flat key-value store with cosine keys, exact scan, top-8, temperature 0.2, addition to the residual stream, the zero gate, append-and-freeze (ADR-0017 section 5.1; ADR-0022 sections 5 and 6.3; ADR-0025 arm M-append).
 
-**Oracle addresses are not part of arm H and carry no verdict.** One separately labelled diagnostic arm exists, for facts only (section 4.7).
+**NEW and unproven, each a way this arm can fail:**
 
-### 4.3 Arm A — the conventional adapter
+1. **Learned addresses on natural text.** The query comes from the model's own hidden state at every position; no address, marker, answer position or word code is supplied by rule. Earlier evidence does not cover it: P9-I's learned query interfaces collapsed onto 1 to 6 rows; P10-S0 and P10-I-S0 qualified addressing up to one fact per row on synthetic records of a 27,392-parameter byte model with the answer position given.
+2. **The attachment itself** (width 896 against 32, tokens against bytes, a pretrained model).
+3. **Per-block top-8, the no-read entry and per-block query heads.** Untested.
+4. **Key width 64.**
 
-LoRA on the query and value projections of every block of S₀, backbone frozen. Rank: the largest whose parameter count does not exceed one expansion block's; the code computes it from the pinned `config.json` and stops if the difference exceeds 0.5 %. For set B the expected rank is 59 (3,987,456 parameters, −0.05 %) [D] UNVERIFIED. **Sequence policy, mirroring H:** step 2 adds a second adapter of the same rank; the first is frozen; both apply at every position.
+**Design effort.** The hybrid has one read site, one head per block and no term against address collapse. Nothing is added to protect it; the pilot of section 8.3 exists to learn of a collapse cheaply. Whether to add a load-balancing term before the freeze is decision 12.
 
-### 4.4 Arm D1 — dense training of the same backbone
+**Oracle addresses are not part of arm H and carry no verdict** (section 4.7).
 
-Full fine-tuning of S₀: every weight trainable, the same material and updates; step 2 continues from step 1's weights. It adds no parameter and changes all of them.
+### 4.3 Arm A — conventional adapters with a learned selector
 
-### 4.5 Arm D2 — the larger dense model
+The baseline ADR-0032 section 4 names for sequential learning: one low-rank adapter per capability and a learned, not oracle, selector. Backbone frozen.
 
-M0's sibling, about 3.1 times S₀'s parameters in set B, taught the same material with the same number of updates through a LoRA adapter of the same parameter count and the same sequence policy as arm A. This is the reading of "a larger dense network" that fits one machine: the extra capacity is bought as dense pretrained weights instead of memory rows. Full fine-tuning of the sibling is not specified; its memory need is not known to fit beside other work.
+- **Adapters.** LoRA on the query and value projections of every block of S₀ (or on every linear layer; the structural option of section 8.1). Step j trains adapter j alone on capability j from the untouched student.
+- **Selector.** One linear layer from the mean hidden state of the prompt at the read site to three classes: no adapter, adapter 1, adapter 2. It is trained after each step on the teaching prompts of the capabilities taught so far (their classes) and on background prompts (class "no adapter"); it sees no evaluation item and no task label at inference. At inference the chosen adapter, or none, is applied to the whole item. 896 × 3 + 3 = 2,691 parameters.
+- **Why this variant carries line A.** Draft 1's always-on second adapter interferes by construction while the hybrid has a learned no-read; the hybrid could then win retention for a reason that is not its merit. The selector is the adapter's analogue of the no-read entry, and this baseline cannot forget except through selector errors. The always-on variant is a descriptive arm (section 4.7). Fixed here, before any observation.
+
+### 4.4 Arm D1 — dense training of the same backbone (the parameter-matched dense alternative)
+
+Full fine-tuning of S₀: every weight trainable, the same material and updates; step 2 continues from step 1's weights. It adds no parameter and may change all 494 million. A dense model with S₀'s parameters plus the memory's 8 million would in effect be this arm.
+
+### 4.5 Arm D2 — the larger dense model (the compute-rich alternative)
+
+M0's sibling (3.1 times S₀'s parameters in set B), taught the same material with the same updates through adapters and a selector as in arm A, sized by the same rule. Stated limits: this adapts a larger pretrained model; it does not train one from scratch, which one machine cannot do. Its pretraining may put it ahead on the procedure before any teaching; its readings are therefore taken against the untouched sibling (section 9.2). **Arm D2 is trained only in Tier 1 (section 13), which is not expected to fit.**
 
 ### 4.6 Arm R — plain look-up, nothing learned
 
-The teaching texts are stored as they are. For each evaluation item the most similar stored texts are placed in S₀'s prompt before the question, up to 1,024 prompt tokens, most similar last. Two similarity rules are registered: word-level TF-IDF cosine, and cosine of S₀'s own mean hidden state at the read site (no further model). The rule is chosen once, on calibration items, by the higher calibration score, for both capabilities together. Retrieval is deterministic, so every R prompt is built and tokenised before the run. After step 2 the store holds both capabilities' texts and one search runs over all of them. Its longer prompt is a cost and is printed.
+The teaching texts are stored as they are. For an evaluation item, stored texts whose similarity to the item is at least θ are placed in S₀'s prompt before the question, most similar last, up to 1,024 prompt tokens. **Below θ nothing is added and the prompt is arm 0's** (the analogue of the hybrid's no-read).
 
-### 4.7 Descriptive arms (one replicate; they enter no verdict line)
+- Similarity rules: word-level TF-IDF cosine; cosine of S₀'s mean hidden state at the read site. No further model is downloaded. Stated limit: no trained dense retriever is compared; mean hidden states of a decoder are a weak embedding [D], and TF-IDF is expected to be the stronger rule on invented names.
+- **θ and the rule are fixed before any registered score**, on calibration items only: for each rule, θ is the smallest similarity at which at most 1 % of the base calibration prompts (section 8.2) retrieve anything; the rule with the higher mean calibration score over the two capabilities at its θ is used.
+- Retrieval is deterministic, so every R prompt is built and tokenised before the run. After step 2 one search runs over both capabilities' texts.
 
-| Arm | What it is | Why |
+### 4.7 Descriptive arms (one seed; in no verdict line)
+
+| Arm | What it is | Tier |
 |---|---|---|
-| H-seq | One block, continued on step 2, no growth | The unprotected memory: what append-and-freeze buys |
-| A-seq | One adapter, continued on step 2 | The usual sequential adapter |
-| A-replay | A-seq with one quarter of each step-2 batch drawn from step 1's material | The conventional remedy for forgetting; it is given stored data H does not get (decision 7) |
-| H-oracle (facts only) | Arm H's block with the row for each fact supplied by rule from the entity name | Tells an addressing failure from a storage failure. Labelled on every line: "oracle-assisted (addresses supplied by rule); not learned addressing; diagnostic only" |
+| H-oracle (facts only) | Arm H's block with the row for each fact supplied by rule from the entity name. Labelled on every line: "oracle-assisted (addresses supplied by rule); not learned addressing; diagnostic only" | Every tier (minutes of cost); also in the pilot |
+| A-always | Both adapters applied on every item, no selector (draft 1's arm A) | Tier 1 |
+| H-seq | One block continued on step 2, no growth | Tier 1 |
+| A-seq | One adapter continued on step 2 | Tier 1 |
+| A-replay | A-seq with a quarter of each step-2 batch drawn from step 1's material | Tier 1 |
 
-### 4.8 What "equal" means, and which equalisation carries each line
+### 4.8 What "equal" means
 
-Four budgets are recorded for every arm: **added stored parameters and bytes**; **training exposure** (teaching items, updates, batch size) and, beside it, measured training seconds; **inference cost** (measured seconds per item and prompt tokens; rows and parameters read are printed as logical counts only); **total stored bytes**.
+Recorded for every arm: **added stored parameters and bytes**; **training exposure** (teaching items, updates, batch) with measured training seconds beside it; **inference cost** (measured seconds per item, prompt tokens; rows and parameters read as logical counts only); **total stored bytes**.
 
 | Line | Equalised (carries the verdict) | Not equalised, printed, and whom it favours |
 |---|---|---|
-| H against A | Added parameters within 0.5 %; exposure; rate-search size | Inference seconds (H scans every key): unknown direction, measured |
-| H against D1 | Exposure; rate-search size | D1 trains about 124 times more parameters and needs more compute per update: favours D1. D1 stores a second full copy of the model per version: a cost of D1 |
-| H against D2 | Exposure; rate-search size; total stored bytes of H at or under D2's (M0's bound on S) | D2 uses about three times the training and inference compute: favours D2 |
-| H against R | The teaching material itself | R trains nothing; R's prompts are longer; R stores text: printed |
+| H against A | Added parameters by the rule below; exposure; calibration budget | Inference seconds: unknown direction, measured |
+| H against D1 | Exposure; calibration budget | D1 trains about 124 times more parameters and needs more compute per update: favours D1. D1 stores a new full copy of the model per version: a cost of D1 |
+| H against D2 | Exposure; calibration budget; added parameters by the rule below | D2 has 3.1 times the pretrained parameters and about three times the training and inference compute: favours D2 |
+| H against R | The teaching material itself | R trains nothing; longer prompts; stores text: printed |
 
-**The verdict equalisation is exposure** (the same teaching items and the same number of updates), with added parameters also equal for line A and stored bytes bounded for line D2. On every line, whatever is not equal is at least as large for the alternative as for H, except inference seconds on line A, which are measured and printed. **A second reading at matched measured training seconds is printed and is descriptive**: each arm at the registered snapshot whose charged training seconds are nearest to H's at U. It enters no label, because seconds on a shared machine are not a stable unit.
+**The verdict equalisation is exposure**: the same teaching items and the same number of updates. A reading at matched measured training seconds is printed and is descriptive only.
 
-**Rate search, equal for every trained arm:** three learning rates times one two-way structural option, six settings each, on calibration items. H: read site after block ⌊B/3⌋ or ⌊2B/3⌋ (B the number of blocks). A and D2: LoRA on query and value projections, or on every linear layer at the rank that keeps the count. D1: all blocks, or the upper half.
+**Parameter-match rule (computable, with the arithmetic).** For an arm with adapters, the target per adapter is T = one memory block's parameters minus half the selector's (rounded up). Ranks are set by a fixed rule: (1) the largest uniform rank r whose total does not exceed T; (2) then, walking the blocks from the last to the first and, inside a block, the targeted modules in the order q, k, v, o, MLP gate, up, down, raise a module's rank by one whenever the total stays at or under T, until no module fits. The total never exceeds T, and the shortfall is smaller than the cheapest targeted module's cost per rank. **Registered tolerance: never above T; at most 0.1 % below. Otherwise the code stops.** Worked figures, dimensions [D]:
+
+| Case | Cost per rank | Result | Shortfall |
+|---|---|---|---|
+| Arm A, set B, q and v (q: 896+896 = 1,792; v: 896+128 = 1,024; 24 blocks: 67,584) | T = 3,989,570 − 1,346 = 3,988,224 | rank 59 everywhere = 3,987,456; remainder 768 is below 1,024, nothing raised | 768 (0.019 %) |
+| Arm A, set B, every linear layer (22,912 per block, 549,888 in all) | same T | rank 7 = 3,849,216; +1 on the last six blocks (137,472) and on k of the next (1,024) = 3,987,712 | 512 (0.013 %) |
+| Arm D2, set B sibling, q and v (3,072 + 1,792 = 4,864 per block; 28 blocks: 136,192); selector 4,611 | T = 3,989,570 − 2,306 = 3,987,264 | rank 29 = 3,949,568; +1 on the last seven blocks (34,048) and on q of the next (3,072) = 3,986,688 | 576 (0.014 %) |
+
+After two steps arm A holds 2 × 3,987,456 + 2,691 = 7,977,603 parameters against the hybrid's 7,979,140 (0.019 % fewer). Draft 1's uniform-rank rule could not be met for D2 or for the every-layer option; this rule can, for both candidate sets. A test runs it on the pinned `config.json` of every model before the freeze.
+
+### 4.9 Numeric precision (the same rule for every arm)
+
+- **Training:** the model is held in float32, and every trainable parameter and optimiser state is float32, for every arm.
+- **Scoring:** arms 0, H, A and R are scored on M0's stack at M0's precision; the hybrid's and the adapters' trained tensors are cast to it, and the largest relative change of any trained tensor at the cast is recorded.
+- **Arm D1 is scored with its trained weights in full precision (float32).** Small weight changes on large weights can be lost at a half-precision cast, which would cripple this arm alone. So that precision is not confounded with training, arm D1 is compared with **arm 0 scored once in float32** (arm 0-fp32) on the same items. The share of D1's weight changes that a half-precision cast would erase is printed.
+- Arm D2: as arm A, against arm 0-big.
 
 ## 5. Capabilities taught
 
-Two capabilities, chosen so that one is a look-up and one is not (the distinction ADR-0032 draws for M2).
+**F — invented facts (the look-up).** M0's K0 generator: every model is at chance on them by construction. 2,048 facts, **one per entity**, so the item and the entity coincide (if K0 can only give an entity several facts, the entity is the bootstrap cluster). Teaching text: each fact in four statement forms, at most 64 tokens each. No teacher is involved.
 
-**F — invented facts (the look-up).** M0's K0 generator of fictitious entities and facts: every model is at chance on them by construction. 2,048 facts are taught (half a fact per row of a block; the one-fact-per-row licence of P10-I-S0 is context from another setting, not evidence here). Teaching text: each fact stated in four statement forms. No teacher is involved; no model knows these facts.
+**P — a procedure (not a look-up).** One of M0's private evaluations (R1, R2, M1, C1, as far as the human lead's domain list keeps them), chosen by code from M0's development record before any P11-S1 score: among evaluations whose part A is evaluable, reads TEACHER AHEAD for the set's Qwen teacher **and on which that teacher scores at least 0.60**, the one with the largest lower bound of (teacher − S₀); ties in the order R2, C1, M1, R1. None qualifies: NOT EVALUABLE (NO TEACHABLE PROCEDURE), not run.
 
-**P — a procedure (not a look-up).** One of M0's private evaluations (R1, R2, M1 or C1), chosen by code from M0's development record before any P11-S1 score exists: among the evaluations whose part A is evaluable and reads TEACHER AHEAD for the set's Qwen teacher, the one with the largest lower bound L of (teacher − S₀); ties to the order R2, C1, M1, R1. If none qualifies, P11-S1 is NOT EVALUABLE (NO TEACHABLE PROCEDURE) and is not run. Teaching text: the teacher's worked answers to 8,000 new items generated from part-A families, kept only when the extracted answer equals the generator's; 4,000 accepted items are used, by a registered draw. Fewer than 4,000 accepted: NOT EVALUABLE (TEACHING MATERIAL SHORT), decided before any training.
+Teaching text for P: the teacher's worked answers to 6,000 new items from part-A families, generated with a limit of 192 new tokens (a cut from draft 1: shorter answers, less teacher time), kept only when the extracted answer equals the generator's and the answer ended inside the limit. 3,000 accepted items are used, drawn by a registered seed **in equal numbers per difficulty level** as far as each level has them. Fewer than 3,000: NOT EVALUABLE (TEACHING MATERIAL SHORT), decided before any training. Stated limits: a correct final answer reached by wrong steps passes the filter; if no accepted material results, the rule-made fallback is **not** taken after the fact.
 
-**Sequence.** Two orders, F then P and P then F, in every replicate. A step is U updates on that capability's material only. No replay in any verdict arm.
+**Orders.** o1 = F then P; o2 = P then F. Tiers 1 and 2 run both; Tier 3 runs one, **drawn by registered seed 410009 at stage S1-b0, before any training**. A step is U updates on that capability's material. No replay in any verdict arm.
 
 ## 6. Material, evaluations and independence
 
 ### 6.1 Gain evaluations (held-out items only; no recall of a teaching item enters any label)
 
-| Part | Items | What is held out |
-|---|---|---|
-| F-para | 1,500 taught facts, one question each | The question forms: two forms never used in teaching, different in wording and in word order from every statement form. The fact itself is necessarily taught |
-| P-in | 1,500 new items from part-A families | The items: no teaching item, checked after normalisation |
-| P-out | 1,500 items from part-B families | The families: no teaching item, template or family of part B is ever used (ADR-0033 section 6.4) |
+| Part | Items | Mode | What is held out |
+|---|---|---|---|
+| F-para | 1,500 taught facts, one question each | direct | The question forms: two forms never used in teaching. The fact itself is necessarily taught |
+| P-in | 1,500 new items from part-A families | worked | The items |
+| P-out | 500 items from part-B families | worked | The families (once M0's cross-part duplicates are removed, section 12.1) |
 
-P-in and F-para carry the gain reading. P-out is read with the same rules and printed as the generalisation suffix (section 9.5); it enters no verdict line. Also printed, in no label: recall of teaching items; 500 untaught invented facts, on which every arm should stay at chance (above the floor band: flag GUESSING); two-fact chains over taught facts.
+F-para and P-in carry the gain reading. P-out is read by the same rules, printed as a suffix, and is in no verdict line. Printed, in no label: recall of teaching items; 500 untaught invented facts (above the floor band: flag GUESSING); two-fact chains.
 
 ### 6.2 Retention evaluations
 
-- **RET-SEQ:** the gain part of the capability taught first (F-para or P-in), scored again after step 2, on the same items.
-- **RET-BASE:** every gate-candidate evaluation part of M0 that is not the taught procedure: the other three private evaluations in both parts (six parts, worked mode) and L1, K1, K2 (three parts, direct mode), 1,000 items each, scored on the final snapshot and compared with arm 0 on the same items.
+- **RET-SEQ:** the gain part of the capability taught first, scored again after step 2 on the same items.
+- **RET-BASE, gated (four parts):** L1, K1 and K2, M0's 1,500 scored public development items each (direct mode); and part A of one untaught private evaluation, 1,500 items (worked), chosen by code: the untaught one on which S₀'s M0 score is nearest 0.5, ties in the order above.
+- **RET-BASE, monitored (two parts):** part A of the two other untaught private evaluations, 300 items each. They are read and printed but not gated; a mean drop of more than 0.05 below arm 0 prints **MONITORED DROP (part)** beside the arm's line. This is a cut from draft 1 (nine gated parts): parts B of the untaught evaluations are not scored, and a regression there would not be seen. It is stated on line H.
 
 ### 6.3 Training
 
-Loss: next-token cross-entropy on the answer part of each teaching text. Every update also carries the **stay-as-you-were term**, identical for every trained arm: one quarter of the batch is windows of WikiText-2 (already on disk), with the loss the divergence from S₀'s own next-token distribution on those windows (for D2, from the untouched sibling's). Without it the hybrid's no-read entry gets no training signal on unrelated text. Batch 16; AdamW, no weight decay, clip 1.0, constant rate, fresh optimiser state per step; snapshots at U/4, U/2 and U; only the snapshot at U is scored for labels.
-
-**U is fixed by cost, never by a score.** Ladder {500, 1,000, 2,000}. The code takes the largest rung whose projected registered run, from the measuring rehearsal's cost record alone, stays under the budget bound (section 12). Calibration then reports, per arm, whether the calibration score still rises by more than 0.01 between U/2 and U; if so every label carries NOT CONVERGED AT U. This is the lesson of P10-I-S2 Part T, where a score-driven ladder selected a duration the registered budget could not hold.
+- Loss: next-token cross-entropy on the answer part of each teaching text.
+- **Stay-as-you-were term**, identical for every trained arm: 4 of the 16 sequences of each batch are 128-token windows of WikiText-2, with the loss the divergence from the untouched model's own next-token distribution (for D2, the untouched sibling's). The hybrid's no-read entry and the selector need unrelated text to learn from. Whether the WikiText-2 bytes on disk may be used depends on their open ledger ruling (ADR-0033 choice 14; decision 14 here).
+- Sequence lengths: teaching sequences at most 384 tokens (longer ones are dropped before the acceptance count); fact statements at most 64.
+- The loss and the divergence are computed only at the positions that carry them, in chunks of at most 2,048 positions, so the 152 thousand-entry vocabulary [D] never materialises for a whole batch.
+- Batch 16; AdamW, no weight decay, clip 1.0, constant rate, fresh optimiser state per step; a checkpoint every 250 updates; only the snapshot at U is scored.
+- **U is fixed by cost, never by a score** (section 13). Calibration reports per arm whether the calibration score still rises by more than 0.01 between U/2 and U; if so every label carries NOT CONVERGED AT U.
 
 ### 6.4 Items, pools and independence
 
-- P11-S1 scores **development items only**. It never reads, tokenises or scores a sealed item.
-- It does not use the 2,500 development items per part that M0 leaves unscored for M1 to M4. It generates its own draw from M0's frozen generators with its own seeds: evaluation items, calibration items (D_cal) and teaching items, pairwise disjoint after normalisation and disjoint from M0's tuning and development pools. Disjointness from the sealed pools is checked through M0's sealed-stage fingerprint process, which returns counts only. Any overlap is an engineering stop.
-- M0's capacity gate is run again for the added demand before generation.
-- For public sets (L1, K1, K2) P11-S1 uses M0's public development items and takes its calibration items from M0's public reserve; where M0 registered no reserve for a set, that set has no calibration role.
-- Prompts, formats, token limits, decoding, answer extraction and scorers are M0's, unchanged, for every arm. Arm R's prompt adds retrieved text before the same question.
-- Teaching text is checked against every evaluation item by normalised exact match and 13-gram overlap; the counts are recorded and any hit removes the teaching item.
-- The teaching code is written by a context that did not write M0's evaluation code; which agent and model wrote each is recorded.
+- **Development items only.** P11-S1 never reads, tokenises or scores a sealed item, and does not use the 2,500 development items per part M0 reserves for M1 to M4.
+- Its own draw from M0's frozen generators, with its own seeds: evaluation items, calibration items (D_cal), teaching items and a separate set of 2,048 calibration facts. Pairwise disjoint after normalisation and disjoint from M0's tuning and development pools; M0's capacity gate is run again for the added demand. Any overlap or shortfall is an engineering stop (guards G-POOL, G-CAPACITY).
+- Disjointness from the sealed pools is checked by M0's sealed-stage fingerprint process, which returns counts only. **This is a new use of M0's sealed stage** and needs M0's process to accept P11-S1's items as input; it is listed as a dependency.
+- Public sets: M0's scored public development items for RET-BASE; calibration items from M0's public reserve only.
+- Prompts, formats, token limits, decoding, extraction and scorers are M0's for every arm.
+- **Overlap of teaching text with evaluation items** is checked on instance-specific content: normalised exact match of the whole item, and 13-gram overlap after the generator's template text is masked out, so that shared boilerplate does not count. A hit removes the teaching item. The removal count is measured at S1-b0 **before** the 3,000-item threshold is applied; if masking leaves fewer than 13 instance tokens in an item, exact match alone applies to it and the count of such items is printed.
+- The teaching code is written by a context that did not write M0's evaluation code; who wrote what is recorded.
 
 ## 7. Replicates, cells and seeds
 
-Three replicates (initialisation and batch-order seeds), two orders: six cells per sequential verdict arm. The teaching material and every evaluation item are the same in every cell, so every comparison is paired on identical items. Arms 0, 0-big and R have no seed and are scored once. Descriptive arms run in replicate 1 only and say so.
+**Five training seeds per order** (initialisation and batch order). A cell is one (order, seed). Teaching material and evaluation items are the same in every cell. Arms 0, 0-fp32, 0-big and R have no seed and are scored once. Draft 1 had three seeds per order pooled over two orders; with the seed now a sampling unit (section 9.1) three give a bound on 2 degrees of freedom, which cannot carry a 5-point margin unless the spread between seeds is under about 0.01.
 
-**Seed blocks asked for (a proposal; the allocation and the checker run are the auditor's, in a new registry revision that cites the earlier files by hash).** Read against `SEED_REGISTRY_R4.md` section 5 item 3 and the registry files up to revision 7 on branch `claude/p10-i-s2-impl`: the unapproved ADR-0030 draft proposes data block 310001–319999 and test range 939001–939999; M0 asks for 400001–409999 and 953001–953999.
+**Seed blocks asked for (a proposal; the allocation and the checker run are the auditor's, in a new registry revision).** Read against `SEED_REGISTRY_R4.md` section 5 item 3; revisions 5 to 7 were searched by pattern only (no hit for these blocks in revision 5 by the reviewer, in revision 7 by the drafter; revision 6 not searched). ADR-0030's draft proposes 310001–319999 and 939001–939999; M0 asks for 400001–409999 and 953001–953999.
 
 | Role | Value |
 |---|---|
-| Data block: evaluation draw 410001; D_cal 410002; teaching items 410003; fact subset and question forms 410004; accepted-item draw 410005; WikiText windows 410006; bootstrap 410007; power simulation 410008; rehearsal draws 419001–419099 | **410001–419999** |
-| Initialisation row: registered cells 341001 + 10·(replicate − 1) + arm index; calibration 341901; rehearsal 341902; test mode 341998, 341999 | **341001–341999** |
+| Data: evaluation draw 410001; D_cal 410002; teaching items 410003; facts and question forms 410004; accepted-item draw 410005; WikiText windows 410006; bootstrap 410007; power simulation 410008; **order draw 410009**; calibration facts 410010; rehearsal draws 419001–419099 | **410001–419999** |
+| Initialisation: registered cells 341001 + 100·(order − 1) + 10·(seed − 1) + arm index; calibration 341901; spare calibration repetitions 341903–341909; rehearsal 341902; test mode 341998, 341999 | **341001–341999** |
 | Test seeds | **954001–954999** |
 
-Streams are derived by SHA-256 of a seed with a text label, never by adding to a seed; a test asserts it. The band 4,100,000,000–4,100,999,999 is not used, and no value of these blocks maps into it under the registry's rules (the R3 images of the data block are 410,001,000 to 419,999,999). Other studies being drafted today may ask for the same blocks; the auditor's checker run decides, and no seed is consumed before it.
+Streams are derived by SHA-256 of a seed with a text label, never by adding to a seed (a static test). The band 4,100,000,000–4,100,999,999 is not used and no value here maps into it under the registry's rules. Other drafts of today may ask for the same blocks; the checker decides, and no seed is consumed before it.
 
-## 8. Readings, thresholds and statistics
+## 8. Calibration, the look-up threshold and the pilot (before the freeze; calibration seeds and calibration items only)
 
-Every number here is a proposal until the human lead confirms it, before the freeze (decision 8).
+### 8.1 Rate search: stated grids, one edge rule, one criterion, equal budget
 
-### 8.1 Scores and bounds
+| Arm | Learning rates | Two-way structural option |
+|---|---|---|
+| H | 1e-3, 3e-3, 1e-2 | Read site after block ⌊B/3⌋ or ⌊2B/3⌋ |
+| A (and D2) | 1e-4, 3e-4, 1e-3 | LoRA on q and v, or on every linear layer |
+| D1 | 3e-6, 1e-5, 3e-5 | All blocks trainable, or the upper half |
 
-A score is the mean of M0's item scores in {0, 1}. Every comparison is paired on identical items. For a comparison over several cells, an item's value is the mean over the cells of its paired difference. Bounds: one-sided 95 % by bootstrap with 10,000 resamples and a registered seed, **using M0's sampling unit and strata exactly as they stand in M0's freeze record**. That rule is open today: M0's implementation audit recommends lineages as registered strata with items as the unit, and the human lead has not ruled (decision 9). P11-S1 cannot be frozen before he does. Training seeds are treated as fixed: three replicates cannot estimate seed-to-seed spread, so every "ahead" also needs every cell on the right side (below), and the per-cell values are always printed.
+- **Budget, equal for every arm:** 3 rates × 2 options × 2 capabilities = 12 trainings of U_cal = 500 updates, plus at most 2 edge runs.
+- **Edge rule, the same for every arm:** if the selected rate is the lowest or highest of its grid, one further rate a factor of 3 beyond it is run, once per arm and capability; if it is selected it is used and EDGE OF GRID is printed on the arm's lines.
+- **Selection criterion, the same for every arm.** Per arm and capability: among the settings whose mean score on the 300 base calibration items is not more than 0.05 below arm 0's, the setting with the highest score on the capability's 300 D_cal items. If no setting meets the retention condition, the one with the smallest drop is taken and CALIBRATION RETENTION CONDITION NOT MET is printed. Draft 1 had no criterion; a gain-only criterion would push the adapters and dense training to rates that hurt their retention and so favour the hybrid.
+- **Structural option:** one per arm, for both capabilities: the option with the lower sum of ranks of its best setting over the two capabilities; ties to the first listed.
+- The selector of arm A and the selector of D2 have no search (one rate, 1e-3, 200 updates).
 
-### 8.2 Thresholds
+### 8.2 Calibration items
+
+300 D_cal items per gain part; 2,048 calibration facts taught and asked in the same way as F; 300 base calibration items (75 from each of L1, K1, K2's reserves and 75 from the untaught private evaluations' D_cal).
+
+### 8.3 Confirmation runs and the pilot gate
+
+For each arm and capability, one training at the full U at the selected setting, on the calibration seed. It gives the NOT CONVERGED flag, the paired outcomes for the power simulation, and the **pilot**:
+
+- **NOT STARTED: PILOT (HYBRID DOES NOT LEARN FACTS)** if arm H's calibration score on F is below γ_F/2 above arm 0's. The registered run does not start; the H-oracle diagnostic, run beside it, says whether rows could hold the facts when addressed by rule. The question returns to the human lead.
+- **NOT STARTED: PILOT (NO ARM LEARNS THE PROCEDURE)** if no trained arm reaches γ_P/2 on P.
+- Arm H below γ_P/2 on P while another arm reaches it does **not** stop the run: that is the scientific question, and it is answered on registered items.
+- Any other arm's pilot shortfall is printed and stops nothing.
+
+A pilot stop is a calibration finding. It is recorded with its numbers and is not a registered verdict. The thresholds are the human lead's (decision 11).
+
+### 8.4 Validity of calibration (ADR-0025 section 7.1 rule 4, carried)
+
+A calibration record holds the SHA-256 of every training and scoring code file and of the thresholds file. It is valid only for those hashes. A change to any of them after a calibration output exists invalidates the calibration, which is then repeated on a spare seed (at most two repetitions; each kept). **Caps and bounds live in a separate file** (`configs/p11s1_caps.toml`) that is outside the calibration identity, so that a change of a resource bound by the human lead does not touch it (Part T, changelog row 34).
+
+## 9. Readings, thresholds and statistics
+
+Every number is a proposal until the human lead confirms it, before the freeze (decision 8).
+
+### 9.1 Scores, units and bounds
+
+A score is the mean of M0's item scores in {0, 1}. Every comparison is paired on identical items, **within one order**.
+
+**Two sampling units enter every bound: the items, under M0's rule, and the training seed.** For a comparison in order o, let D_r be the mean paired difference in cell r (r = 1…5), D̄ their mean and s_c² their sample variance. Let SE_items be the standard error of the item-level values averaged over the five cells, computed **with M0's sampling unit and strata exactly as M0's freeze record has them**: as approved, the cluster is the lineage and the strata are families, by cluster bootstrap with 10,000 resamples, or the cluster-robust error with a t quantile when a part has fewer than 30 clusters. Then
+
+SE = √(s_c²/5 + SE_items²), and the one-sided 95 % bounds are D̄ ∓ t(0.95, 4)·SE = D̄ ∓ 2.132·SE,
+
+with the smaller of 4 and M0's own degrees of freedom when M0's small-cluster branch applies. The sum counts the interaction of seed and item twice; that errs on the wide side and is accepted. For a comparison with an arm that has no seed, s_c² is taken over the seeded arm's cells. Per-cell values, per-lineage and per-task differences with their intervals are printed beside every part.
+
+**Every-cell conditions, symmetric.** A directional reading also needs every one of the five cells on its side: AHEAD needs D_r > 0 in every cell; BEHIND needs D_r < 0 in every cell; HOLDS needs D_r above minus the margin in every cell; FAILS needs D_r < 0 in every cell. A bound that points one way while a cell points the other reads INCONCLUSIVE.
+
+### 9.2 Thresholds
 
 | Symbol | Meaning | Proposed |
 |---|---|---|
-| γ_F, γ_P | Gain floor: the least gain over S₀ that counts as acquired | 0.20, 0.05 |
+| γ_F, γ_P | The least gain over the untouched model that counts as acquired | 0.20, 0.05 |
 | μ | The smallest difference between two arms that matters | 0.03 |
+| ε | The band of LEVEL | 0.05 |
 | ρ | Retention margin for a taught capability | 0.05 |
-| δ_e | Retention margin for an untaught evaluation e: M0's margin for e | the human lead's, fixed in M0 |
-| band | M0's floor and ceiling band | 0.10, 0.90 |
+| δ_e | Retention margin for untaught evaluation e | M0's, the human lead's |
+| σ_plan | Planning value of the spread between seeds, for the power statement only | 0.015 |
 
-### 8.3 Per-arm readings
+**The untouched reference of an arm:** arm 0 for H, A and R; arm 0-fp32 for D1; **arm 0-big for D2**, for acquisition and for retention alike.
 
-- **ACQUIRED (arm X, capability c):** on c's gain part, the lower bound of (X right after c's step − arm 0) is above γ_c, pooled over the six cells, and every cell's own difference is above γ_c/2. Otherwise **NOT ACQUIRED**.
-- **Retention status of arm X on one retention part:** **HOLDS** if the lower bound of (score after − reference score) is above −ρ (RET-SEQ; reference: the same arm right after the first step) or above −δ_e (RET-BASE; reference: arm 0), and no cell's own difference is below twice that margin. **FAILS** if the upper bound is below the margin. Otherwise **INCONCLUSIVE**. RET-SEQ on a capability the arm did not acquire is **NOT EVALUABLE (NOT ACQUIRED)** and counts as INCONCLUSIVE.
-- **Retention status of arm X:** HOLDS if every one of its retention parts HOLDS (two RET-SEQ parts and nine RET-BASE parts); FAILS if any part FAILS; otherwise INCONCLUSIVE. The failing parts are named. Arm D2's reference for RET-BASE is arm 0-big.
+### 9.3 Per-arm readings, per order
 
-### 8.4 Hybrid against an alternative C
+- **ACQUIRED (arm X, capability c):** on c's gain part, right after c's own step, the lower bound of (X − X's untouched reference) is above γ_c and D_r is above γ_c/2 in every cell. Otherwise NOT ACQUIRED.
+- **Retention on one part:** **HOLDS** if the lower bound of (after − reference) is above −ρ (RET-SEQ; reference: the same cell right after step 1) or −δ_e (RET-BASE; reference: the arm's untouched reference), with the every-cell condition. **FAILS** if the upper bound is below the margin, with its every-cell condition. Otherwise **INCONCLUSIVE**. RET-SEQ on a capability not acquired: NOT EVALUABLE (NOT ACQUIRED), counted as INCONCLUSIVE.
+- **Retention status of arm X in order o:** HOLDS if RET-SEQ and all four gated RET-BASE parts HOLD; FAILS if any FAILS; otherwise INCONCLUSIVE. Parts are named.
 
-**On one gain part** (first match wins):
+### 9.4 Hybrid against an alternative C, per order, then over the orders run
+
+**On one gain part, in one order** (first match wins):
 
 1. **NEITHER ACQUIRED** if neither H nor C acquired the capability.
-2. **AHEAD** if H acquired it, the lower bound of (H − C) is above 0, the estimate is at least μ, and (H − C) is above 0 in every cell.
-3. **BEHIND** if the upper bound of (H − C) is below 0 and the estimate is at most −μ.
-4. **NOT SEPARATED** if the lower bound is above −0.05 and the upper bound below +0.05.
+2. **AHEAD** if H acquired it, the lower bound of (H − C) is above 0, D̄ ≥ μ, and every cell is above 0.
+3. **BEHIND** if the upper bound is below 0, D̄ ≤ −μ, and every cell is below 0.
+4. **LEVEL WITHIN ±0.05** if the lower bound is above −ε and the upper bound below +ε. A true difference between 0.03 and 0.05 can read LEVEL; the label carries its band for that reason.
 5. **INCONCLUSIVE** otherwise.
 
-For line D2, C is the taught sibling, and the gain compared is each system's final score on the part, not its gain over its own starting point: a user would deploy whichever scores higher.
+The compared quantity is the two systems' scores on the part. For line D2 this lets the sibling's pretraining count, as it would for a user; the sibling's untouched score is printed beside it.
 
-**Gain relation G(C)** over the two gain parts F-para and P-in:
+**Over the orders run** (two in Tiers 1 and 2, one in Tier 3), for each part: **BEHIND** if BEHIND in any order; else **AHEAD** if AHEAD in every order; else **LEVEL** if every order reads AHEAD or LEVEL; else **INCONCLUSIVE** (NEITHER ACQUIRED in any order counts here and is named). Retention statuses combine the same way: an arm HOLDS only if it HOLDS in every order run, FAILS if it FAILS in any, else INCONCLUSIVE.
+
+**Gain relation G(C)** over the two gain parts:
 
 | Parts | G(C) |
 |---|---|
 | At least one AHEAD and at least one BEHIND | MIXED |
 | At least one BEHIND, none AHEAD | BEHIND |
-| No BEHIND; at least one INCONCLUSIVE or NEITHER ACQUIRED | INCONCLUSIVE |
-| No BEHIND, no INCONCLUSIVE, no NEITHER ACQUIRED; at least one AHEAD | AHEAD |
-| Both NOT SEPARATED | LEVEL |
+| No BEHIND; at least one INCONCLUSIVE | INCONCLUSIVE |
+| No BEHIND, no INCONCLUSIVE; at least one AHEAD | AHEAD |
+| Both LEVEL | LEVEL |
 
-**Retention relation Rt(C)**, from the two arms' retention statuses:
+**Retention relation Rt(C)**: H HOLDS and C FAILS: AHEAD. Both HOLD: LEVEL. H FAILS and C HOLDS: BEHIND. Both FAIL: BOTH FAIL. Any other pair: INCONCLUSIVE.
 
-| H | C | Rt(C) |
-|---|---|---|
-| HOLDS | FAILS | AHEAD |
-| HOLDS | HOLDS | LEVEL |
-| FAILS | HOLDS | BEHIND |
-| FAILS | FAILS | BOTH FAIL |
-| any other pair | | INCONCLUSIVE |
+### 9.5 Power at the planned sizes, under both sampling-unit rules, side by side
 
-### 8.5 Power at the planned sizes (arithmetic, [E]; replaced by simulation before the freeze)
+Arithmetic with normal approximations [E]; it ignores the noise in s_c and is replaced by simulation before the freeze. d is the share of items on which two systems differ; τ the spread between lineages; G the lineages in a part. Seed spread σ_plan = 0.015, five seeds.
 
-With n paired items and a share d of items on which two systems differ, the standard error of the difference is at most √(d/n).
+| | (i) As approved: lineage = cluster, G of 5 to 7 (M0's audit) | (i′) As approved, M0 repaired to G = 300, τ = 0.10 | (ii) Choice 19: lineages as fixed strata, item the unit |
+|---|---|---|---|
+| Private parts (P-in, P-out, private RET-BASE) | Standard error at least τ/√G ≈ 0.04 at any number of items, t on 4 to 6 degrees of freedom: a 5-point margin and a 3-point lead are out of reach. **NOT EVALUABLE (UNDERPOWERED)** | Adds 0.0058 to the item term | Item term only |
+| Gain AHEAD on P-in, 1,500 items, d = 0.20 | none | SE ≈ 0.0145; power ≈ 0.75 at a true lead of 0.04, ≈ 0.91 at 0.05 | SE ≈ 0.0133; ≈ 0.77 at 0.04, ≈ 0.93 at 0.05; false AHEAD on a part ≤ 0.012 |
+| Private RET-BASE part, 1,500 items, d = 0.15, margin 0.05, no true change | none | ≈ 0.93 | ≈ 0.97 |
+| Meaning of a label on a private part | — | "procedures of this kind" | "on these registered task families" |
 
-- **Retention, 1,000 items, d = 0.15:** standard error 0.012. At a true difference of zero and a margin of 0.05, one test passes with probability about 0.995. Arm H has eleven retention tests; by Boole's inequality the chance that all pass is at least 0.94. At a margin of 0.03 the same arithmetic gives about 0.80 per test and no guarantee for the conjunction: **a 3-point margin is powered at these sizes only if d is at most about 0.06.**
-- **Gain, 1,500 items, d = 0.20:** standard error 0.0115. AHEAD is reached with probability about 0.81 at a true lead of 0.04 and about 0.96 at 0.05. With no true difference, AHEAD is printed on a part with probability about 0.005.
-- These figures ignore the spread between training seeds and between lineages; the every-cell conditions and M0's strata rule are there for that.
+Not affected by the choice: F-para (the item is the entity) and the public parts (clusters are passages; 1,500 items, d = 0.10: about 0.99 per test at margin 0.05).
 
-**Rule.** Before the freeze, the code repeats the calculation by simulation from the paired item outcomes on D_cal (calibration items, never registered items), with M0's simulation code once that code has passed its own known-truth gate. Sizes may be raised, never lowered, inside the generators' capacity and the cost bound. A part that cannot reach conjunction power 0.8 at its margin is **NOT EVALUABLE (UNDERPOWERED)**, decided before any registered score, and the arm's retention status is then INCONCLUSIVE.
+**The retention conjunction** for one arm in one order is five tests (RET-SEQ and four gated parts). By Boole's inequality its power at no true change is at least about 0.89 under (ii) and about 0.84 under (i′). **Under (i) the private part cannot pass, the arm's retention status is INCONCLUSIVE, P-in is INCONCLUSIVE, and every line reads INCONCLUSIVE; P11-S1 should not be frozen in that state.**
 
-### 8.6 Controls and diagnostics (printed; in no label except where stated)
+Further limits, stated:
 
-- **Memory off:** arm H with every gate set to zero must equal arm 0 bit for bit (a gate, section 10).
-- **Values permuted** within a block: the gain should vanish; printed.
-- **Addressing:** the number of distinct rows that receive 95 % of the read weight on each gain part, and the share of positions on untaught text where the no-read entry holds more than half the weight. Fewer than 5 % of a block's rows carrying 95 % of the weight prints **ADDRESS COLLAPSE** beside arm H's line.
-- **LOOK-UP SUFFICES (P):** printed if arm R acquires P. The procedure was then answerable by look-up on these items, and line R is the one to read.
-- Item-level regressions against arm 0, per part: items lost, items gained.
+- **At a margin of 0.03 the retention tests are not powered** under any rule at these sizes (about 0.76 per public test). If M0's δ_e are 0.02 or 0.03, retention will mostly read INCONCLUSIVE unless item counts rise to about 4,000 per part, which the 6 days do not hold.
+- **If the spread between seeds is 0.03 instead of 0.015**, per-test power falls to about 0.88 and the conjunction is no longer powered. Five seeds cannot rescue a noisy training procedure. The measured spread is printed.
+- **Several lines.** In Tier 3 three lines each have two gain parts; with no true difference anywhere the chance that some part reads AHEAD is at most about 6 × 0.012 = 0.07 before the every-cell conditions, which lower it. The summary label "AHEAD OF SOME ALTERNATIVES" carries that family-wise figure. A retention AHEAD needs the alternative to FAIL, which is not a chance event of the hybrid.
 
-## 9. Outcome rules (closed)
+**Rule.** Before the freeze the code repeats this by simulation from the paired outcomes of the confirmation runs on D_cal, with M0's simulation code once it has passed its known-truth gate, under M0's rule as frozen. Sizes may be raised, never lowered, inside the generators' capacity and the cost rule. A part that cannot reach conjunction power 0.8 at its margin is NOT EVALUABLE (UNDERPOWERED), decided before any registered score.
 
-### 9.1 Events that stop the study before any outcome
+### 9.6 Controls and diagnostics (printed; in no label except where stated)
 
-NOT EVALUABLE (NO TEACHABLE PROCEDURE); NOT EVALUABLE (TEACHING MATERIAL SHORT); NOT EVALUABLE (ATTACHMENT NOT IDENTITY) if gate G-ATT cannot be passed; NOT RUN (PROJECTED COST ABOVE THE BOUND) if even the reduced design does not fit (section 12). Each is decided before any registered score.
+- Memory off: arm H with every gate at zero equals arm 0 bit for bit (gate G-ATT).
+- Values permuted within a block; the selector's confusion table; the share of base items on which arm R retrieved anything.
+- Addressing: the number of distinct rows that take 95 % of the read weight on each gain part, and the share of positions on untaught text where the no-read entry holds more than half the weight. Fewer than 5 % of a block's rows carrying 95 % of the weight prints **ADDRESS COLLAPSE** on line H.
+- **LOOK-UP SUFFICES (P)** if arm R acquires P.
+- Item-level regressions against the untouched reference, per part.
 
-### 9.2 Line H (always printed)
+## 10. Outcome rules (closed)
 
-"H: F ACQUIRED or NOT ACQUIRED; P ACQUIRED or NOT ACQUIRED; RETENTION HOLDS, FAILS (parts) or INCONCLUSIVE (parts)", with ADDRESS COLLAPSE and NOT CONVERGED AT U where they apply. If no arm acquires either capability: **NOT EVALUABLE (NOTHING ACQUIRED BY ANY ARM)** and no line below is printed.
+Labels are enumerated values in the records. Every line record holds its gain relation, its retention relation and its label as separate fields, and the summary is computed from the fields, never by searching text.
 
-### 9.3 Lines A, D1, D2 and R: one label for every pair (G, Rt)
+### 10.1 Terminal events that are not verdicts
+
+| Label | When |
+|---|---|
+| NOT EVALUABLE (NO TEACHABLE PROCEDURE) | Section 5 |
+| NOT EVALUABLE (TEACHING MATERIAL SHORT) | Section 5 |
+| NOT EVALUABLE (ATTACHMENT NOT IDENTITY) | Gate G-ATT cannot be passed |
+| NOT STARTED: PILOT (reason) | Section 8.3 |
+| NOT RUN (PROJECTED COST ABOVE THE BOUND) | No tier and U fit (section 13) |
+| NOT EVALUABLE (UNDERPOWERED) (parts) | Section 9.5, before any registered score |
+| STOPPED AT A RESOURCE CAP BY DECISION (stage) | A stage paused at its cap and the human lead declined an extension, or the bound leaves no room. Completed records are kept; no label of 10.3 is printed from a partial run |
+| ENGINEERING STOP (cause) | A code, environment, loader or guard failure |
+| ENGINEERING STOP — NON-FINITE VALUE (arm, cell) | A loss, parameter or logit that is not finite. The cell is not retried with another seed |
+
+### 10.2 Line H (always printed)
+
+"H (order …): F ACQUIRED or NOT ACQUIRED; P ACQUIRED or NOT ACQUIRED; RETENTION HOLDS, FAILS (parts) or INCONCLUSIVE (parts); backbone retention gated on four evaluations, two monitored", with MONITORED DROP, ADDRESS COLLAPSE, EDGE OF GRID and NOT CONVERGED AT U where they apply. If no arm acquires either capability in any order: **NOT EVALUABLE (NOTHING ACQUIRED BY ANY ARM)** and no line below is printed.
+
+### 10.3 Lines A, D1, D2 and R: one label for every pair (G, Rt)
 
 | G(C) ↓ / Rt(C) → | AHEAD | LEVEL | BEHIND | BOTH FAIL | INCONCLUSIVE |
 |---|---|---|---|---|---|
 | **AHEAD** | HYBRID AHEAD (GAIN AND RETENTION) | HYBRID AHEAD (GAIN) | TRADE-OFF (GAIN AHEAD, RETENTION BEHIND) | NEITHER RETAINS | INCONCLUSIVE (RETENTION) |
-| **LEVEL** | HYBRID AHEAD (RETENTION) | NO ADVANTAGE SHOWN (LEVEL) | HYBRID BEHIND (RETENTION) | NEITHER RETAINS | INCONCLUSIVE (RETENTION) |
+| **LEVEL** | HYBRID AHEAD (RETENTION) | NO ADVANTAGE SHOWN (LEVEL WITHIN ±0.05) | HYBRID BEHIND (RETENTION) | NEITHER RETAINS | INCONCLUSIVE (RETENTION) |
 | **BEHIND** | TRADE-OFF (RETENTION AHEAD, GAIN BEHIND) | HYBRID BEHIND (GAIN) | HYBRID BEHIND (GAIN AND RETENTION) | HYBRID BEHIND (GAIN); NEITHER RETAINS | HYBRID BEHIND (GAIN) |
-| **MIXED** | TRADE-OFF (GAIN MIXED) | TRADE-OFF (GAIN MIXED) | HYBRID BEHIND (RETENTION); GAIN MIXED | NEITHER RETAINS | INCONCLUSIVE (RETENTION); GAIN MIXED |
+| **MIXED** | TRADE-OFF (GAIN MIXED: BEHIND ON part) | TRADE-OFF (GAIN MIXED: BEHIND ON part) | HYBRID BEHIND (RETENTION; GAIN MIXED: BEHIND ON part) | HYBRID BEHIND (GAIN, part); NEITHER RETAINS | HYBRID BEHIND (GAIN, part); RETENTION INCONCLUSIVE |
 | **INCONCLUSIVE** | INCONCLUSIVE (GAIN) | INCONCLUSIVE (GAIN) | HYBRID BEHIND (RETENTION) | NEITHER RETAINS | INCONCLUSIVE |
 
-Every label names the parts behind it. A HYBRID AHEAD label is possible only when arm H's own retention HOLDS, by the definition of Rt. A TRADE-OFF is not an advantage: a lead on one reading does not pay for a deficit on the other. If arm D2 was not trained (section 12), line D2 reads **NOT TESTED (COST)** and the untouched sibling's scores are printed beside arm H's.
+Every label names its parts and orders. A HYBRID AHEAD label is possible only when the hybrid's own retention HOLDS. A TRADE-OFF is not an advantage. A line whose arm was not trained reads **NOT TESTED (COST)**; for D2 the untouched sibling's scores are printed beside the hybrid's.
 
-### 9.4 Study summary (first match wins)
+### 10.4 Study summary (first match wins; computed from the fields)
 
-1. NOT EVALUABLE (reason), from 9.1 or 9.2.
-2. **HYBRID BEHIND AN ALTERNATIVE (named lines)** if any line carries HYBRID BEHIND.
-3. **TRADE-OFF (named lines)** if any line is a TRADE-OFF.
-4. **INCONCLUSIVE (named lines)** if any line is INCONCLUSIVE.
-5. **NO ADVANTAGE SHOWN** if no line carries HYBRID AHEAD.
-6. **HYBRID AHEAD OF SOME ALTERNATIVES (named); NOT OF THE REST (named, with their labels)**.
-7. **HYBRID AHEAD OF EVERY REGISTERED ALTERNATIVE**, only when lines A, D1, D2 and R all carry HYBRID AHEAD. With line D2 NOT TESTED (COST) this label is not available.
+1. A terminal event of 10.1 or 10.2.
+2. **HYBRID RETENTION FAILS (parts, orders)** if arm H's own retention status is FAILS.
+3. **HYBRID BEHIND AN ALTERNATIVE (lines)** if any line has a gain relation BEHIND or MIXED, or a retention relation BEHIND.
+4. **TRADE-OFF (lines)** if any line is a TRADE-OFF.
+5. **INCONCLUSIVE (lines)** if any line is INCONCLUSIVE.
+6. **NO ADVANTAGE SHOWN** if no line carries HYBRID AHEAD.
+7. **HYBRID AHEAD OF SOME ALTERNATIVES (named); NOT OF THE REST (named, with their labels)**; lines NOT TESTED (COST) are named as untested.
+8. **HYBRID AHEAD OF EVERY REGISTERED ALTERNATIVE**, only when lines A, D1, D2 and R all carry HYBRID AHEAD. Not available when any line is NOT TESTED (COST), so not in Tiers 2 and 3.
 
-### 9.5 Suffixes
+### 10.5 Suffixes
 
-Each of lines A to R carries one generalisation suffix from P-out, read with the rules of 8.4: (HELD-OUT FAMILIES: AHEAD, NOT SEPARATED, BEHIND, INCONCLUSIVE or NEITHER ACQUIRED). Every line carries "(3 replicates, U = …)", NOT CONVERGED AT U where section 6.3 says so, and the fixed line of section 1. The analysis refuses to write a line without them.
+Each line carries the P-out suffix (HELD-OUT FAMILIES: AHEAD, LEVEL WITHIN ±0.05, BEHIND, INCONCLUSIVE or NEITHER ACQUIRED), "(5 seeds, U = …, tier …, orders run: …)", ONE ORDER ONLY in Tier 3, the flags of section 10.2, and the fixed line of section 1. The analysis refuses to write a line without them.
 
-## 10. Engineering requirements (the P10-I lessons, as requirements)
+## 11. Engineering requirements (the P10-I lessons, as requirements)
 
-The pattern is ADR-0025 section 11 and ADR-0033 section 13: one entry point and fixed launch scripts for rehearsals and the registered run; frozen inputs by SHA-256 from an import walk; raw outputs stored before scoring; analysis as pure functions over records, tested on a synthetic registry with a known answer for every cell of the table in 9.3 and every rule of 9.1, 9.2 and 9.4; every failed or refused attempt kept; checks run locally. The lessons of P10-I-S2 Part T (changelog rows 18 and 33 to 36) add:
+The pattern is ADR-0025 section 11 and ADR-0033 section 13: one entry point and fixed launch scripts for rehearsals and the registered run; frozen inputs by SHA-256 from an import walk; raw outputs stored before scoring; item scores in a sealed archive until the analysis stage; analysis as pure functions over records, tested on a synthetic registry with a known answer for every cell of 10.3 and every rule of 10.1, 10.2 and 10.4; every failed or refused attempt kept; checks run locally. From P10-I-S2 Part T (changelog rows 18, 33 to 36):
 
-1. **A cap stated in charged time is enforced on charged time.** One function returns a stage's charged seconds (the stage supervisor's wall clock, pauses excluded, as ADR-0031 section 17). Every cap comparison calls it. A test fails if any cap is compared with another clock.
-2. **The budget bound is stated twice and both are enforced:** B_wall, wall-clock hours from the first registered launch to the end of the report stage, pauses included; and B_charged, the sum of charged hours over registered stages. Proposed: 144 hours (6 days) and 120 hours. Work before the freeze has its own cap, proposed 60 charged hours. The plan refuses to be written if stage caps plus the extension reserve exceed either bound.
-3. **Caps by code:** stage cap = charged so far + 2 × projected remaining, from the measuring rehearsal's cost record, written into the candidate plan.
-4. **A registered way to extend a resource cap without a new freeze.** A stage that pauses at its cap may be extended by an extension record written to the run directory, which is outside the frozen set. The code accepts it only if: (a) its inputs are fields of the cost ledger (seconds, items done, items left) and nothing else, enforced by the record's schema; (b) the new cap is at most charged so far + 2 × projected remaining; (c) the total over all stages stays within B_wall and B_charged, which no extension can raise; (d) no public score exists yet, that is, the analysis stage has not started and item scores are still in the sealed archive; (e) at most two extensions per stage; (f) it names who authorised it and the record of that authorisation. An extension is never justified by, or computed from, an outcome value, and the freeze reserves the room: 15 % of B_charged is held back for extensions when the caps are written.
-5. **Scope on a cost projection, by a rule fixed here.** Tier 1 is the full design. If the measuring rehearsal projects Tier 1 above either bound, the code selects Tier 2: arm D2 is not trained (line D2 reads NOT TESTED (COST); the untouched sibling is still scored) and the descriptive arms are dropped. If Tier 2 does not fit, nothing runs and the question returns to the human lead. The tier is chosen once, before calibration reads any score, from the cost record alone. Replicates, orders, item counts and thresholds are never reduced.
-6. **Guards match this text exactly.** Section 10.1 lists every refusal the registered mode may make, in words. Each guard's code cites its row; a test compares the list of guards in the code with the list here and fails on any guard that is missing, extra or worded more strictly than its row. (Part T's launch was refused by a guard stricter than its ADR's sentence.)
-7. **Rehearsals exercise every registered-mode guard.** No guard runs in registered mode only. The counting rehearsal runs each guard against the real tree as it will stand at launch, merged files of other studies included, and records the list of guards executed; the freeze refuses unless that list equals the registered mode's list. A forced pause and resume, a forced identity pause and a forced cap pause with an extension record are each rehearsed.
-8. **Memory plan for at most three workers.** The registered plan states a measured peak per worker type and the code admits a worker only if the sum stays under 30 GiB and free memory is at least the worker's need plus 4 GiB, else it waits with a deadline. Expected, unmeasured [E]: light workers (H, A, scoring of S₀) about 6 to 8 GiB; heavy workers (D1, D2) about 12 to 16 GiB; at most one heavy and one light together, or three light. The teacher runs alone, one model in memory. The measuring rehearsal times one, two and three workers; the plan takes the fastest that fits. Workers on one GPU may not speed each other up; that is measured, not assumed.
-9. **Resumable stages.** Each completed training cell, generation block and scoring block is recorded atomically. A training cell checkpoints every 250 updates with optimiser and generator state; a resumed cell is marked. Identity differences pause and resume; code and environment errors are engineering stops.
-10. **No write in the study worktree during a registered run.** The run has its own worktree; status goes to the chat or another branch; nothing is committed, merged or written there between Decision 2 and the end of the report stage. Workers re-check a clean tree. Scratch goes to the git-ignored `experiments/_scratch/` in new directories; nothing is written to the system temporary directory; no wait without a deadline.
-11. **The quiet-machine question.** No registered label reads time, so no stage needs a quiet machine. Load is recorded at each stage start.
+1. **One clock.** Charged time is ADR-0031's: a stage supervisor's wall clock, pauses excluded (not ADR-0025's sum over worker processes). One function returns it; every cap comparison calls it; a test fails if a cap is compared with any other clock. Every hour in section 13 is on this scale.
+2. **One budget rule, one function.** `plan_total(tier, U, cost_record)` returns the sum over registered stages of 2 × the projected stage hours, plus the extension reserve of 10 % of B_charged. **A (tier, U) is admissible if and only if plan_total ≤ B_charged.** The choice of U, the choice of tier, the writing of the plan and every extension call this one function; nothing compares a bare projection with a bound. With B_charged = 132 hours the admissible projection is at most (132 − 13.2) / 2 = **59.4 hours**.
+3. **The bound, twice.** B_wall = 144 wall-clock hours (6 days) from the first registered launch to the end of the report stage, pauses included. B_charged = 132 charged hours, leaving 12 hours for the gaps between stages. Both are enforced (guard G-BOUND). Work before the freeze has its own cap: 72 charged hours (3 days), not inside the 6 days (decision 2).
+4. **Precedence, fixed.** Candidates are tried in this order and the first admissible one is taken: (Tier 1, 2,000), (Tier 1, 1,000), (Tier 2, 2,000), (Tier 2, 1,000), (Tier 3, 2,000), (Tier 3, 1,000), (Tier 3, 500); none: NOT RUN (PROJECTED COST ABOVE THE BOUND). The choice is made once from the measuring rehearsal's cost record, before calibration reads any score, and **checked again by the same function after the counting rehearsal** with the slower of the two measured rates (Part T's counting cells ran 20 to 45 % slower than its measuring rates). If the check fails, the next candidate is taken; if that changes U, the confirmation runs of section 8.3 are repeated at the new U. Seeds, item counts and thresholds are never reduced.
+5. **Caps by code:** stage cap = 2 × projected stage hours, written into the candidate plan by the function of item 2.
+6. **Extending a cap without a new freeze.** A stage paused at its cap may be extended by an extension record in the run directory (outside the frozen set). The code accepts it only if: (a) its inputs are cost-ledger fields only (seconds, units done, units left), enforced by the record's schema; (b) the new cap is at most charged so far + 2 × projected remaining; (c) plan_total with the new cap stays within B_charged, and B_wall is not exceeded; no extension can raise either bound; (d) the analysis stage has not started and item scores are still sealed; (e) at most two per stage; (f) **it carries the SHA-256 of an approval record committed on a branch other than the run's, and the code reads that file and verifies the hash**. An extension is never computed from or justified by an outcome value.
+7. **Guards match this text exactly.** Section 11.1 is the complete list of refusals. Each guard's code cites its row; a test fails on any guard that is missing, extra or stricter than its row. (Part T was refused at launch by a guard stricter than its ADR's sentence.)
+8. **Rehearsals exercise every registered-mode guard.** No guard runs in registered mode only. The counting rehearsal runs each one against the real tree as it will stand at launch, other studies' merged files included, and records the list executed; the freeze refuses unless it equals the registered mode's list. A forced pause and resume, a forced identity pause, and a forced cap pause with an extension record and its approval hash are each rehearsed.
+9. **Memory for at most three workers: measured, not assumed.** Draft 1's per-worker figures are withdrawn. The measuring rehearsal records the peak of every worker type at the registered sequence lengths; the plan is written from those. A worker is admitted only if the sum of registered peaks stays under 30 GiB and free memory is at least its peak plus 4 GiB; otherwise it waits with a deadline. A D1 worker's peak includes the second, frozen copy of S₀ that the stay-as-you-were term needs; H and A workers get the untouched distribution from the same model with their modules off. The teacher runs alone. One, two and three workers are timed; the plan takes the fastest that fits.
+10. **Resumable stages.** Completed cells and blocks are recorded atomically; a training cell checkpoints every 250 updates with optimiser and generator state; a resumed cell is marked. Identity differences pause and resume.
+11. **No write in the study worktree during a registered run.** Own worktree; status to the chat or another branch; nothing committed, merged or written there between Decision 2 and the end of the report stage. Scratch in new directories under the git-ignored `experiments/_scratch/`; nothing in the system temporary directory; no wait without a deadline.
+12. **No stage needs a quiet machine**: no label reads time. Load is recorded at each stage start.
+13. **A single input-output choke point.** Every file the study opens goes through one function, which refuses paths under M0's sealed directory; a static test finds any other `open`. Seed derivation by addition is likewise found by a static test.
 
-### 10.1 Registered-mode guards (the complete list)
+### 11.1 Registered-mode guards (the complete list)
 
-| Id | Refuses when |
+| Id | Refuses or stops when |
 |---|---|
 | G-ID | A frozen input's SHA-256 differs from the freeze record (pause, resumable) |
 | G-PLAN | The plan file's hash differs from the one the counting rehearsal recorded |
+| G-CAL | A calibration record's code or thresholds hashes differ from the frozen files |
 | G-TREE | The study worktree has an uncommitted change to a tracked file |
-| G-FOREIGN | Another study's freeze record names this worktree's path or this study's run directory. The presence of other studies' freeze records in the tree is not a refusal |
-| G-CAP | A stage's charged seconds reach its cap (pause; extension by requirement 4) |
-| G-BOUND | A launch or extension would take the total above B_wall or B_charged |
+| G-FOREIGN | Another study's freeze record names this worktree's path or this study's run directory. The mere presence of other studies' freeze records is not a refusal |
+| G-CAP | A stage's charged seconds reach its cap (pause; extension by requirement 6) |
+| G-BOUND | A launch or extension would take plan_total above B_charged or the elapsed time above B_wall |
 | G-MEM | Admitting a worker would exceed the memory plan (wait with a deadline, then pause) |
-| G-SEAL | Any path under M0's sealed directory is opened, other than by the fingerprint process |
-| G-ATT | With every gate at zero, arm H's logits differ from arm 0's on the gate's fixed prompts; or arm A's and D2's with a new adapter differ from their base |
-| G-OVERLAP | A teaching item matches an evaluation item (section 6.4) |
-| G-SEED | A seed outside the allocated blocks is used, or one is derived by addition |
+| G-SEAL | The choke point is asked for a path under M0's sealed directory |
+| G-LOAD | The loader gate of section 3 fails |
+| G-ATT | (a) Arm H with every gate at zero differs from arm 0 on the fixed prompts; (b) **after appending block 2 with gate 0, arm H's logits differ from the step-1 model's**; (c) arm A's or D2's model with a new adapter, or with the selector choosing "none", differs from its base. All bit for bit |
+| G-POOL | A P11-S1 item matches an item of M0's tuning or development pools, or the fingerprint process reports a sealed match |
+| G-CAPACITY | M0's capacity gate fails for the added demand |
+| G-OVERLAP | A teaching item that matches an evaluation item (section 6.4) is still in the material |
+| G-PARAM | An adapter's parameter count is above its target or more than 0.1 % below |
+| G-FINITE | A loss, parameter or logit is not finite |
+| G-SEED | A seed outside the allocated blocks is requested from the seed function |
 | G-LINE | The analysis is asked to write a label without the fixed line and suffixes |
 
-## 11. Dependencies
+## 12. Dependencies
 
-### 11.1 What must exist from M0 before P11-S1 can be frozen
+### 12.1 What must exist from M0 before P11-S1 can be frozen
 
 | M0 output | Used for |
 |---|---|
-| The human lead's model list (choice 1) and the pinned revisions and file hashes of S₀, the sibling and the Qwen teacher (D0b) | Sections 3 and 4 |
-| The route by which models are run (choice 8), its code and, under option 3, its equivalence records | Every model load; the training path |
-| The load gate's results: precision, batch sizes, repeat identity (G-load) | Scoring on M0's stack; the memory plan |
-| The frozen generators and their G-gen record for R1, R2, M1, C1 and K0; the family partition into parts A and B | Teaching and evaluation items; held-out families |
-| The one-system record: templates, chosen formats, level ranges, token limits, answer grammars, scorers and their hand-label test (R1) | Every score |
-| The public development items and reserve for L1, K1, K2 | RET-BASE |
-| M0's development scores of S₀, the sibling and the teacher per part, with TEACHER AHEAD and the floor and ceiling flags | The choice of P; the band |
+| The model list (choice 1), pinned revisions and file hashes of S₀, the sibling and the Qwen teacher | Sections 3, 4 |
+| The route by which models are run (choice 8), its code, its equivalence records, and the one-off library step that tokenises stored sequences | Every load; G-LOAD |
+| The domain list (choice 2): which of R1, R2, M1, C1 exist | The choice of P; RET-BASE |
+| The load gate's results: precision, batch sizes, repeat identity | Scoring; the memory plan |
+| The frozen generators and G-gen record, **after M0's repairs: enough distinct lineages; procedures duplicated between parts A and B removed; the ambiguous lineage `R1.categories_follow` fixed; second solvers written by a context other than the implementer's** | Teaching and evaluation items; P-out as held out; the acceptance filter, which trusts the generator's answer |
+| The family partition into parts A and B | Held-out families |
+| The one-system record: templates, formats, level ranges, token limits, grammars, scorers and their hand-label test | Every score |
+| Public development items and reserves for L1, K1, K2 | RET-BASE; calibration |
+| M0's development scores of S₀, the sibling and the teacher, with TEACHER AHEAD and the band flags | The choice of P and of the gated private part |
 | δ_e per evaluation (choice 3) | RET-BASE margins |
-| The sampling unit and strata rule, and a power simulation that has passed its known-truth gate | Sections 8.1 and 8.5 |
-| The sealed pools' fingerprint process | The disjointness check |
-| The download ledger total and M0's seed allocation | Sections 3 and 7 |
+| The sampling-unit rule as frozen (cluster = lineage, unless the human lead takes choice 19), and a power simulation that has passed its known-truth gate | Sections 9.1, 9.5 |
+| The sealed-stage fingerprint process, **extended to take P11-S1's items** | G-POOL |
+| The ruling on the WikiText-2 bytes (choice 14) | The stay-as-you-were term |
+| The download ledger total; M0's seed allocation | Sections 3, 7 |
 
-**State today.** M0's locked-environment stage is implemented and audited, and stands at an engineering stop (`docs/reviews/adr-0033-m0-2026-11-20/STATUS_AFTER_I0A.md`): the power simulation fails its known-truth gate, and 5 to 7 distinct lineages per part exist where the design needs hundreds. Both bear on P11-S1 directly. Nothing of M0 beyond that stage exists: no package, no model, no score.
+**State today.** M0's locked-environment stage is implemented and audited and stands at an engineering stop (`docs/reviews/adr-0033-m0-2026-11-20/STATUS_AFTER_I0A.md`). No package, model or score of M0 exists.
 
-### 11.2 What can be implemented now, in the locked environment, without M0
+### 12.2 For the implementer: what is built now, on a toy model, in the locked environment (stage S1-a)
 
-On a small random-weight model of the Qwen block shape (for example 2 blocks of width 64), with synthetic items: the expansion blocks and the read; LoRA; the sequence policies of every arm; the training loop with the stay-as-you-were term; checkpoints and resume; arm R's two similarity rules; the readings, relations, table and summary of sections 8 and 9 with their synthetic known-answer registry; caps, the extension record, the tier rule, the guards and their parity test; the plan, freeze and rehearsal code; the seed derivation. Not possible before M0: anything that loads a real checkpoint or tokenizer, the items, the prompts, the scorers, the choice of P, the margins and every measured number.
+Authority: the human lead's word of 2026-11-23, "I would like to draft and implement each then estimate time and after that we can decide what goes first". No download, no package, no real checkpoint. The toy model is a decoder of the Qwen block shape with random weights (2 blocks, width 64, grouped-query attention, vocabulary 512), built in `studies/p11s1/toy.py`; the real loader is injected later behind the same interface.
 
-## 12. Stages
+| Module | Contents and interface | Tests (`tests/test_p11s1_*.py`) |
+|---|---|---|
+| `backbone.py` | The interface a model must offer: `forward(ids, hooks) -> logits`, `hidden_at(site)`, `num_blocks`, `width`, `linear_modules()` | Toy model satisfies it; causal masking |
+| `memory.py` | `MemoryBlock(n_rows, width, key_width, seed)`; `HybridMemory.append_block()`, `.read(h) -> (r, trace)`, `.freeze_block(j)`; per-block top-8, no-read entry, gate; zero-gate blocks skipped | Identity at gate 0 and at append, bit for bit; ties to the lowest index; gradients reach only selected rows, the head, the no-read score and the gate; frozen block unchanged after step 2; parameter count 3,989,570 at the registered sizes |
+| `lora.py` | `LoraAdapter(model, targets, ranks)`; `allocate_ranks(config, target) -> ranks` (the rule of 4.8) | Identity at initialisation; the three worked figures of 4.8 reproduced; never above target; within 0.1 % |
+| `selector.py` | `Selector(width, n_classes)`; training on stored prompt states; inference choice | "None" is identity; a planted two-class case is learned |
+| `dense.py` | Full fine-tuning set-up, the upper-half option, the frozen reference copy | Only the listed parameters change |
+| `retrieval.py` | TF-IDF and hidden-state similarity over stored token sequences; threshold θ; prompt assembly from stored segments | Below θ the prompt equals arm 0's; deterministic order; the 1 % rule on a synthetic set |
+| `train.py` | One step function for every arm: chunked loss, stay-as-you-were term, AdamW, clip, checkpoint and resume | Resume is bit-identical to an uninterrupted run; chunked loss equals the unchunked loss; gradient check (G-LOAD part 1) on the toy |
+| `sequence.py` | The two steps per arm and order; snapshots | Step 2 leaves step-1 parts frozen where the arm says so |
+| `stats.py` | The bound of 9.1 under **both** sampling-unit rules; every-cell conditions; the normal-approximation power table | Known-answer cases, including a planted seed spread and a planted lineage spread; the two rules differ where they should |
+| `quantities.py`, `labels.py`, `analysis.py`, `report.py` | Sections 9.3, 9.4, 10 as pure functions over records; labels as enums | A synthetic registry with a hand-computed answer for all 25 cells of 10.3, every rule of 10.1, 10.2 and 10.4, both orders and one order, swapped records (must fail), missing suffix (must refuse) |
+| `caps.py`, `plan.py` | `plan_total`; the precedence of requirement 4; extension records with approval hash | The 59.4-hour limit; a projection of 60 hours is refused by the same function that picks the tier; an extension without a valid approval hash is refused |
+| `guards.py` | Every row of 11.1, each citing its id | The parity test of requirement 7; every guard fires on a planted fault |
+| `calibration.py` | Grids, edge rule, criterion, structural choice, pilot, validity hashes | Planted cases for each rule |
+| `seeds.py`, `io.py` | SHA-256 derivation; the choke point | Static tests of requirement 13 |
+| `stages.py`, `rehearsal.py`, `freeze.py`, `launch/` | Stage runner, both rehearsals in a dry profile, freeze | A dry end-to-end run on the toy, with the forced pauses |
+
+Not possible before M0: anything that loads a real checkpoint or stored token ids; the items, prompts and scorers; the choice of P; the margins; every measured number. After S1-a the implementer reports measured toy-scale timings only as engineering records; the study's cost estimate is replaced at the measuring rehearsal, not before.
+
+## 13. Size, tiers and cost — ESTIMATES, nothing measured
+
+**Basis.** The reviewer's figures, which are less favourable than draft 1's and are taken here: about 1.0 to 2.5 seconds per procedure update on the frozen student at these lengths (central 1.3 with the shorter answers), about 0.3 for a facts update; 140 to 550 output tokens per second for the student (ADR-0033 section 11) and about 300 tokens per worked item, so about 1.0 second per worked item (range 0.45 to 2.5); dense training 1.5 times and the sibling 3 times the student's cost; 30 to 100 tokens per second for the teacher.
+
+| Tier | What runs | What is cut, and its price |
+|---|---|---|
+| 1 | Both orders; 5 seeds each; H, A, D1, D2, R; descriptive arms | Nothing |
+| 2 | Both orders; 5 seeds each; H, A, D1, R; H-oracle | D2 untrained: **line D2 NOT TESTED (COST)**, so "better than a larger dense network" is not answered. Descriptive arms dropped |
+| 3 | **One order, drawn by seed**; 5 seeds; H, A, D1, R; H-oracle | As Tier 2, and the second order: every label reads ONE ORDER ONLY; order effects are not seen |
+
+Cuts in every tier against draft 1, and their price:
+
+- **Backbone retention gated on four parts, monitored on two** (was nine gated). A regression on an unscored part is not seen; a monitored one is printed but cannot fail the arm.
+- **P-out at 500 items** (was 1,500): the generalisation suffix is less sharp.
+- **Teacher answers limited to 192 tokens and 3,000 teaching items** (was 4,000 with no length limit): the procedure is taught from shorter, possibly easier, worked answers.
+- **Seeds rose from 3 to 5 per order** because the seed is now a sampling unit; that is why one order, not two, is what fits.
+
+| Work, charged hours | Tier 3 central (range) | Tier 2 central | Tier 1 central |
+|---|---|---|---|
+| Training, U = 2,000 (U = 1,000 is half) | 16 (8–32) | 31 | 58 |
+| Worked-item scoring: about 78,000 to 101,000 item-equivalents in Tier 3 | 25 (10–70) | 45 | 95 |
+| Direct-mode scoring | 3 (1.5–6) | 6 | 7 |
+| Gates, analysis, report | 2 | 2 | 3 |
+| **Registered run** | **46 (20–110); 38 at U = 1,000** | **84; 68 at U = 1,000** | **about 160** |
+| Admissible under requirement 2 (projection at most 59.4 h) | **Yes at central rates, with about 13 hours to spare; no if worked-item scoring is slower than about 1.5 s per item** | No at central rates | No |
+
+**Plainly.** Tier 3 is the design expected to run: about 1.9 days central inside a 6-day bound, with caps at twice the projection. Tier 2 fits only if the measured rates are at least 30 % better than central. Tier 1 does not fit on any plausible figure. **A design that also answers the larger-dense-network line inside 6 days is not available on these estimates**; it is put to the human lead as decision 6. If the measuring rehearsal shows even Tier 3 above the limit, nothing runs and the question returns to him.
+
+**Before the freeze (separate cap, 72 charged hours = 3 days):**
+
+| Work | Central | Range |
+|---|---|---|
+| Teaching material: 6,000 teacher answers of at most 192 tokens | 7.5 h | 4–14 |
+| Measuring rehearsal | 4 h | 2–8 |
+| Calibration at its real size: 36 trainings of 500 updates with their scoring, up to 6 edge runs, 6 confirmation runs at U, the power simulation | 12 h | 6–35 |
+| Counting rehearsal | 8 h | 4–30 |
+| **Total** | **about 32 h (1.3 days)** | **16–90 h (0.7–3.8 days)** |
+
+**The whole study's machine time:** about 78 hours central (3.3 days); at the bounds, 6 days plus 3 days. If "6 days for any test" is read as covering the work before the freeze too, the run's bound falls to 60 charged hours, the admissible projection to 27 hours, and no tier fits at central rates (decision 2). None of these figures is a measurement or an efficiency statement.
+
+## 14. Stages
 
 | Stage | Content | Needs |
 |---|---|---|
-| S1-a | Implementation of section 11.2 in the locked environment; `ruff`, `mypy`, `pytest` locally | Decision 1 |
+| S1-a | Section 12.2; `ruff`, `mypy`, `pytest` locally | Decision 1 |
 | S1-a audit | `arbor-auditor`, a separate context, from code and records only | S1-a |
-| S1-b0 | Real loaders attached; gate G-ATT on the real student; teaching and evaluation items generated; the overlap and disjointness checks | Every row of 11.1 |
-| S1-b1 | Teaching material: the teacher's worked answers, filtered by rule; frozen by hash | S1-b0 |
-| S1-b2 | Measuring rehearsal: seconds per update of every arm, seconds per item of every scoring kind, peak memory per worker type, one to three workers; caps, U and the tier written by code | S1-b1 |
-| S1-b3 | Calibration on D_cal: rate and structural option per arm; arm R's similarity rule; the convergence flag; the power simulation | S1-b2 |
-| S1-b4 | Counting rehearsal against the candidate plan: every registered stage, every guard, the forced pauses | S1-b3 |
-| F | Freeze. Refuses unless the plan's hash is the one S1-b4 recorded, the guard lists match, the registry revision exists and every number of the config is confirmed by the human lead | S1-b4; the implementation audit |
+| S1-b0 | Real loaders; G-LOAD and G-ATT on the real student; items generated; the order drawn; overlap, pool and capacity checks; removal count | Every row of 12.1 |
+| S1-b1 | Teaching material: teacher answers, filtered; frozen by hash | S1-b0 |
+| S1-b2 | Measuring rehearsal; memory peaks; tier, U and caps by `plan_total` | S1-b1 |
+| S1-b3 | Calibration, look-up threshold, confirmation runs, pilot, power simulation | S1-b2 |
+| S1-b4 | Counting rehearsal against the candidate plan; every guard; forced pauses; the second `plan_total` check | S1-b3 |
+| F | Freeze. Refuses unless: plan hash as recorded by S1-b4; guard lists equal; registry revision present; every number of both config files confirmed by the human lead | S1-b4; the implementation audit |
 | — | **Decision 2 (the human lead)** | F |
-| Run | gates → train → generate → score (sealed archive) → analysis, once → report | Decision 2 |
+| Run | gates → train → generate → score (sealed) → analysis, once → report | Decision 2 |
 | V | `arbor-auditor` recomputes every label from raw records with code that imports nothing from the study; the outcome record is written only after that | Run |
 
-## 13. Cost — an ESTIMATE, not measured
-
-No training or generation rate has been measured on this stack. Basis: ADR-0033 section 11's guess of 140 to 550 output tokens per second in aggregate for the student and 30 to 100 for a 9B model, and the drafter's guess of 0.3 to 1.0 seconds per update for the frozen student at batch 16 [E]. Arm D1 is taken as 1.5 times and arm D2 as 3 times the student's cost.
-
-| Work | Tier 1 | Tier 2 |
-|---|---|---|
-| Training at U = 2,000 (verdict arms, three replicates; descriptive arms once) | 14–48 h | 7–23 h |
-| Generation and scoring (about 450,000 / 243,000 worked-item equivalents) | 31–125 h | 17–68 h |
-| Gates, analysis, report | 1–3 h | 1–3 h |
-| **Registered run** | **46–176 h** | **25–94 h** |
-| Before the freeze: teaching material 7–22 h; measuring rehearsal 3–8 h; calibration 3–10 h; counting rehearsal 8–20 h | 21–60 h | the same |
-
-Against 144 wall-clock hours, Tier 1 fits only toward the fast end of the range; Tier 2 fits across it. The measuring rehearsal replaces every figure. Wrong by a factor of three either way would not surprise the drafter. None of these figures is an efficiency statement.
-
-## 14. Files
+## 15. Files
 
 New files only. `uv.lock` and `pyproject.toml` do not change by this specification.
 
-- `studies/p11s1/`: `memory.py`, `lora.py`, `dense.py`, `retrieval.py`, `teach.py`, `train.py`, `generate.py`, `score.py`, `quantities.py`, `labels.py`, `analysis.py`, `report.py`, `plan.py`, `caps.py`, `guards.py`, `stages.py`, `rehearsal.py`, `freeze.py`, `seeds.py`, `launch/`, `freeze/`, `README.md`.
-- `configs/p11s1_hybrid.toml`: every threshold, size, grid, cap, bound and seed of this document. A test asserts that every number in this ADR equals the config's value.
+- `studies/p11s1/`: the modules of section 12.2, `launch/`, `freeze/`, `README.md`.
+- `configs/p11s1_hybrid.toml` (thresholds, sizes, grids, seeds) and `configs/p11s1_caps.toml` (caps and bounds). A test asserts that every number in this ADR equals the configs' values.
 - `tests/test_p11s1_*.py`.
-- Results: `results/p11s1-freeze-<date>/`, `results/p11s1-run-<date>/`. Run directories under the git-ignored `experiments/`.
+- `results/p11s1-freeze-<date>/`, `results/p11s1-run-<date>/`; run directories under the git-ignored `experiments/`.
 
-## 15. Honest limits, and what would count against the hybrid
+## 16. Honest limits, and what would count against the hybrid
 
-**What would falsify the hybrid's advantage here.** Any of: arm H does not acquire a capability that arm A or D1 acquires (the look-up F included: a memory that cannot learn facts from text has failed on its home ground); HYBRID BEHIND on any line; arm H's retention FAILS on any untaught evaluation, which means the memory disturbs the backbone it is meant to leave alone; line R at HYBRID BEHIND or NO ADVANTAGE SHOWN, which means plain look-up does as well and the trained memory adds nothing on these tasks; line D2 at HYBRID BEHIND, which means the extra bytes are better spent on a larger dense model; ADDRESS COLLAPSE. A TRADE-OFF is also not the advantage asked about.
+**What would falsify the hybrid's advantage here.** The pilot stopping on facts; arm H not acquiring a capability an alternative acquires; HYBRID BEHIND on any line; HYBRID RETENTION FAILS, which means the memory disturbs the backbone it is meant to leave alone; line R at HYBRID BEHIND or NO ADVANTAGE SHOWN, which means plain look-up does as well; line A at NO ADVANTAGE SHOWN, which means adapters with a selector already retain and gain as well; ADDRESS COLLAPSE. A TRADE-OFF is not the advantage asked about.
 
-**What the drafter expects, stated before any observation.** Addressing learned from natural text is the weakest point. On the procedure, the larger model may be ahead before any teaching. Plain look-up is expected to be strong on facts and weak on the procedure. Full fine-tuning is expected to fail retention. None of this is a measurement.
+**What the drafter expects, before any observation.** Addressing learned from natural text is the weakest point. Adapters with a selector are a strong retention baseline, and line A is more likely LEVEL than AHEAD. Look-up is expected strong on facts and weak on the procedure. Full fine-tuning is expected to lose retention. None of this is a measurement.
 
 **Limits.**
 
-- Two capabilities, one backbone, one memory size, one teacher, three replicates. A label says nothing beyond them.
-- Three replicates do not estimate the spread between training seeds; bounds are conditional on these seeds.
-- The verdict equalisation is exposure. Under matched compute or matched time the order may differ; that reading is printed and carries no label.
-- Every trained arm receives the stay-as-you-were term. The study does not show retention without it.
-- Append-and-freeze protects old rows by construction; what is tested is whether new rows displace them, at one step of growth. Many steps are untested.
-- Private generated evaluations are narrower than human-written ones. If M0 treats lineages as strata, every label means "on these registered task families".
-- Facts are invented, so F-para tests recall under a changed question, not understanding. P-out is the only reading of generalisation to new task families, and it is a suffix.
-- The read scans every key. Nothing here bears on reading a large memory cheaply.
-- Evaluation and teaching code are written by agents of one provider; they are not independent authors in the strong sense.
-- Whether torch 2.8.0 trains these models on this machine in the planned precision is not known.
+- Two capabilities, one backbone, one memory size, one teacher, five seeds, and in the expected tier one order and no larger-model line.
+- Five seeds give a bound on 4 degrees of freedom; a seed spread above about 0.02 leaves retention unpowered.
+- The verdict equalisation is exposure; under matched time the order may differ.
+- Every trained arm receives the stay-as-you-were term; retention without it is not shown.
+- One step of growth. Reads grow by eight rows per block; many blocks are untested.
+- Backbone retention is gated on four evaluations.
+- Private generated evaluations are narrow, and under choice 19 a label means "on these registered task families".
+- Facts are invented: F-para tests recall under a changed question.
+- No trained dense retriever is compared in arm R.
+- The read scans every key; nothing here bears on reading a large memory cheaply.
+- A LEVEL label allows a true difference of up to 0.05.
+- Evaluation and teaching code come from agents of one provider.
+- Whether torch 2.8.0 trains these models in float32 on this machine at useful speed is not known.
 
-## 16. Decisions for the human lead
+## 17. Decisions for the human lead
 
-1. **Standing.** (a) P11-S1 stands beside the M ladder as its own study, with its own labels and the fixed line of section 1 (**recommended**); (b) it is declared to be rungs M1a to M3 at the level of conventional adaptation. Under (a) the ladder is untouched and nothing of ADR-0032 is amended.
-2. **The budget rule.** "Up to 6 days for any test" is read as 144 wall-clock hours of the registered run on this one Mac, with 120 charged hours inside it, and 60 charged hours for the work before the freeze counted separately (**recommended reading, unconfirmed**). If the 6 days cover everything, Tier 2 is the expected design.
-3. **Models and their fetch.** The set is M0's choice 1. For P11-S1 alone the drafter would take set B: the smallest student, no thinking switch, a 135M precedent for the same architecture family in plain torch; the facts that separate A from B are still unverified. Whether S₀, the sibling and the Qwen teacher may be fetched ahead of the rest of M0's set.
-4. **How the models are run** (M0's choice 8). **Recommended for P11-S1: option 3**, the plain-torch re-implementation on the locked environment, because this study trains through the model. No lockfile amendment is asked for.
-5. **What is taught.** F from the K0 generator and P chosen by rule from M0, with the Qwen teacher's rule-checked worked answers as material (**recommended**); or P taught from rule-made worked solutions with no teacher (cheaper by 7 to 22 hours, and then not teacher transfer).
-6. **The dense alternative.** Both D1 (full fine-tuning of the same backbone) and D2 (the sibling with an adapter) as verdict lines, with D2's training dropped first on a cost projection (**recommended**); or D1 alone.
-7. **The adapter with replay.** Descriptive in this study (**recommended**), because replay gives the adapter stored data the hybrid does not get; or a fifth verdict line.
-8. **Every number:** γ_F 0.20, γ_P 0.05, μ 0.03, ρ 0.05, the 0.05 band of NOT SEPARATED; N 4,096, key width 64, top-8, temperature 0.2; 2,048 facts, 4,000 teaching items; 1,500 and 1,000 scored items; three replicates; the ladder of U; the background quarter; B_wall 144, B_charged 120, 60 before the freeze. Recommended as proposed; all his before the freeze.
-9. **The sampling unit** (M0's open stop). P11-S1 inherits M0's rule. **Recommended:** the auditor's option, lineages as registered strata, with every label worded "on these registered task families".
-10. **The oracle-address diagnostic for facts.** Include, one replicate, labelled, in no verdict (**recommended**); or leave out.
-11. **Seed blocks** 410001–419999, 341001–341999 and 954001–954999, subject to the auditor's registry revision.
-12. **Decision 1** (stage S1-a and its audit, locked environment, toy model only) and later **Decision 2** (the registered run). Neither is given.
+1. **Standing.** (a) Beside the M ladder, own labels (**recommended**; the reviewer agrees); (b) declared to be rungs M1a to M3.
+2. **The budget rule.** 6 days = 144 wall-clock hours for the registered run, with 132 charged hours inside; the work before the freeze capped separately at 72 charged hours (3 days) (**recommended; the lead's reading, unconfirmed**). The reviewer prefers the conservative reading, 6 days for everything; on the estimates no tier then fits.
+3. **Models.** M0's choice 1. For this study the drafter and the reviewer would take set B. Early fetch of S₀, the sibling and the Qwen teacher, only after choice 1.
+4. **How the models are run** (M0's choice 8). **Recommended: option 3**, with the gate G-LOAD.
+5. **What is taught.** Invented facts and one procedure chosen by rule, from the Qwen teacher's rule-checked answers of at most 192 tokens (**recommended**).
+6. **The larger dense model.** On the estimates it cannot be tested inside 6 days. (a) Accept line D2 as NOT TESTED (COST) in this study and specify it as a follow-on study on the same frozen items (**recommended**); (b) allow about 4 further days for Tier 1; (c) drop arm D1 instead and train D2, which the drafter does not recommend because D1 is the parameter-matched dense alternative.
+7. **One order or two.** Tier 3 runs one order drawn by a registered seed, as ADR-0032's rule allows (**recommended, because it is what fits**); or both orders at about 84 hours.
+8. **Every number:** γ_F 0.20, γ_P 0.05, μ 0.03, ε 0.05, ρ 0.05, σ_plan 0.015; N 4,096, key width 64, top-8 per block, temperature 0.2; 2,048 facts; 3,000 teaching items of at most 192 answer tokens; 1,500 scored items per gated part, 500 for P-out, 300 per monitored part; 5 seeds; the grids of 8.1; U from {500, 1,000, 2,000}; caps at twice the projection, 10 % reserve; 144, 132 and 72 hours.
+9. **The sampling unit (ADR-0033 choice 19).** The draft keeps M0's approved rule, lineage = cluster. Under it the private evaluations are powered only if M0 is repaired to hundreds of lineages. The reviewer's view: for this study the taught lineages are fixed by design, so lineages should be strata, with entities as clusters for facts where an entity has several facts, and labels worded "on these registered task families". **The drafter recommends the reviewer's view for P11-S1**; it amends an approved rule and is yours alone. Section 9.5 has both power statements.
+10. **Line A's variant.** Adapters with a learned selector carry line A; the always-on variant is descriptive (**recommended**).
+11. **The pilot.** Stop before the registered run if the hybrid's calibration gain on facts is under γ_F/2, or if no arm reaches γ_P/2 on the procedure (**recommended**).
+12. **The hybrid's own design.** It gets no term against address collapse and one read site. (a) Keep it plain in this study and let the pilot report (**recommended**); (b) add a load-balancing term before the freeze, as a registered part of the design.
+13. **The oracle-address diagnostic for facts**, one seed, labelled, in no verdict (**recommended: include**).
+14. **The WikiText-2 bytes** (ADR-0033 choice 14): the stay-as-you-were term uses them. Recommended as there: count them in the ledger.
+15. **Seed blocks** 410001–419999, 341001–341999 and 954001–954999, subject to the auditor's registry revision.
+16. **Decision 1** (stage S1-a and its audit: toy model, locked environment) after this draft is re-reviewed; **Decision 2** not before M0 and the freeze. Neither is given by this document.
 
-## 17. Approval record
+## 18. Review 1: every defect and what was done
 
-No approval exists. No review has been performed. `Astra review: NOT_PERFORMED`. Claude review is not Astra review.
+| Defect | Change | Where |
+|---|---|---|
+| B1 pooling over orders | Every reading is per order; lines take the conjunction over the orders run, as ADR-0032's retention rule; Tier 3 runs one order drawn by seed | 1, 5, 9.1, 9.3, 9.4 |
+| B2 append not an identity | Per-block top-8, softmax, no-read entry and gate; zero-gate blocks skipped; G-ATT (b) | 4.2, 11.1 |
+| B3 parameter match unreachable | Per-module rank allocation by a fixed rule; never above, at most 0.1 % below; arithmetic shown; guard G-PARAM | 4.8 |
+| B4 budget arithmetic | One function, `plan_total`; admissible projection 59.4 h stated; fixed precedence; second check after the counting rehearsal; calibration costed at its real size | 11 (2–5), 13 |
+| B5 D2's reference | Arm 0-big for acquisition and retention | 9.2, 9.3 |
+| B6 power under the approved rule; seed as a unit | Three-column power table (as approved with G 5–7, as approved repaired, choice 19); consequence stated; seed variance in every bound, 5 seeds, t on 4 degrees of freedom; facts one per entity | 7, 9.1, 9.5 |
+| R1 adapter with learned selector | It is arm A and carries line A; always-on is descriptive | 4.3, 4.7 |
+| R2 look-up abstention | Threshold θ fixed on calibration items by the 1 % rule | 4.6 |
+| R3 rate search | Grids, edge rule, criterion with a retention condition, equal budget | 8.1 |
+| R4 pilot | NOT STARTED: PILOT, thresholds for the human lead | 8.3 |
+| R5 precision | float32 training for all; D1 scored in float32 against arm 0-fp32; cast losses recorded | 4.9 |
+| R6 lengths, initialisation, ties, chunking | Stated | 4.2, 6.3 |
+| R7 13-gram on boilerplate | Template text masked; removal count measured before the threshold | 6.4 |
+| R8 terminal labels | Added | 10.1 |
+| R9 approval hash in extensions | Added and verified by code | 11 (6) |
+| R10 guard list; calibration validity | List completed (G-CAL, G-LOAD, G-POOL, G-CAPACITY, G-PARAM, G-FINITE, G-ATT b); rule 4 carried; caps in a separate file; static tests and a choke point | 8.4, 11 (13), 11.1 |
+| R11 symmetric every-cell conditions; seed interval | Every directional reading has its condition; the seed term is inside the registered bound | 9.1 |
+| R12 M0 repairs as dependencies | Listed | 12.1 |
+| R13 band against μ | Band kept at 0.05, named in the label, limit stated; his number | 9.4, 16, 17 (8) |
+| R14 table and summary | The two MIXED cells carry HYBRID BEHIND; summary rule 2 names a failing hybrid; rule 3 reads fields | 10.3, 10.4 |
+| R15 WikiText-2 ruling | Decision 14; dependency | 6.3, 12.1, 17 |
+| R16 loader gate | G-LOAD: gradient check, stored tokens, failure label | 3 |
+| R17 pre-freeze cap and the 6-day reading | Costed at 32 h central, cap 72 h; both readings and the total stated | 13, 17 (2) |
+| R18 memory figures | Withdrawn; measured; D1's reference copy counted | 11 (9) |
+| A1 power arithmetic | Recomputed throughout under the new bound | 9.5 |
+| A2 retriever limit | Stated | 4.6, 16 |
+| A3 D1 and D2 named for what they are; vacuous byte equalisation | Applied; dropped | 4.4, 4.5, 4.8 |
+| A4 the hybrid's design strength | Stated as a non-claim and put as decision 12 | 1, 4.2, 17 |
+| A5 per-lineage and per-task differences | Printed | 9.1 |
+| A6 family-wise rate | Stated on the summary label; no correction applied, because the every-cell conditions already lower it and a correction on 4 degrees of freedom would remove most of the power | 9.5 |
+| A7 labels as enums | Applied | 10 |
+| A8 level-stratified draw; teacher accuracy | Applied; P needs teacher accuracy of at least 0.60 | 5 |
+| A9 charged-time scale | ADR-0031's, stated | 11 (1) |
+| A10 calibration facts | A separate set of 2,048 | 6.4, 8.2 |
+| A11 seed blocks in later revisions | Revision 7 searched by pattern, no hit; revision 6 not searched; left to the auditor | 7 |
+
+## 19. Approval record
+
+No approval exists. Draft 2 has not been reviewed. `Astra review: NOT_PERFORMED`. Claude review is not Astra review.
