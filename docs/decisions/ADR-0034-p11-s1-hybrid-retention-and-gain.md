@@ -1,26 +1,26 @@
 # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expandable, sparsely read memory retain and gain capabilities better than adapters, dense training or plain look-up?
 
-**Status: DRAFT — NOT APPROVED. Draft 3. Draft 1 (commit `30214b5c`) had Review 1 (APPROVABLE AFTER FIXES, 6 blocking and 18 required defects). Draft 2 (commit `63989e3e`) had Review 2 (APPROVABLE AFTER FIXES; Review 1's blocking defects fixed; 2 new blocking, 7 required). This draft applies Review 2 and has not been reviewed again. Nothing in this document authorises a download, a package install, a load of a real model, a rehearsal, a freeze, a run or a decision.**
+**Status: DRAFT — NOT APPROVED. Draft 4. Draft 1 (commit `30214b5c`) had Review 1 (APPROVABLE AFTER FIXES, 6 blocking and 18 required defects). Draft 2 (commit `63989e3e`) had Review 2 (APPROVABLE AFTER FIXES; Review 1's blocking defects fixed; 2 new blocking, 7 required). Draft 3 (commit `29748d2f`) had Review 3 (APPROVABLE AFTER FIXES; no blocking defect; 4 required). This draft applies Review 3 and has not been reviewed again. Nothing in this document authorises a download, a package install, a load of a real model, a rehearsal, a freeze, a run or a decision.**
 
-- Date: 2026-11-23 (Panama time). Drafts 1 to 3 by the `arbor-lead` subagent (Claude Fable 5.2, `claude-fable-5-2`, from session metadata) on the scientific lead's briefs. Reviews 1 and 2 by the `arbor-auditor` subagent (Claude Opus 5.5, `claude-opus-5-5`, as their own headers state): `experiments/_scratch/reviews_20261123/REVIEW_ADR0034_1.md` and `REVIEW_ADR0034_2.md` in the consolidation worktree. The drafter delegated nothing, read records only, and ran no model, test, download or heavy computation. Branch `claude/p11-s1-spec`, cut from `origin/main` at `b6a73837`.
+- Date: 2026-11-23 (Panama time). Drafts 1 to 4 by the `arbor-lead` subagent (Claude Fable 5.2, `claude-fable-5-2`, from session metadata) on the scientific lead's briefs. Reviews 1 to 3 by the `arbor-auditor` subagent (Claude Opus 5.5, `claude-opus-5-5`, as their own headers state): `experiments/_scratch/reviews_20261123/REVIEW_ADR0034_1.md`, `REVIEW_ADR0034_2.md` and `REVIEW_ADR0034_3.md` in the consolidation worktree. The drafter delegated nothing, read records only, and ran no model, test, download or heavy computation. Branch `claude/p11-s1-spec`, cut from `origin/main` at `b6a73837`.
 - `SPEC: PENDING ASTRA REVIEW`. `Astra review: NOT_PERFORMED`. Claude review is not Astra review.
 - ArborLM is unproven research. This document claims no result. P1 to P10-I, M0 (ADR-0033) and ADR-0032, with their thresholds, labels, records and rulings, stand exactly as recorded. No existing ADR, code, config or result is edited.
 - Marks: **[V-n1]** a figure from `docs/reviews/adr-0032-model-level-2026-11-20/LITERATURE_NOTE_1.md` through ADR-0033, not re-read at its source; **[D] UNVERIFIED** from the drafter's or the reviewer's memory (model dimensions in particular); **[E]** an estimate. None is a fact of this specification until re-read or measured.
 - **[KNOWN].** No pretrained model has been loaded, trained or scored for this study. No rule below was written after seeing a score of any arm.
-- Section 18 maps every defect of Reviews 1 and 2 to the change made.
+- Section 18 maps every defect of Reviews 1 to 3 to the change made. The human lead's words are recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`.
 
 > **For the human lead.**
 > - **What P11-S1 is.** The first test of your hybrid: one small pretrained Qwen model, kept frozen, with a memory that grows by adding blocks of rows and reads eight rows per block at each token. It is taught two new capabilities, one after the other. The same teaching goes to the alternatives: conventional adapters (LoRA) of the same size with a learned selector, dense training of the same backbone, plain look-up of the stored teaching text and, if the time allows, a larger dense Qwen model. The untouched backbone is the reference.
 > - **Two readings, never averaged.** GAIN: what each system can newly do, on held-out items. RETENTION: what it still can do afterwards, both what the backbone could already do and the capability taught first.
-> - **The size, plainly.** The full design does not fit 6 days (about 160 hours). The design the code tries first among those that can fit (Tier 3) has **one teaching order, drawn by a registered seed; five training seeds; hybrid, adapters, dense training of the same backbone, look-up; and a reduced line for the larger dense model** (taught and scored on the taught capabilities, the first capability's retention and the public evaluations only). Its central estimate is about 56 hours if the draw teaches facts first and about 69 if it teaches the procedure first, against an admissible 59.4. So it is admitted in roughly half the cases at central rates. If it is not, Tier 4 runs (about 50 hours): the same without the larger model.
-> - **Your question names the larger dense network.** Tier 4 does not answer that half of it: line D2 then reads NOT TESTED (COST) and the summary says so. Tier 3 answers it only in part (no backbone-retention reading on worked evaluations for the larger model). Decision 6 is yours.
+> - **The size, plainly.** The full design does not fit 6 days (about 160 hours). The size is fixed by a cost rule on the more expensive teaching order, before the order is drawn, so it never depends on the draw. **At central rates, under a 6-day bound for the run, that rule selects Tier 4: one teaching order drawn by seed; five training seeds; hybrid, adapters, dense training of the same backbone, look-up; U = 1,000; about 52 hours; no line for the larger dense model.** A reduced line for the larger model (Tier 3) needs a bound of about 7 to 8 days; a full line about 10 to 12 in one order (table in section 13).
+> - **Your question names the larger dense network.** Under a 6-day bound this study most likely does not answer that half of it: line D2 reads NOT TESTED (COST) and the summary says so. The reduced line answers it in part and has a price for every arm: at a bound of 7 to 8 days every arm trains for U = 1,000 only, there is no held-out-family reading, and the hybrid is the arm most likely to be left unconverged. Decision H2 is yours.
 > - **One order means conditional labels.** Every label of a one-order run says, in its own text, which order was run and which capability's retention after the later step was tested. It does not license "retains" in general.
 > - **"Retrieves only what is needed" is approximate here.** Each trained block adds a small read at every token, weighted down by a learned no-read entry; it never switches off exactly. Rows read, and the scan over keys, grow in proportion to the number of blocks.
 > - **What it cannot tell you.** Anything about parity with the teachers, efficiency, SSD, two teachers, or other sizes. It runs on development items, never on M0's sealed items.
 > - **What is new and unproven in it.** The memory has never been attached to a pretrained token-level model, and addresses learned from natural text have never been shown to work. A cheap pilot on calibration items stops the study before the registered run if the hybrid cannot learn invented facts at all (section 8.3).
 > - **Statistics, plainly.** Under M0's approved rule (a lineage is a cluster) and the 5 to 7 lineages per part that M0's audit found, the private evaluations cannot be powered at any size and most lines would read INCONCLUSIVE. Either M0 is repaired to hundreds of lineages, as its own design requires, or you allow lineages to be fixed strata (ADR-0033 choice 19). Both power statements are in section 9.5. The draft assumes neither.
-> - **Cost (ESTIMATE, nothing measured; charged machine hours).** No download beyond the M0 model set; P11-S1 needs 19.3 GB of set B. Registered run: Tier 3 about 56 to 69 hours central, Tier 4 about 50; ranges about 25 to 130. Before the freeze: about 44 hours central, range 22 to 100, capped at 72. Whole study about 95 to 115 hours central.
-> - **It cannot be frozen before M0 delivers** (section 12.1). Only the toy-model implementation of section 12.2 may start.
+> - **Cost (ESTIMATE, nothing measured; charged machine hours).** No download beyond the M0 model set; P11-S1 needs 19.3 GB of set B. Registered run, costed on the more expensive order: Tier 4 about 52 hours central, Tier 3 about 69; ranges about 25 to 130. Before the freeze: about 44 hours central, range 22 to 100, capped at 72. Whole study about 95 to 115 hours central.
+> - **It cannot be frozen before M0 delivers** (section 12.1). Only the toy-model implementation of section 12.2 may proceed, on your words as recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`.
 > - **Your decisions**, in priority order, are in section 17; nine are yours alone.
 
 ## 1. Question, readings, verdict lines and non-claims
@@ -133,8 +133,9 @@ Both are checked by gate G-ATT (section 11.1), with a third check that **at gate
 The baseline ADR-0032 section 4 names for sequential learning: one low-rank adapter per capability and a learned, not oracle, selector. Backbone frozen.
 
 - **Adapters.** LoRA on the query and value projections of every block of S₀ (or on every linear layer; the structural option of section 8.1). Step j trains adapter j alone on capability j from the untouched student.
-- **Selector: one head per adapter, appended and frozen like the hybrid's blocks.** Head j is one linear unit (896 + 1 = 897 parameters) on the mean hidden state of the prompt **after block ⌊B/2⌋ of the untouched student: a site fixed here, not tuned and not the hybrid's calibrated site**. It is trained at step j only, to separate step j's teaching prompts from **the same WikiText-2 windows that train the hybrid's no-read entry** (section 6.3), and is then frozen. It never sees an earlier step's material, an evaluation item or a task label. At inference the adapter whose head scores highest is applied to the whole item if that score is above 0; otherwise no adapter is applied.
-- **No stored data from step 1 is used at step 2.** Draft 2 retrained one selector on step-1 prompts at step 2, which gave arm A stored data the hybrid does not get. That is removed.
+- **Selector: one head per adapter.** Head j is one linear unit (896 + 1 = 897 parameters) on the mean hidden state of the prompt **after block ⌊B/2⌋ of the untouched student: a site fixed here, not tuned and not the hybrid's calibrated site**. **It is trained on the kind of text it will see, questions.** Its positives are step j's teaching prompts rendered in M0's evaluation chat format (for facts, the teaching question forms of section 5). Its negatives are **the same WikiText-2 windows that train the hybrid's no-read entry** (section 6.3) and, at step 2, **step 1's teaching prompts (questions only, no answers), so that the two heads are trained against each other**. Head 1 is frozen after step 1. No head sees an evaluation item or a task label. At inference the adapter whose head scores highest is applied to the whole item if that score is above 0; otherwise no adapter is applied.
+- **A stated advantage of arm A.** Training head 2 against step 1's prompts uses stored step-1 data, which the hybrid does not get. Draft 3 removed it; without it the heads are never on a common scale, and the baseline could fail through its router alone without anyone seeing it (Review 3, Q3). It is kept, it is prompts only, and every label of line A says "adapters routed with stored step-1 prompts".
+- **Routing is measured, and a weak router is flagged.** In calibration and again in the registered run, routing accuracy is recorded without any training on the measured items: per capability, the share of gain-part items routed to their own adapter; and the share of base items routed to no adapter. **SELECTOR WEAK** is set if any of these shares is below **0.90**, in calibration or in the registered run (a number fixed here; the human lead's under H8). When it is set, every label of line A is followed by "(SELECTOR WEAK: routing accuracy …; THE ADAPTER BASELINE MAY BE UNDERSTATED)", and a line A that would read HYBRID AHEAD reads instead **INCONCLUSIVE (ADAPTER BASELINE WEAKLY ROUTED)** and is not counted as an advantage in the summary. The flag is a report: nothing is retuned after it is seen. The same holds for arm D2's heads and line D2.
 - **A stated difference:** arm A routes once per item, the hybrid at every token. It is printed, with the selector's confusion table.
 - **Why this variant carries line A.** Draft 1's always-on second adapter interferes by construction while the hybrid has a learned no-read; the hybrid could then win retention for a reason that is not its merit. The selector is the adapter's analogue of the no-read entry, and this baseline cannot forget except through selector errors. The always-on variant is a descriptive arm (section 4.7). Fixed here, before any observation.
 
@@ -152,7 +153,7 @@ M0's sibling (3.1 times S₀'s parameters in set B), taught the same material wi
 
 The teaching texts are stored as they are. For an evaluation item, stored texts whose similarity to the item is at least θ are placed in S₀'s prompt before the question, most similar last, up to 1,024 prompt tokens. **Below θ nothing is added and the prompt is arm 0's** (the analogue of the hybrid's no-read).
 
-- Similarity rules: word-level TF-IDF cosine; cosine of S₀'s mean hidden state at the read site. No further model is downloaded. Stated limit: no trained dense retriever is compared; mean hidden states of a decoder are a weak embedding [D], and TF-IDF is expected to be the stronger rule on invented names.
+- Similarity rules: word-level TF-IDF cosine; cosine of S₀'s mean hidden state after block ⌊B/2⌋ (a fixed site, the selector's; not the hybrid's calibrated site). No further model is downloaded. Stated limit: no trained dense retriever is compared; mean hidden states of a decoder are a weak embedding [D], and TF-IDF is expected to be the stronger rule on invented names.
 - **θ and the rule are fixed before any registered score.** For each rule, θ is the smallest similarity at which at most 1 % of **the same WikiText-2 windows that train the hybrid's no-read entry and the adapters' selector heads** retrieve anything. The three abstention mechanisms are thus set on the same unrelated text, and none is tuned on the retention evaluations' kind of prompt. The rule with the higher mean calibration score over the two capabilities at its θ is used. The 1 % rule may also block retrieval for the procedure; arm R's retrieval share on every part is printed.
 - Retrieval is deterministic, so every R prompt is built and tokenised before the run. After step 2 one search runs over both capabilities' texts.
 
@@ -211,13 +212,13 @@ After two steps arm A holds 2 × (3,988,480 + 897) = 7,978,754 parameters agains
 
 ## 5. Capabilities taught
 
-**F — invented facts (the look-up).** M0's K0 generator: every model is at chance on them by construction. 2,048 facts, **one per entity**, so the item and the entity coincide (if K0 can only give an entity several facts, the entity is the bootstrap cluster). Teaching text: each fact in four statement forms, at most 64 tokens each. No teacher is involved.
+**F — invented facts (the look-up).** M0's K0 generator: every model is at chance on them by construction. 2,048 facts, **one per entity**, so the item and the entity coincide (if K0 can only give an entity several facts, the entity is the bootstrap cluster). Teaching text, the same for every arm: each fact in four statement forms and two teaching question forms with their answers, at most 64 tokens each. The two held-out question forms of F-para are never used in teaching. No teacher is involved.
 
 **P — a procedure (not a look-up).** One of M0's private evaluations (R1, R2, M1, C1, as far as the human lead's domain list keeps them), chosen by code from M0's development record before any P11-S1 score: among evaluations whose part A is evaluable, reads TEACHER AHEAD for the set's Qwen teacher **and on which at least 0.60 of that teacher's M0 answers are both correct and ended within 192 new tokens** (counted from M0's stored outputs and finish records, so that the condition matches the filter below), the one with the largest lower bound of (teacher − S₀); ties in the order R2, C1, M1, R1. None qualifies: NOT EVALUABLE (NO TEACHABLE PROCEDURE), not run.
 
 Teaching text for P: the teacher's worked answers to 6,000 new items from part-A families, generated with a limit of 192 new tokens (a cut from draft 1: shorter answers, less teacher time), kept only when the extracted answer equals the generator's and the answer ended inside the limit. 3,000 accepted items are used, drawn by a registered seed **in equal numbers per difficulty level** as far as each level has them. Fewer than 3,000: NOT EVALUABLE (TEACHING MATERIAL SHORT), decided before any training. Stated limits: a correct final answer reached by wrong steps passes the filter; keeping only answers that end inside the limit selects shorter, and so probably easier, solutions inside every level, which the level-balanced draw does not undo; if no accepted material results, the rule-made fallback is **not** taken after the fact.
 
-**Orders.** o1 = F then P; o2 = P then F. Tiers 1 and 2 run both; Tiers 3 and 4 run one, **drawn by registered seed 410009 at stage S1-b0, before any training and before the cost projection**. In a one-order run RET-SEQ tests only the capability taught first, and the second capability's gain is measured on a model that already carries the first. Every label says so in its text (section 10.5). A step is U updates on that capability's material. No replay in any verdict arm.
+**Orders.** o1 = F then P; o2 = P then F. Tiers 1 and 2 run both; Tiers 3 and 4 run one, **drawn by registered seed 410009 at stage S1-b2, after the provisional tier is chosen and before any training**. The tier is always costed on the more expensive order (procedure first), so the size of the study never depends on the draw (section 11, item 4). In a one-order run RET-SEQ tests only the capability taught first, and the second capability's gain is measured on a model that already carries the first. Every label says so in its text (section 10.5). A step is U updates on that capability's material. No replay in any verdict arm.
 
 ## 6. Material, evaluations and independence
 
@@ -341,7 +342,7 @@ with the smaller of 4 and M0's own degrees of freedom when M0's small-cluster br
 
 - **ACQUIRED (arm X, capability c):** on c's gain part, right after c's own step, the lower bound of (X − X's untouched reference) is above γ_c and D_r is above γ_c/2 in every cell. Otherwise NOT ACQUIRED.
 - **Retention on one part:** **HOLDS** if the lower bound of (after − reference) is above −ρ (RET-SEQ; reference: the same cell right after step 1) or −δ_e (RET-BASE; reference: the arm's untouched reference), with the every-cell condition. **FAILS** if the upper bound is below the margin, with its every-cell condition. Otherwise **INCONCLUSIVE**. RET-SEQ on a capability not acquired: NOT EVALUABLE (NOT ACQUIRED), counted as INCONCLUSIVE.
-- **Retention status of arm X in order o:** HOLDS if RET-SEQ and all four gated RET-BASE parts HOLD; FAILS if any FAILS; otherwise INCONCLUSIVE. Parts are named.
+- **Retention status of arm X in order o:** HOLDS if RET-SEQ and all four gated RET-BASE parts HOLD; FAILS if any FAILS; otherwise INCONCLUSIVE. Parts are named. A fourth value, **INCOMPLETE (PRIVATE PART NOT SCORED)**, exists for the reduced arm D2 only. It is in the enum and in the synthetic registry and enters no relation: the reduced line uses RET-SEQ alone.
 
 ### 9.4 Hybrid against an alternative C, per order, then over the orders run
 
@@ -355,7 +356,7 @@ with the smaller of 4 and M0's own degrees of freedom when M0's small-cluster br
 
 The compared quantity is the two systems' scores on the part. For line D2 this lets the sibling's pretraining count, as it would for a user; the sibling's untouched score is printed beside it.
 
-On line D1 the hybrid's scores are its float32 scores (section 4.9).
+On line D1 the hybrid's scores are its float32 scores (section 4.9), and "H acquired" on that line means H-fp32 against arm 0-fp32.
 
 **Over the orders run** (two in Tiers 1 and 2, one in Tiers 3 and 4), for each part: **BEHIND** if BEHIND in any order; else **AHEAD** if AHEAD in every order; else **LEVEL** if every order reads AHEAD or LEVEL; else **INCONCLUSIVE** (NEITHER ACQUIRED in any order counts here and is named). Retention statuses combine the same way: an arm HOLDS only if it HOLDS in every order run, FAILS if it FAILS in any, else INCONCLUSIVE.
 
@@ -471,7 +472,7 @@ The pattern is ADR-0025 section 11 and ADR-0033 section 13: one entry point and 
 1. **One clock.** Charged time is ADR-0031's: a stage supervisor's wall clock, pauses excluded (not ADR-0025's sum over worker processes). One function returns it; every cap comparison calls it; a test fails if a cap is compared with any other clock. Every hour in section 13 is on this scale.
 2. **One budget rule, one function.** `plan_total(tier, U, cost_record)` returns the sum over registered stages of 2 × the projected stage hours, plus the extension reserve of 10 % of B_charged. **A (tier, U) is admissible if and only if plan_total ≤ B_charged.** The choice of U, the choice of tier, the writing of the plan and every extension call this one function; nothing compares a bare projection with a bound. With B_charged = 132 hours the admissible projection is at most (132 − 13.2) / 2 = **59.4 hours**.
 3. **The bound, twice.** B_wall = 144 wall-clock hours (6 days) from the first registered launch to the end of the report stage, pauses included. B_charged = 132 charged hours, leaving 12 hours for the gaps between stages. Both are enforced (guard G-BOUND). The 12 hours of gap hold about one overnight pause that waits for a person; a second such pause can end the run at STOPPED AT A RESOURCE CAP BY DECISION. Work before the freeze has its own cap: 72 charged hours inside at most 5 wall-clock days from the first pre-freeze stage on a real model, not inside the 6 days (decision H4). Hours in section 13 are charged hours; where it says "days" it divides them by 24 and is not a wall-clock promise.
-4. **Precedence, fixed.** Candidates are tried in this order and the first admissible one is taken: (Tier 1, 2,000), (Tier 1, 1,000), (Tier 2, 2,000), (Tier 2, 1,000), **(Tier 3, 1,000)**, (Tier 4, 2,000), (Tier 4, 1,000), (Tier 4, 500); none: NOT RUN (PROJECTED COST ABOVE THE BOUND). Tier 3 comes before a longer Tier 4 because the human lead's question names the larger dense network; every arm of a tier trains at that tier's U, so exposure stays equal. The order is already drawn when the projection is made, so the projection is for the order that will run. The choice is made once from the measuring rehearsal's cost record, before calibration reads any score, and **checked again by the same function after the counting rehearsal** with the slower of the two measured rates (Part T's counting cells ran 20 to 45 % slower than its measuring rates). If the check fails, the next candidate is taken; if that changes U, the confirmation runs of section 8.3 are repeated at the new U. Seeds, item counts and thresholds are never reduced.
+4. **Precedence, fixed.** Candidates are tried in this order and the first admissible one is taken: (Tier 1, 2,000), (Tier 1, 1,000), (Tier 2, 2,000), (Tier 2, 1,000), (Tier 3, 2,000), **(Tier 3, 1,000)**, (Tier 4, 2,000), (Tier 4, 1,000), (Tier 4, 500); none: NOT RUN (PROJECTED COST ABOVE THE BOUND). Tier 3 comes before a longer Tier 4 because the human lead's question names the larger dense network; every arm of a tier trains at that tier's U, so exposure stays equal. (Tier 3, 500) is absent: a larger-model line bought by training every arm for 500 updates is judged worth less than Tier 4 at 1,000 or more. **For a one-order tier `plan_total` is always evaluated on the more expensive order, procedure first** (P-in is then scored twice), whichever order is later drawn; the size never depends on the draw. A provisional choice is made at S1-b2 from the measuring rehearsal's cost record, before calibration reads any score, and the order is drawn only after it. **The tier is then fixed by the same function after the counting rehearsal, at the rates the counting rehearsal measured**; the draw stands whatever tier is fixed (Part T's counting cells ran 20 to 45 % slower than its measuring rates). If the check fails, the next candidate is taken; if that changes U, the confirmation runs of section 8.3 are repeated at the new U. Seeds, item counts and thresholds are never reduced.
 5. **Caps by code:** stage cap = 2 × projected stage hours, written into the candidate plan by the function of item 2.
 6. **Extending a cap without a new freeze.** A stage paused at its cap may be extended by an extension record in the run directory (outside the frozen set). The code accepts it only if: (a) its inputs are cost-ledger fields only (seconds, units done, units left), enforced by the record's schema; (b) the new cap is at most charged so far + 2 × projected remaining; (c) plan_total with the new cap stays within B_charged, and B_wall is not exceeded; no extension can raise either bound; (d) the analysis stage has not started and item scores are still sealed; (e) at most two per stage; (f) **it carries the SHA-256 of an approval record committed on a branch other than the run's, and the code reads that file and verifies the hash**. An extension is never computed from or justified by an outcome value.
 7. **Guards match this text exactly.** Section 11.1 is the complete list of refusals. Each guard's code cites its row; a test fails on any guard that is missing, extra or stricter than its row. (Part T was refused at launch by a guard stricter than its ADR's sentence.)
@@ -532,7 +533,7 @@ The pattern is ADR-0025 section 11 and ADR-0033 section 13: one entry point and 
 
 ### 12.2 For the implementer: what is built now, on a toy model, in the locked environment (stage S1-a)
 
-**Authority, and its limit.** The human lead's words of 2026-11-23, in chat to the lead, verbatim: "I would like to draft and implement each then estimate time and after that we can decide what goes first". They are reported by the lead; the drafter has not seen them in a committed record, and they are to be committed with the approval record before the implementation branch is merged. They are read as authority for **implementation of the toy-model parts listed here, and for nothing else**: no package, no download, no real checkpoint, no rehearsal on a real model, no freeze, no run. This is the whole of Decision 1 as it stands (sections 14 and 17).
+**Authority (one statement, the same in sections 12.2, 14, 17 and 19).** The human lead's words are recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`, which is the lead's report of chat. Its second sentence (2026-11-23), "I would like to draft and implement each then estimate time and after that we can decide what goes first", authorises drafting and implementation only: for this study, stage S1-a on the toy model. It authorises no rehearsal on a real model, no download, no package, no freeze and no run. Decision 2 is not given. This specification remains a draft, so code written now may need changes after his review.
 
 The toy model is a decoder of the Qwen block shape with random weights (2 blocks, width 64, grouped-query attention, vocabulary 512), built in `studies/p11s1/toy.py`; the real loader is injected later behind the same interface. Light tests may run beside a registered run under the standing machine rules.
 
@@ -541,13 +542,13 @@ The toy model is a decoder of the Qwen block shape with random weights (2 blocks
 | `backbone.py` | The interface a model must offer: `forward(ids, hooks) -> logits`, `hidden_at(site)`, `num_blocks`, `width`, `linear_modules()` | Toy model satisfies it; causal masking |
 | `memory.py` | `MemoryBlock(n_rows, width, key_width, seed)`; `HybridMemory.append_block()`, `.read(h, training) -> (r, trace)`, `.freeze_block(j)`; per-block top-8, no-read entry, gate; a zero-gate block skipped at inference only | Inference: identity at gate 0 and at append, bit for bit. Training mode: equality under numeric comparison at append. **At gate 0 in training mode the gate's gradient is finite and not zero.** Ties to the lowest index; gradients reach only selected rows, the head, the no-read score and the gate; frozen block unchanged after step 2; parameter count 3,989,570 at the registered sizes |
 | `lora.py` | `LoraAdapter(model, targets, ranks)`; `allocate_ranks(config, target) -> ranks` (the rule of 4.8), with the placement of raised ranks in its record | Identity at initialisation; the worked figures of 4.8 reproduced as fixtures marked UNVERIFIED (dimensions from memory); never above target; within 0.1 % |
-| `selector.py` | `SelectorHead(width)`, one per adapter; fixed site ⌊B/2⌋; trained on the step's prompts against background windows; frozen after its step; inference rule (highest head above 0, else none) | No head above 0 is identity; a planted two-capability case is learned; step 2 leaves head 1 bit-identical and reads no step-1 material |
+| `selector.py` | `SelectorHead(width)`, one per adapter; fixed site ⌊B/2⌋; trained on the step's question prompts against background windows and, at step 2, step 1's prompts; head 1 frozen; inference rule (highest head above 0, else none); routing accuracy and the SELECTOR WEAK flag at 0.90 | No head above 0 is identity; a planted two-capability case is learned; step 2 leaves head 1 bit-identical and reads step-1 prompts only, never answers; a planted weak router sets the flag and turns HYBRID AHEAD on line A into INCONCLUSIVE (ADAPTER BASELINE WEAKLY ROUTED) |
 | `dense.py` | Full fine-tuning set-up, the upper-half option, the frozen reference copy | Only the listed parameters change |
 | `retrieval.py` | TF-IDF and hidden-state similarity over stored token sequences; threshold θ set on background windows; prompt assembly from stored segments | Below θ the prompt equals arm 0's; deterministic order; the 1 % rule on a synthetic set |
 | `teach.py` | The teaching-material filter on stored teacher outputs: answer equals the generator's, ended within 192 new tokens, sequence at most 384 tokens; the level-balanced draw; template-masked 13-gram and exact-match overlap; the removal count; the teacher-accuracy condition of section 5 computed from stored records | Synthetic items with planted cases for each rule: a correct answer over the limit is rejected; boilerplate alone gives no overlap hit; a planted overlap is removed; the draw is balanced and reproducible; a shortfall gives TEACHING MATERIAL SHORT |
 | `precision.py` | The table of section 4.9 as data: per arm, training and scoring precision and permitted comparisons; the cast with its largest-relative-change record; the 0-fp32 and H-fp32 scoring paths; the share of D1's changes a half-precision cast would erase | A comparison across precisions is refused (G-PREC); the cast record on planted tensors; a planted small delta is counted as erased |
 | `train.py` | One step function for every arm: chunked loss, stay-as-you-were term, AdamW, clip, checkpoint and resume; one batch-order stream per (order, seed) shared by all arms | Resume is bit-identical to an uninterrupted run; chunked loss equals the unchunked loss; gradient check (G-LOAD part 1) on the toy; two arms see the same batches |
-| `sequence.py` | The two steps per arm and order; the order draw from seed 410009; snapshots; the full and the reduced arm D2 | Step 2 leaves step-1 parts frozen where the arm says so; the draw is reproducible |
+| `sequence.py` | The two steps per arm and order; the order draw from seed 410009, callable only after a tier record exists; snapshots; the full and the reduced arm D2 | Step 2 leaves step-1 parts frozen where the arm says so; the draw is reproducible |
 | `descriptive.py` | H-oracle (row by rule from the entity name), A-always, H-seq, A-seq, A-replay, each with its fixed label text | Each runs on the toy; H-oracle's label cannot be removed; none can be passed to a verdict line |
 | `stats.py` | The bound of 9.1 under **both** sampling-unit rules; every-cell conditions; the power table with and without the every-cell condition; the seed-spread flag | Known-answer cases, including a planted seed spread and a planted lineage spread; the two rules differ where they should |
 | `quantities.py`, `labels.py`, `analysis.py`, `report.py` | Sections 9.3, 9.4, 10 as pure functions over records; labels as enums; the order written into every label; the reduced line D2 | A synthetic registry with a hand-computed answer for all 25 cells of 10.3, every rule of 10.1, 10.2 and 10.4, both orders and one order, the reduced line, NOT TESTED, swapped records (must fail), a missing order prefix or suffix (must refuse) |
@@ -571,6 +572,14 @@ Not possible before M0: anything that loads a real checkpoint or stored token id
 8. `train.py`: the batch-order stream is shared by all arms.
 9. `stats.py`: the power table with the every-cell condition; SEED SPREAD ABOVE PLAN.
 
+**Changes since draft 3.**
+
+1. `selector.py`: heads train on question prompts in the evaluation chat format; head 2 also against step 1's prompts; routing accuracy; SELECTOR WEAK at 0.90 and its effect on line A's label.
+2. `teach.py`: facts are taught in four statement forms and two teaching question forms.
+3. `plan.py`: one-order tiers are costed on the procedure-first order; (Tier 3, 2,000) joins the precedence; the order draw refuses to run before a tier record exists.
+4. `retrieval.py`: hidden-state similarity at block ⌊B/2⌋.
+5. `labels.py`: the status value INCOMPLETE (PRIVATE PART NOT SCORED); on line D1 "acquired" is read at float32.
+
 ## 13. Size, tiers and cost — ESTIMATES, nothing measured
 
 **Basis.** Review 2's figures, which are less favourable than draft 2's and are taken here: procedure updates 1.0 to 2.0 seconds on the frozen student, facts updates 0.3 to 0.5; about 1.0 second per worked item at half precision (range 0.45 to 2.5); float32 scoring about 1.75 times that; dense training 1.5 times and the sibling 3 times the student's cost; 30 to 100 tokens per second for the teacher. All hours are charged hours (section 11, item 1).
@@ -579,8 +588,8 @@ Not possible before M0: anything that loads a real checkpoint or stored token id
 |---|---|---|
 | 1 | Both orders; 5 seeds each; H, A, D1, full D2, R; descriptive arms | Nothing |
 | 2 | Both orders; 5 seeds each; H, A, D1, R; reduced D2 in the first-drawn order; H-oracle | The larger model's backbone retention on worked evaluations and its second order. Descriptive arms dropped |
-| **3** | **One order, drawn by seed; 5 seeds; H, A, D1, R; reduced D2; H-oracle; U = 1,000** | As Tier 2, and: the second order (every label is conditional on the drawn order); **P-out and the two monitored parts are not scored**, so there is no held-out-family reading and backbone retention rests on the four gated parts alone |
-| 4 | One order, drawn by seed; 5 seeds; H, A, D1, R; H-oracle; P-out and monitored parts scored | **Arm D2 not trained: line D2 NOT TESTED (COST); the "larger dense network" half of the question is unanswered**, and the summary says so |
+| 3 | One order, drawn by seed; 5 seeds; H, A, D1, R; reduced D2; H-oracle | As Tier 2, and: the second order (every label is conditional on the drawn order); **P-out and the two monitored parts are not scored**, so there is no held-out-family reading and backbone retention rests on the four gated parts alone |
+| **4 (expected under 6 days)** | **One order, drawn by seed; 5 seeds; H, A, D1, R; H-oracle; P-out and monitored parts scored** | **Arm D2 not trained: line D2 NOT TESTED (COST); the "larger dense network" half of the question is unanswered**, and the summary says so |
 
 Cuts in every tier against draft 1, and their price:
 
@@ -589,25 +598,39 @@ Cuts in every tier against draft 1, and their price:
 - **Teacher answers limited to 192 tokens and 3,000 teaching items** (was 4,000 with no length limit).
 - **Seeds rose from 3 to 5 per order** because the seed is a sampling unit; that is why one order is what fits.
 
-**Registered run, central estimates in charged hours.**
+**Registered run, central estimates in charged hours, on the more expensive order (procedure first), which is the order the cost rule uses whatever the draw.**
 
-| Work | Tier 4, U = 1,000 | Tier 4, U = 2,000 | Tier 3 (U = 1,000), facts first | Tier 3, procedure first |
+| Work | Tier 4, U = 1,000 | Tier 4, U = 2,000 | Tier 3, U = 1,000 | Tier 3, U = 2,000 |
 |---|---|---|---|---|
-| Training H, A, D1 | 8.5 | 17 | 8.5 | 8.5 |
-| Training reduced D2 (3 times arm A) | — | — | 7.7 | 7.7 |
-| Worked scoring of H, A, D1, R, arms 0 and 0-fp32, float32 penalty included | 32 | 32 | 22 | 28 |
+| Training H, A, D1 | 8.5 | 17 | 8.5 | 17 |
+| Training reduced D2 (3 times arm A) | — | — | 7.7 | 15.4 |
+| Worked scoring of H, A, D1, R, arms 0 and 0-fp32, float32 penalty included | 35 | 35 | 28 | 28 |
 | H-fp32 on the gain parts (section 4.9) | 3.6 | 3.6 | 3.6 | 3.6 |
-| Worked scoring of D2 and arm 0-big | — | — | 7.5 | 13.8 |
+| Worked scoring of D2 and arm 0-big | — | — | 13.8 | 13.8 |
 | Direct-mode scoring | 3 | 3 | 5 | 5 |
 | Gates, analysis, report | 2 | 2 | 2 | 2 |
-| **Registered run** | **about 50** | **about 58** | **about 56** | **about 69** |
-| Admissible (projection at most 59.4) | Yes | Marginal | **Yes, with little room** | **No at central rates; yes if rates are about 15 % better** |
+| **Registered run** | **about 52** | **about 61** | **about 69** | **about 85** |
+| Admissible under 6 days (projection at most 59.4) | **Yes** | No | No | No |
 
-Ranges are about half to two and a half times each figure (about 25 to 130 hours). Tier 2 is about 105 hours and Tier 1 about 160: neither fits.
+Ranges are about half to two and a half times each figure. If the draw gives facts first the run is cheaper than costed (about 50 and 56 hours for the two U = 1,000 columns) and the difference is simply not used.
 
-**What the reduced D2 line costs:** about 15 hours (facts first) to 22 hours (procedure first) of machine time, the held-out-family reading, and the two monitored parts. **What it cannot show:** the larger model's backbone retention on worked evaluations; the second order; anything at U above 1,000.
+**What bound admits what (for decision H2).** The bound needed is 2 × projection / 0.9, plus 12 hours of gaps. The last-but-one column adds Part T's worst slow-down of training between the measuring and the counting rehearsal (45 %), since the tier is finally fixed at the counting rehearsal's rates.
 
-**Plainly.** Whether the larger-model line runs depends on the draw of the order and on measured speed: at central rates it is admitted when facts are taught first and not when the procedure is. If it is not admitted, Tier 4 runs and the study says in its fixed line and its summary that the larger dense network was not tested. If even Tier 4 at U = 500 is above the limit, nothing runs and the question returns to the human lead.
+| Design | Projection, central | Bound needed, central | Bound needed with the slow-down | Larger dense network |
+|---|---|---|---|---|
+| Tier 4, U = 1,000 | 52 h | 5.3 days | 5.7 days | Not tested |
+| Tier 4, U = 2,000 | 61 h | 6.2 days | 6.9 days | Not tested |
+| Tier 3, U = 1,000 (reduced line) | 69 h | 6.9 days | 7.6 days | Gain and the first capability's retention only |
+| Tier 3, U = 2,000 (reduced line) | 85 h | 8.4 days | 9.7 days | The same, at full training |
+| One order with the full line, U = 2,000 (not a registered tier; added only on his decision) | about 105 h | about 10.2 days | about 11.6 days | Full line in one order |
+| Tier 2 (both orders, reduced line in one) | about 105 h | about 10.2 days | about 11.6 days | Reduced |
+| Tier 1 (both orders, full line, descriptive arms) | about 160 h | about 15.3 days | about 17.7 days | Full line, both orders |
+
+In round numbers: **6 days admits Tier 4 at U = 1,000; 8 days the reduced line at U = 1,000; 10 days the reduced line at U = 2,000; 12 days a full line in one order; 18 days the full design.** All of it is estimate; the rehearsals replace it.
+
+**What the reduced line costs every arm (Tier 3 at an 8-day bound):** training halved to U = 1,000 for every arm, with the hybrid, whose learned addressing is the least proven part, the most likely to read NOT CONVERGED AT U; no held-out-family reading; no monitored parts; about 17 more hours. **What it cannot show:** the larger model's backbone retention, worked or public (the public readings are printed and enter no label); the second order.
+
+**Plainly.** Under the 6-day bound the expected design is Tier 4 at U = 1,000, and the study then says in its fixed line and its summary that the larger dense network was not tested. Arm D2 is calibrated only if the provisional tier includes it; if the counting rehearsal then drops the tier, about 6 hours of calibration are lost and the confirmation runs are repeated at the new U. If even Tier 4 at U = 500 is above the limit, nothing runs and the question returns to the human lead.
 
 **Before the freeze (separate cap: 72 charged hours within 5 wall-clock days):**
 
@@ -623,17 +646,17 @@ Ranges are about half to two and a half times each figure (about 25 to 130 hours
 
 ## 14. Stages
 
-**What is authorised today, and what is not.** Only stage S1-a, on the toy model, on the human lead's words quoted in section 12.2 as reported by the lead. Its audit follows it. **No stage on a real model is authorised: no download, no package, no rehearsal, no calibration, no freeze, no run. Decision 2 is not given.** Every stage from S1-b0 on also needs M0's outputs (section 12.1) and the human lead's decisions of section 17.
+**Authority (one statement, the same in sections 12.2, 14, 17 and 19).** The human lead's words are recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`, which is the lead's report of chat. Its second sentence (2026-11-23), "I would like to draft and implement each then estimate time and after that we can decide what goes first", authorises drafting and implementation only: for this study, stage S1-a on the toy model. It authorises no rehearsal on a real model, no download, no package, no freeze and no run. Decision 2 is not given. This specification remains a draft, so code written now may need changes after his review. Every stage from S1-b0 on also needs M0's outputs (section 12.1), the human lead's decisions of section 17, and a recorded approval of work on real models.
 
 | Stage | Content | Needs |
 |---|---|---|
-| S1-a | Section 12.2; `ruff`, `mypy`, `pytest` locally | Decision 1, limited to this stage: the human lead's words of 2026-11-23 as reported by the lead, to be committed with the approval record |
+| S1-a | Section 12.2; `ruff`, `mypy`, `pytest` locally | The human lead's words as recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md` (implementation only) |
 | S1-a audit | `arbor-auditor`, a separate context, from code and records only | S1-a |
-| S1-b0 | Real loaders; G-LOAD and G-ATT on the real student; items generated; the order drawn; overlap, pool and capacity checks; removal count | Every row of 12.1; the human lead's decisions marked "his" in section 17; a recorded approval of the stages on real models |
+| S1-b0 | Real loaders; G-LOAD and G-ATT on the real student; items generated; overlap, pool and capacity checks; removal count | Every row of 12.1; the human lead's decisions marked "his" in section 17; a recorded approval of the stages on real models |
 | S1-b1 | Teaching material: teacher answers, filtered; frozen by hash | S1-b0 |
-| S1-b2 | Measuring rehearsal; memory peaks; tier, U and caps by `plan_total` | S1-b1 |
+| S1-b2 | Measuring rehearsal; memory peaks; provisional tier, U and caps by `plan_total` on the procedure-first order; **then** the order is drawn | S1-b1 |
 | S1-b3 | Calibration, look-up threshold, confirmation runs, pilot, power simulation | S1-b2 |
-| S1-b4 | Counting rehearsal against the candidate plan; every guard; forced pauses; the second `plan_total` check | S1-b3 |
+| S1-b4 | Counting rehearsal against the candidate plan; every guard; forced pauses; the tier fixed by `plan_total` at the counting rehearsal's rates | S1-b3 |
 | F | Freeze. Refuses unless: plan hash as recorded by S1-b4; guard lists equal; registry revision present; **G-POWER passes**; every number of both config files confirmed by the human lead | S1-b4; the implementation audit |
 | — | **Decision 2 (the human lead). Not given.** | F |
 | Run | gates → train → generate → score (sealed) → analysis, once → report | Decision 2 |
@@ -680,8 +703,8 @@ In priority order. "His" follows Review 2's reading of whose each is; the drafte
 
 | # | Decision, in one line | Recommended |
 |---|---|---|
-| H1 [16] | **May the toy-model implementation start, and nothing more?** Your words of 2026-11-23 are read as yes for stage S1-a only; they are to be committed as the approval record. Decision 2 (the run) is not asked for and not given | Confirm the reading |
-| H2 [6] | **The larger dense network, which your question names.** (a) A reduced line inside this study when the cost rule admits it (about even odds; about 15 to 22 more hours; no held-out-family reading); (b) a follow-on study on the same frozen items; (c) the full line, with about 4 more days | (a), and (b) if the rule does not admit it |
+| H1 [16] | **The scope of what has started.** Your words of 2026-11-23, as recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`, are read as covering drafting and the toy-model implementation (stage S1-a) and nothing on real models. Decision 2 (the run) is not asked for and not given | Confirm or correct the scope at your review |
+| H2 [6] | **The larger dense network, which your question names.** Under a 6-day bound the cost rule most likely selects Tier 4, with no such line. (a) Raise the run's bound to about 8 days for a reduced line: every arm then trains for U = 1,000 only, there is no held-out-family reading and no monitored part, and the hybrid is the arm most likely left unconverged; (b) keep 6 days and answer it in a follow-on study on the same frozen items; (c) about 12 days for a full line in one order, about 18 for the full design | (b); or (c) if you want it answered inside this study. The drafter does not recommend (a): it weakens every other line to buy a partial one |
 | H3 [9] | **How private items are sampled (ADR-0033 choice 19).** As approved, a lineage is a cluster, and with 5 to 7 lineages the private evaluations cannot be read at all. Either M0 is repaired to hundreds of lineages, or lineages become fixed strata and labels read "on these registered task families" | Strata for this study (the reviewer's view too); it amends an approved rule |
 | H4 [2] | **What the 6 days cover.** The registered run (144 wall-clock hours, 132 charged), with the work before it capped separately at 72 charged hours in 5 days; or everything, in which case nothing fits. Whole study about 4 to 5 days of machine time at central rates | The run only |
 | H5 [7] | **One order or two.** One order drawn by seed fits; both orders cost about 105 hours. Spare time goes to the larger-model line first | One order |
@@ -702,7 +725,7 @@ In priority order. "His" follows Review 2's reading of whose each is; the drafte
 | L6 [13] | The oracle-address diagnostic for facts | Included, one seed, labelled, in no verdict |
 | L7 [15] | Seed blocks 410001–419999, 341001–341999, 954001–954999 | Subject to the auditor's registry revision and checker run |
 
-## 18. Reviews 1 and 2: every defect and what was done
+## 18. Reviews 1 to 3: every defect and what was done
 
 ### 18.1 Review 1 (applied in draft 2; rows as written then, some since superseded by 18.2)
 
@@ -766,8 +789,26 @@ In priority order. "His" follows Review 2's reading of whose each is; the drafte
 | A-N6 placement of raised ranks | Printed | 4.8 |
 | Review 2 section 5, cost | Its figures are adopted; draft 2's were lower | 13 |
 
-Not re-verified by a reviewer: the rank-allocation figures of section 4.8, which changed with the selector head's size; the cost figures of section 13 for Tier 3.
+Review 3 re-verified the rank-allocation figures of section 4.8 and the Tier 3 sums of draft 3.
+
+### 18.3 Review 3 (applied in draft 4)
+
+| Defect | Change | Where |
+|---|---|---|
+| Q1 size depending on the drawn order | One-order tiers are costed on the procedure-first order; provisional tier at S1-b2, then the draw; tier fixed at the counting rehearsal's rates; stated that 6 days selects Tier 4 at central rates; table of bound against what it admits | Box, 5, 11 (4), 13, 14 |
+| Q2 price of the reduced line | Stated in H2, the box and section 13: U = 1,000 for every arm, no held-out-family reading, no monitored parts, the hybrid most likely unconverged | Box, 13, 17 |
+| Q3 selector quality | Heads trained on question prompts in the evaluation chat format, head 2 against step 1's prompts (a stated advantage of arm A); routing accuracy measured; SELECTOR WEAK at 0.90; line A then cannot read HYBRID AHEAD. The optional score normalisation is not taken: training the heads against each other addresses the same problem | 4.3, 5, 12.2 |
+| Q4 authority | Record file committed; one statement in 12.2, 14, 17 (H1) and 19; H1 is a confirmation of scope | 12.2, 14, 17, 19; the record file |
+| A-Q1 "acquired" on line D1 | H-fp32 against arm 0-fp32 | 9.4 |
+| A-Q2 INCOMPLETE in the enum | Added, with the synthetic registry | 9.3, 12.2 |
+| A-Q3 arm R's hidden-state site | Fixed at block ⌊B/2⌋ | 4.6 |
+| A-Q4 absent precedence entries | (Tier 3, 2,000) added; why (Tier 3, 500) is absent is stated | 11 (4) |
+| Review 3 section 2.2, wasted D2 calibration | Answered, not removed: D2 is calibrated only if the provisional tier includes it | 13 |
+
+**One point where the lead's instruction and the stage order had to be reconciled.** The instruction was to fix the tier at the counting rehearsal's rate and only then draw the order at S1-b2. The counting rehearsal is S1-b4, after calibration. This draft keeps the draw at S1-b2, after a provisional tier, and fixes the tier at S1-b4; both evaluations use the procedure-first order, so the size cannot depend on the draw at either point. If the draw should instead wait until S1-b4, that is one sentence to change and costs nothing.
+
+**Not re-verified by a reviewer:** the cost figures of section 13 as recomputed for draft 4 (the procedure-first Tier 4 column, the U = 2,000 Tier 3 column, the bound table).
 
 ## 19. Approval record
 
-No approval of this specification exists. Draft 3 has not been reviewed. The only authority recorded here is the human lead's sentence quoted in section 12.2, as reported by the lead, for the toy-model implementation alone; its approval record is still to be committed. Decision 2 is not given. `Astra review: NOT_PERFORMED`. Claude review is not Astra review.
+No approval of this specification exists. Draft 4 has not been reviewed. **Authority (one statement, the same in sections 12.2, 14, 17 and 19).** The human lead's words are recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`, which is the lead's report of chat. Its second sentence (2026-11-23), "I would like to draft and implement each then estimate time and after that we can decide what goes first", authorises drafting and implementation only: for this study, stage S1-a on the toy model. It authorises no rehearsal on a real model, no download, no package, no freeze and no run. Decision 2 is not given. This specification remains a draft, so code written now may need changes after his review. `Astra review: NOT_PERFORMED`. Claude review is not Astra review.
