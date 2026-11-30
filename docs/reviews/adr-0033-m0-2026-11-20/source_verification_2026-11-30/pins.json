@@ -1,0 +1,608 @@
+{
+ "read_utc": "2026-11-30T21:21Z to 2026-11-30T21:35Z",
+ "note": "Source-level reading only. No weight file fetched (JSON headers by range only). Nothing loaded. Not a success statement. Astra review: NOT_PERFORMED",
+ "sha256_note": "LFS files: sha256 is the lfs.oid from the tree listing (not recomputed; the file was not fetched). Non-LFS files that were fetched: sha256 computed here from the bytes, and the git blob SHA-1 recomputed and compared with the listing. Non-LFS files not fetched: no SHA-256 exists at source; only the git blob SHA-1 (git_oid) is given, and sha256 is null until the file is fetched.",
+ "models": {
+  "Qwen/Qwen2.5-0.5B-Instruct": {
+   "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "revision_date": "2024-09-25T12:32:56.000Z",
+   "revision_title": "Update metadata: Add library_name to Transformers (#2)",
+   "lastModified": "2024-09-25T12:32:56.000Z",
+   "private": false,
+   "gated": false,
+   "inclusion": "named by the human lead (set B)",
+   "allowlisted_files": [
+    {
+     "path": "LICENSE",
+     "size": 11343,
+     "lfs": false,
+     "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:LICENSE"
+    },
+    {
+     "path": "config.json",
+     "size": 659,
+     "lfs": false,
+     "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "0dbb161213629a23f0fc00ef286e6b1e366d180f",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:config.json"
+    },
+    {
+     "path": "generation_config.json",
+     "size": 242,
+     "lfs": false,
+     "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:generation_config.json"
+    },
+    {
+     "path": "merges.txt",
+     "size": 1671839,
+     "lfs": false,
+     "sha256": null,
+     "sha256_source": "NOT AVAILABLE before fetch",
+     "git_oid_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:tokenizer"
+    },
+    {
+     "path": "model.safetensors",
+     "size": 988097824,
+     "lfs": true,
+     "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "d7db405a3f0d9bf1ba5bdd4e4211db8022ebe4eb",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:weights"
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 7031645,
+     "lfs": false,
+     "sha256": null,
+     "sha256_source": "NOT AVAILABLE before fetch",
+     "git_oid_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:tokenizer"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "size": 7305,
+     "lfs": false,
+     "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:tokenizer"
+    },
+    {
+     "path": "vocab.json",
+     "size": 2776833,
+     "lfs": false,
+     "sha256": null,
+     "sha256_source": "NOT AVAILABLE before fetch",
+     "git_oid_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:tokenizer"
+    }
+   ],
+   "allowlisted_bytes": 999597690,
+   "weights_bytes": 988097824,
+   "not_allowlisted_files": [
+    ".gitattributes",
+    "README.md"
+   ],
+   "py_files": [],
+   "licence_name_from_file_text": "Apache-2.0",
+   "licence_copyright_line": "Copyright 2024 Alibaba Cloud",
+   "licence_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+   "licence_bytes": 11343,
+   "licence_tag_card": "apache-2.0",
+   "licence_tag_and_file_agree": true,
+   "safetensors_dtypes_tensor_counts": {
+    "BF16": 290
+   },
+   "safetensors_dtypes_param_counts": {
+    "BF16": 494032768
+   },
+   "safetensors_total_tensors": 290,
+   "parameters_from_header_shapes": 494032768,
+   "safetensors_header_sha256": {
+    "model.safetensors": "bd808652be103f0e4e29786b9aa8829e0f38607880486926c7246ee2de577a76"
+   },
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "model_type": "qwen2"
+  },
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "revision_date": "2024-09-25T12:32:50.000Z",
+   "revision_title": "Update metadata: Add library_name to Transformers (#1)",
+   "lastModified": "2024-09-25T12:32:50.000Z",
+   "private": false,
+   "gated": false,
+   "inclusion": "named by the human lead (set B)",
+   "allowlisted_files": [
+    {
+     "path": "LICENSE",
+     "size": 11343,
+     "lfs": false,
+     "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:LICENSE"
+    },
+    {
+     "path": "config.json",
+     "size": 660,
+     "lfs": false,
+     "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "f81ead14ab072d65a07817f83a3ee0e5a1890d10",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:config.json"
+    },
+    {
+     "path": "generation_config.json",
+     "size": 242,
+     "lfs": false,
+     "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:generation_config.json"
+    },
+    {
+     "path": "merges.txt",
+     "size": 1671839,
+     "lfs": false,
+     "sha256": null,
+     "sha256_source": "NOT AVAILABLE before fetch",
+     "git_oid_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:tokenizer"
+    },
+    {
+     "path": "model.safetensors",
+     "size": 3087467144,
+     "lfs": true,
+     "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "9127f71e7314df0064f469223749e5f237e06463",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:weights"
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 7031645,
+     "lfs": false,
+     "sha256": null,
+     "sha256_source": "NOT AVAILABLE before fetch",
+     "git_oid_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:tokenizer"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "size": 7305,
+     "lfs": false,
+     "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:tokenizer"
+    },
+    {
+     "path": "vocab.json",
+     "size": 2776833,
+     "lfs": false,
+     "sha256": null,
+     "sha256_source": "NOT AVAILABLE before fetch",
+     "git_oid_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:tokenizer"
+    }
+   ],
+   "allowlisted_bytes": 3098967011,
+   "weights_bytes": 3087467144,
+   "not_allowlisted_files": [
+    ".gitattributes",
+    "README.md"
+   ],
+   "py_files": [],
+   "licence_name_from_file_text": "Apache-2.0",
+   "licence_copyright_line": "Copyright 2024 Alibaba Cloud",
+   "licence_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+   "licence_bytes": 11343,
+   "licence_tag_card": "apache-2.0",
+   "licence_tag_and_file_agree": true,
+   "safetensors_dtypes_tensor_counts": {
+    "BF16": 338
+   },
+   "safetensors_dtypes_param_counts": {
+    "BF16": 1543714304
+   },
+   "safetensors_total_tensors": 338,
+   "parameters_from_header_shapes": 1543714304,
+   "safetensors_header_sha256": {
+    "model.safetensors": "eac4d0168b061b8290204e7b5fffebb8a9fc122137656d41bb60d24b95706948"
+   },
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "model_type": "qwen2"
+  },
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "repo": "Qwen/Qwen2.5-7B-Instruct",
+   "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "revision_date": "2025-01-12T02:10:10.000Z",
+   "revision_title": "Update README.md",
+   "lastModified": "2025-01-12T02:10:10.000Z",
+   "private": false,
+   "gated": false,
+   "inclusion": "named by the human lead (set B)",
+   "allowlisted_files": [
+    {
+     "path": "LICENSE",
+     "size": 11343,
+     "lfs": false,
+     "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:LICENSE"
+    },
+    {
+     "path": "config.json",
+     "size": 663,
+     "lfs": false,
+     "sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "0178295f88afc3c7f279ed284f961f8c1be00654",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:config.json"
+    },
+    {
+     "path": "generation_config.json",
+     "size": 243,
+     "lfs": false,
+     "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "0eb3c536657dcd12626e09eca4b6198c0cbcde1e",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:generation_config.json"
+    },
+    {
+     "path": "merges.txt",
+     "size": 1671839,
+     "lfs": false,
+     "sha256": null,
+     "sha256_source": "NOT AVAILABLE before fetch",
+     "git_oid_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:tokenizer"
+    },
+    {
+     "path": "model-00001-of-00004.safetensors",
+     "size": 3945441440,
+     "lfs": true,
+     "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "5e68dcea92e3696ddd4e1d44d9b420a31fe5622c",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:weights"
+    },
+    {
+     "path": "model-00002-of-00004.safetensors",
+     "size": 3864726352,
+     "lfs": true,
+     "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "e07e23d4595678a717aaad11eef9bc22056c284a",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:weights"
+    },
+    {
+     "path": "model-00003-of-00004.safetensors",
+     "size": 3864726424,
+     "lfs": true,
+     "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "114c07bb791bac8d2b32109b7729ef2f9a489dfe",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:weights"
+    },
+    {
+     "path": "model-00004-of-00004.safetensors",
+     "size": 3556377672,
+     "lfs": true,
+     "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "f4841c787f178938010ce784a3ec99e5568524b5",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:weights"
+    },
+    {
+     "path": "model.safetensors.index.json",
+     "size": 27752,
+     "lfs": false,
+     "sha256": null,
+     "sha256_source": "NOT AVAILABLE before fetch",
+     "git_oid_sha1": "14d037fdda5a1311dcc0275003a7a370d84114e6",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:model.safetensors.index.json"
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 7031645,
+     "lfs": false,
+     "sha256": null,
+     "sha256_source": "NOT AVAILABLE before fetch",
+     "git_oid_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:tokenizer"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "size": 7305,
+     "lfs": false,
+     "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:tokenizer"
+    },
+    {
+     "path": "vocab.json",
+     "size": 2776833,
+     "lfs": false,
+     "sha256": null,
+     "sha256_source": "NOT AVAILABLE before fetch",
+     "git_oid_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:tokenizer"
+    }
+   ],
+   "allowlisted_bytes": 15242799511,
+   "weights_bytes": 15231271888,
+   "not_allowlisted_files": [
+    ".gitattributes",
+    "README.md"
+   ],
+   "py_files": [],
+   "licence_name_from_file_text": "Apache-2.0",
+   "licence_copyright_line": "Copyright 2024 Alibaba Cloud",
+   "licence_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+   "licence_bytes": 11343,
+   "licence_tag_card": "apache-2.0",
+   "licence_tag_and_file_agree": true,
+   "safetensors_dtypes_tensor_counts": {
+    "BF16": 339
+   },
+   "safetensors_dtypes_param_counts": {
+    "BF16": 7615616512
+   },
+   "safetensors_total_tensors": 339,
+   "parameters_from_header_shapes": 7615616512,
+   "safetensors_header_sha256": {
+    "model-00001-of-00004.safetensors": "3afb560369ab8160cae46cbd11dad701a835c20a3ad9dd4562d0b2696e445cae",
+    "model-00002-of-00004.safetensors": "20e0d104bddf53b6cf4ec70ff5bc40fdaef61da779ed2f57527d6390bb6abc67",
+    "model-00003-of-00004.safetensors": "7d4c92793e1771da420b91e721c5d6858076b06691f1bf1bca16b457ec8ed52a",
+    "model-00004-of-00004.safetensors": "ce6c55b46ee119c95277aa1dadfdb6031f130e44f6ead73f83280278ce92e896"
+   },
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "model_type": "qwen2"
+  },
+  "zai-org/GLM-4-9B-0414": {
+   "repo": "zai-org/GLM-4-9B-0414",
+   "revision": "645b8482494e31b6b752272bf7f7f273ef0f3caf",
+   "revision_date": "2025-04-14T15:40:17.000Z",
+   "revision_title": "final_2340",
+   "lastModified": "2025-04-14T15:40:17.000Z",
+   "private": false,
+   "gated": false,
+   "inclusion": "TO BE CONFIRMED BY THE HUMAN LEAD (not named in his words of 2026-11-30)",
+   "allowlisted_files": [
+    {
+     "path": "LICENSE",
+     "size": 1064,
+     "lfs": false,
+     "sha256": "d08ac7b31e69ddf9845d56f2705325e69873f87b0b34b4bd53a3185428a784ae",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "cf2a38504aa4ec4e24fb6c606aee78c14918a78b",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:LICENSE"
+    },
+    {
+     "path": "chat_template.jinja",
+     "size": 1015,
+     "lfs": false,
+     "sha256": "db700f25fa300e53634c6fc78dee86b7fbd6d27e624edb855b18a4078c83a822",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "fdd583731de8bdf1830d38a3e34f7cd8f80605dd",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:chat_template.jinja"
+    },
+    {
+     "path": "config.json",
+     "size": 689,
+     "lfs": false,
+     "sha256": "98794d8150da03ca7baec63208584810d01caf43427e376071c00e770f4b4fa7",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "9ecfae699d5973828d1915369265c15f26c175df",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:config.json"
+    },
+    {
+     "path": "generation_config.json",
+     "size": 160,
+     "lfs": false,
+     "sha256": "56ee0be8c595f22a6a80a822096533e10455fcd1e859e0fc36a6e760088147fa",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "fad97f31b18ab9c97c65a0361061784c9b6e4b81",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:generation_config.json"
+    },
+    {
+     "path": "model-00001-of-00004.safetensors",
+     "size": 4984283160,
+     "lfs": true,
+     "sha256": "f428f8621a3b09c8dc85640d35b147fd52515c4de3eeed71a0bd24fe28a475e8",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "2a553138d4988d0afb4633d0dfd4fafc7db02eb1",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:weights"
+    },
+    {
+     "path": "model-00002-of-00004.safetensors",
+     "size": 4895274600,
+     "lfs": true,
+     "sha256": "5fe3a4f6c126a8f831df97dcd3436660b5e744f7307b84e8512d4847c369b359",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "7b7c38ca62b7d5edf9126de9845497b8afb9b7be",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:weights"
+    },
+    {
+     "path": "model-00003-of-00004.safetensors",
+     "size": 4895274616,
+     "lfs": true,
+     "sha256": "9716302a052d79c2750e3c98d34f4c4048871092831fc158cd89286513df83d9",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "d341f73c0c7144727c02fef16d298699f752d6b1",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:weights"
+    },
+    {
+     "path": "model-00004-of-00004.safetensors",
+     "size": 4025786080,
+     "lfs": true,
+     "sha256": "d81b5e2c294f5f2aecd6c82ae522f86a4ce25c00d24bab19bb41386ab6874de4",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "d9a3b2ebcc0f7972705a58017e58d346856aea3e",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:weights"
+    },
+    {
+     "path": "model.safetensors.index.json",
+     "size": 43614,
+     "lfs": false,
+     "sha256": null,
+     "sha256_source": "NOT AVAILABLE before fetch",
+     "git_oid_sha1": "4249927b07765edc88b15824d344f46356be7089",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:model.safetensors.index.json"
+    },
+    {
+     "path": "special_tokens_map.json",
+     "size": 601,
+     "lfs": false,
+     "sha256": null,
+     "sha256_source": "NOT AVAILABLE before fetch",
+     "git_oid_sha1": "582da4ad333feaaa0c427b4678a3e48447ea932f",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:tokenizer"
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 19966496,
+     "lfs": true,
+     "sha256": "76ebeac0d8bd7879ead7b43c16b44981f277e47225de2bd7de9ae1a6cc664a8c",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "4d1dde37a2715c11628fc84bf571976f9f80eb69",
+     "git_oid_recomputed_matches": null,
+     "class": "allow:tokenizer"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "size": 4170,
+     "lfs": false,
+     "sha256": "e316474d867ad1f91165a12d90c73b27a7e0f9a1c9293831cca66c792bfe9a36",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "b79e60cb8d3ae38f85f30f5740cab08f531749fa",
+     "git_oid_recomputed_matches": true,
+     "class": "allow:tokenizer"
+    }
+   ],
+   "allowlisted_bytes": 18820636265,
+   "weights_bytes": 18800618456,
+   "not_allowlisted_files": [
+    ".gitattributes",
+    "README.md"
+   ],
+   "py_files": [],
+   "licence_name_from_file_text": "MIT",
+   "licence_copyright_line": "Copyright (c) 2025 Zhipu AI",
+   "licence_sha256": "d08ac7b31e69ddf9845d56f2705325e69873f87b0b34b4bd53a3185428a784ae",
+   "licence_bytes": 1064,
+   "licence_tag_card": "mit",
+   "licence_tag_and_file_agree": true,
+   "safetensors_dtypes_tensor_counts": {
+    "BF16": 523
+   },
+   "safetensors_dtypes_param_counts": {
+    "BF16": 9400279040
+   },
+   "safetensors_total_tensors": 523,
+   "parameters_from_header_shapes": 9400279040,
+   "safetensors_header_sha256": {
+    "model-00001-of-00004.safetensors": "fa35c2b9c5f4baa874f9765ebbf89c566aa05b35c0667b7a36279c976f8feba5",
+    "model-00002-of-00004.safetensors": "86bee0502803c07a7861b9bc7a85a20644a21f4b11b943a9fb4faf112866f198",
+    "model-00003-of-00004.safetensors": "8caf4ee8a7a9330c2f2d118b7c84ce47661f70579726a87fa8f069f2efc13f2b",
+    "model-00004-of-00004.safetensors": "34b0622f674434505920a843d788dfa912310c4771e10f773216ccbea8660ad6"
+   },
+   "architectures": [
+    "Glm4ForCausalLM"
+   ],
+   "model_type": "glm4"
+  }
+ },
+ "totals": {
+  "allowlisted_bytes_four_models": 38162000477,
+  "allowlisted_bytes_three_qwen_models": 19341364212,
+  "weights_bytes_four_models": 38107455312
+ },
+ "ledger_arithmetic": {
+  "with_GLM_four_models": {
+   "already_downloaded": 1502260446,
+   "models_allowlisted_bytes": 38162000477,
+   "packages_ADR_allowance": 150000000,
+   "datasets_ADR_ceiling": 1000000000,
+   "planned_cumulative_total": 40814260923,
+   "m0_ceiling_planned_plus_1GB": 41814260923,
+   "under_50GB_limit": true,
+   "left_under_limit_after_planned": 9185739077,
+   "left_under_limit_at_m0_ceiling": 8185739077,
+   "planned_if_prefetch_reads_count": 40814496738,
+   "planned_if_prefetch_reads_and_wikitext2_count": 40821527479
+  },
+  "without_GLM_three_models": {
+   "already_downloaded": 1502260446,
+   "models_allowlisted_bytes": 19341364212,
+   "packages_ADR_allowance": 150000000,
+   "datasets_ADR_ceiling": 1000000000,
+   "planned_cumulative_total": 21993624658,
+   "m0_ceiling_planned_plus_1GB": 22993624658,
+   "under_50GB_limit": true,
+   "left_under_limit_after_planned": 28006375342,
+   "left_under_limit_at_m0_ceiling": 27006375342,
+   "planned_if_prefetch_reads_count": 21993792999,
+   "planned_if_prefetch_reads_and_wikitext2_count": 22000823740
+  }
+ },
+ "prefetch_reads_total_bytes": 235815,
+ "prefetch_reads_glm_bytes": 67474
+}
