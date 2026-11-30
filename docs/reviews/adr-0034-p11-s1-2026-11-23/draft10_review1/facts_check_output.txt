@@ -1,0 +1,105 @@
+== SHA-256 of the records
+g_gen_record: 9ec4d8d94900957fe0e446775abba4142937bf699022a1d77d78b31733542192
+registration_record: 55fac375ee6e8d10a936f8685ab23b452b497020dac68d05b317bab1b084c170
+status_record_v1: 46423504fe4d974936fbc8d480fabfbd91255adf2a588553d9e6244b2d272400
+partition_of_record: 750715d846a086f901ccf2525ab8c87c13f61b543f44e44dca2aeb0d401a37e9
+map_of_record: 1ba6ddd520dfe6514dfd282883ce4bc84660b7dca1abfefdac58285dcab5809c
+domain_list: bd9a4e58ae38e606621181667e952a65e3203b11329396a88da830808a146069
+
+== Lineage totals
+written lineages: 345 map lineages: 345
+REGISTERED (status record): 65  registration list: 65  equal: True
+NOT REGISTERED: 280
+other statuses: ['NOT REGISTERED', 'REGISTERED']
+status cluster_part != partition cluster_part: 0 []
+status global_cluster != map membership: 0 []
+
+== Per evaluation, per part: registered clusters / lineages / families
+R1 part A: clusters 4 / lineages 5 / families 5 ; G-1 = 3
+     clusters: ['R1.boolean_lights', 'R1.categories_default_exceptions', 'R1.conditional_chain', 'R1.conditional_threshold_rule']
+R1 part B: clusters 1 / lineages 1 / families 1 ; G-1 = 0
+     clusters: ['R1.equivalence_exchange_rates']
+R2 part A: clusters 8 / lineages 9 / families 8 ; G-1 = 7
+     clusters: ['C1.digit_peel', 'M1.crt_congruence', 'R1.mst_cost', 'R2.count_divisible', 'R2.dictionary_rank', 'R2.expression_eval', 'R2.grid_sum', 'R2.string_rewrite']
+R2 part B: clusters 6 / lineages 6 / families 6 ; G-1 = 5
+     clusters: ['C1.binary_search', 'C1.run_length_scan', 'M1.median_list', 'R2.caesar_shift', 'R2.luhn_check', 'R2.min_heap_ops']
+M1 part A: clusters 8 / lineages 15 / families 12 ; G-1 = 7
+     clusters: ['C1.coin_change_table', 'C1.euclid_gcd', 'C1.fib_like', 'M1.ages', 'M1.clock_duration', 'M1.crt_congruence', 'M1.mixture', 'M1.tiered_pricing']
+M1 part B: clusters 6 / lineages 8 / families 7 ; G-1 = 5
+     clusters: ['M1.finite_differences', 'M1.fraction_remainder', 'M1.grid_perimeter', 'M1.inclusion_exclusion', 'M1.median_list', 'M1.quadratic_area']
+C1 part A: clusters 13 / lineages 17 / families 10 ; G-1 = 12
+     clusters: ['C1.bracket_matching', 'C1.bytecode_loop', 'C1.counter_list_f3', 'C1.digit_peel', 'C1.euclid_gcd', 'C1.fast_power', 'C1.fib_like', 'C1.list_build', 'C1.nested_pairs', 'C1.slices', 'C1.string_build', 'C1.turtle_walk', 'C1.while_counter']
+C1 part B: clusters 4 / lineages 4 / families 3 ; G-1 = 3
+     clusters: ['C1.binary_search', 'C1.func_branch', 'C1.merge_two_sorted', 'C1.run_length_scan']
+
+== Clusters with registered lineages of more than one evaluation (shared across evaluations)
+  C1.binary_search part B: C1: ['C1.binary_search_f3']; R2: ['R2.binary_search_trace']
+  C1.digit_peel part A: C1: ['C1.digit_peel_f3']; R2: ['R2.from_base', 'R2.to_base_wide']
+  C1.euclid_gcd part A: C1: ['C1.euclid_gcd_traced_f3']; M1: ['M1.gcd_lcm_r4']
+  C1.fib_like part A: C1: ['C1.fib_like_f3', 'C1.fib_shapes_recursive_f3', 'C1.recursive_calls_r2']; M1: ['M1.arithmetic_series_r3', 'M1.recurrence_iterate_r3']
+  C1.run_length_scan part B: C1: ['C1.run_length_scan']; R2: ['R2.run_length']
+  M1.crt_congruence part A: M1: ['M1.crt_congruence_r3']; R2: ['R2.crt_smallest']
+  M1.median_list part B: M1: ['M1.median_list_r3']; R2: ['R2.sort_list']
+
+== Distinct clusters with a registered lineage, per part; groups
+part A: distinct clusters 29, distinct partition groups 1
+part B: distinct clusters 14, distinct partition groups 12
+borderline components holding a part-A registered cluster: 1
+borderline components holding a part-B registered cluster: 12
+components shared between A and B: 0
+  part-A component: 57 clusters in all; with a registered part-A lineage: 29
+map groups field count: 30  largest map group size: 57
+partition clusters with part A: 29  part B: 15  clusters with candidate: 44
+
+== Teaching-ban populations (B1)
+lineages of part-B clusters: 63  registered: 19  NOT REGISTERED: 44
+lineages of clusters with no part: 151
+  (group_part_beside_it, tied_by_borderline_pair) counts: {('A', True): 100, ('B', True): 7, (None, False): 44}
+  no-part lineages whose group is B: 7 ['C1.bubble_pass', 'C1.insertion_sort', 'C1.insertion_sort_traced', 'C1.mirror_pointers', 'C1.partition_pass', 'C1.partition_pass_f3', 'R2.palindrome_check']
+  their clusters: 4 ['C1.bubble_pass', 'C1.insertion_sort', 'C1.mirror_pointers', 'C1.partition_pass']
+lineages of part-A clusters: 131  registered: 46  NOT REGISTERED: 85
+borderline pairs with ends in a part-A and a part-B cluster: 0 []
+borderline components (all clusters) containing both a part-A and a part-B cluster: 0
+same-procedure links crossing parts A/B: 0 []
+
+== R1 part B
+    R1.equivalence_exchange_rates R1 NOT REGISTERED R1.equivalence_exchange_rates
+    R1.equivalence_exchange_rates_r5 R1 NOT REGISTERED R1.equivalence_exchange_rates
+    R1.equivalence_exchange_rates_r6 R1 NOT REGISTERED R1.equivalence_exchange_rates
+    R1.event_timeline R1 NOT REGISTERED R1.equivalence_exchange_rates
+    R1.event_timeline_r5 R1 NOT REGISTERED R1.equivalence_exchange_rates
+    R1.event_timeline_r6 R1 NOT REGISTERED R1.equivalence_exchange_rates
+    R1.spatial_relative_directions R1 NOT REGISTERED R1.equivalence_exchange_rates
+    R1.spatial_relative_directions_r4 R1 NOT REGISTERED R1.equivalence_exchange_rates
+    R1.spatial_relative_directions_r5 R1 NOT REGISTERED R1.equivalence_exchange_rates
+    R1.spatial_relative_directions_r6 R1 NOT REGISTERED R1.equivalence_exchange_rates
+    R1.temporal_weekday_shift R1 NOT REGISTERED R1.equivalence_exchange_rates
+    R1.temporal_weekday_shift_r5 R1 NOT REGISTERED R1.equivalence_exchange_rates
+    R1.temporal_weekday_shift_r6 R1 REGISTERED R1.equivalence_exchange_rates
+
+== Clusters per untaught evaluation's part A after H12 exclusion, for each candidate P
+P=R1: R2: 8 -> 8; M1: 8 -> 8; C1: 13 -> 13
+P=R2: R1: 4 -> 4; M1: 8 -> 7; C1: 13 -> 12
+P=M1: R1: 4 -> 4; R2: 8 -> 7; C1: 13 -> 11
+P=C1: R1: 4 -> 4; R2: 8 -> 7; M1: 8 -> 6
+taught-in-A clusters that also hold NOT REGISTERED lineages of other evaluations (relevant to H12 'no lineage in the teaching material'):
+  P=R1: clusters of P's teaching that contain any lineage (any status) of R2: []
+  P=R1: clusters of P's teaching that contain any lineage (any status) of M1: []
+  P=R1: clusters of P's teaching that contain any lineage (any status) of C1: []
+  P=R2: clusters of P's teaching that contain any lineage (any status) of R1: ['R1.mst_cost']
+  P=R2: clusters of P's teaching that contain any lineage (any status) of M1: ['M1.crt_congruence']
+  P=R2: clusters of P's teaching that contain any lineage (any status) of C1: ['C1.digit_peel']
+  P=M1: clusters of P's teaching that contain any lineage (any status) of R1: []
+  P=M1: clusters of P's teaching that contain any lineage (any status) of R2: ['C1.coin_change_table', 'C1.euclid_gcd', 'M1.crt_congruence']
+  P=M1: clusters of P's teaching that contain any lineage (any status) of C1: ['C1.coin_change_table', 'C1.euclid_gcd', 'C1.fib_like']
+  P=C1: clusters of P's teaching that contain any lineage (any status) of R1: []
+  P=C1: clusters of P's teaching that contain any lineage (any status) of R2: ['C1.bracket_matching', 'C1.digit_peel', 'C1.euclid_gcd', 'C1.fast_power']
+  P=C1: clusters of P's teaching that contain any lineage (any status) of M1: ['C1.euclid_gcd', 'C1.fast_power', 'C1.fib_like']
+
+== M1.ages lineages (registered)
+['M1.ages_r3', 'M1.average_missing_r4', 'M1.consecutive_r3', 'M1.linear_equation_r3', 'M1.pipes_work_r3']
+
+== K0 in the map? False []
+
+== registration_record clusters/lineages table: {"C1": {"A": "13/17", "B": "4/4"}, "M1": {"A": "8/15", "B": "6/8"}, "R1": {"A": "4/5", "B": "1/1"}, "R2": {"A": "8/9", "B": "6/6"}}
+registration_record N_e: {'C1': 17, 'M1': 14, 'R1': 5, 'R2': 15}

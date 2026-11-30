@@ -1,0 +1,609 @@
+
+### hunk -3 +3 | d9: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda | d10: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda
+- **Status: DRAFT — NOT APPROVED. Draft 9. Draft 1 (commit `30214b5c`) had Review 1 (APPROVABLE AFTER FIXES, 6 blocking and 18 required defects). Draft 2 (commit `63989e3e`) had Review 2 (APPROVABLE AFTER FIXES; Review 1's blocking defects fixed; 2 new blocking, 7 required). Draft 3 (commit `29748d2f`) had Review 3 (APPROVABLE AFTER FIXES; no blocking defect; 4 required). Draft 4 (commit `2303da16`) was implemented on 
++ **Status: DRAFT — NOT APPROVED. Draft 10. Draft 1 (commit `30214b5c`) had Review 1 (APPROVABLE AFTER FIXES, 6 blocking and 18 required defects). Draft 2 (commit `63989e3e`) had Review 2 (APPROVABLE AFTER FIXES; Review 1's blocking defects fixed; 2 new blocking, 7 required). Draft 3 (commit `29748d2f`) had Review 3 (APPROVABLE AFTER FIXES; no blocking defect; 4 required). Draft 4 (commit `2303da16`) was implemented on
+
+### hunk -5 +5 | d9: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda | d10: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda
+- - Date: 2026-11-23 (Panama time). Drafts 1 to 9 by the `arbor-lead` subagent (Claude Fable 5.2, `claude-fable-5-2`, from session metadata) on the scientific lead's briefs. Reviews 1 to 3 by the `arbor-auditor` subagent (Claude Opus 5.5, `claude-opus-5-5`, as their own headers state): `experiments/_scratch/reviews_20261123/REVIEW_ADR0034_1.md`, `REVIEW_ADR0034_2.md` and `REVIEW_ADR0034_3.md` in the consolidation workt
++ - Date: 2026-11-23 (Panama time). Drafts 1 to 9 by the `arbor-lead` subagent (Claude Fable 5.2, `claude-fable-5-2`, from session metadata) on the scientific lead's briefs. Reviews 1 to 3 by the `arbor-auditor` subagent (Claude Opus 5.5, `claude-opus-5-5`, as their own headers state): `experiments/_scratch/reviews_20261123/REVIEW_ADR0034_1.md`, `REVIEW_ADR0034_2.md` and `REVIEW_ADR0034_3.md` in the consolidation workt
+
+### hunk -7 +7 | d9: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda | d10: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda
+- - ArborLM is unproven research. This document claims no result. P1 to P10-I, M0 (ADR-0033) and ADR-0032, with their thresholds, labels, records and rulings, stand exactly as recorded. No existing ADR, code, config or result is edited.
++ - ArborLM is unproven research. This document claims no result. P1 to P10-I, M0 (ADR-0033, and its addendum 1 as approved on 2026-11-26) and ADR-0032, with their thresholds, labels, records and rulings, stand exactly as recorded. No existing ADR, code, config or result is edited.
+
+### hunk -9 +9 | d9: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda | d10: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda
+- - **[KNOWN].** No pretrained model has been loaded, trained or scored for this study. No rule below was written after seeing a score of any arm.
+- - Section 18 maps every defect of Reviews 1 to 3 to the change made. The human lead's words are recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`.
++ - **[KNOWN].** No pretrained model has been loaded, trained or scored for this study. No rule below was written after seeing a score of any arm. Draft 10 was written with M0's item-side records in view (clusters, lineages, parts) and with no score of any model on any item: "observed before: yes (item-side measurements only)".
++ - Section 0 says what draft 10 changed; section 18 maps every defect of Reviews 1 to 3 to the change made, and 18.8 gives each change of draft 10 with its reason. The human lead's words are recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`; his words of 2026-11-26/27 on M0 and on this revision are in `docs/reviews/m0-lineage-decision-2026-11-25/HUMAN_LEAD_WORDS_9.md` to `_16.md` on `claude/m0-
+
+### hunk -16 +16 | d9: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda | d10: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda
+- > - **Your question names the larger dense network.** Under a 6-day bound this study most likely does not answer that half of it: line D2 reads NOT TESTED (COST) and the summary says so. The reduced line answers it in part and has a price for every arm: at a bound of 7 to 8 days every arm trains for U = 1,000 only, there is no held-out-family reading, and the hybrid is the arm most likely to be left unconverged. Deci
++ > - **Your question names the larger dense network.** Under a 6-day bound this study most likely does not answer that half of it: line D2 reads NOT TESTED (COST) and the summary says so. The reduced line answers it in part and has a price for every arm: at a bound of 7 to 8 days every arm trains for U = 1,000 only, there is no held-out-cluster reading, and the hybrid is the arm most likely to be left unconverged. Dec
+
+### hunk -21 +21 | d9: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda | d10: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda
+- > - **Statistics, plainly.** Under M0's approved rule (a lineage is a cluster) and the 5 to 7 lineages per part that M0's audit found, the private evaluations cannot be powered at any size and most lines would read INCONCLUSIVE. Either M0 is repaired to hundreds of lineages, as its own design requires, or you allow lineages to be fixed strata (ADR-0033 choice 19). Both power statements are in section 9.5. The draft a
++ > - **Statistics, plainly (rewritten in draft 10).** M0's private sets are registered: 65 lineages in few clusters. Teaching part and held-out part, in clusters: R1 4 and 1; R2 8 and 6; M1 8 and 6; C1 13 and 4. You decided that the cluster stays the sampling unit, that a private part is one stratum, and that there is no minimum. With so few clusters every reading on the taught procedure is wide: a lead under about 0.
++ > - **The margin you fixed on 2026-11-30 (0.03 for every evaluation) is this study's retention margin on untaught evaluations.** At 1,500 items and five seeds a 3-point margin is thinly powered even on the public sets (about 0.76 per test if a tenth of the items change, about 0.94 if a thirtieth do), and it is out of reach on a private part at any spread. Draft 9 said so in advance. Nothing is widened; decision H22 a
++ > - **Held out means held out.** Nothing from a held-out cluster may be taught, registered or not, nor anything derived from or imitating one. Draft 10 makes that a guard with a mechanical check (section 6B). The held-out reading on the procedure is a description only: it chooses nothing, here or later.
++ > - **Learned composition (moved here from ADR-0036 by your words of 2026-11-27).** The hybrid already weighs its memory blocks by learned, input-dependent read shares. What ADR-0036's review asked for is a comparison with a switch set by rule and with constant weights. Section 4A gives a design that costs about 2 hours inside the 6 days in its smallest form. It needs four choices from you (H17 to H20) and is in no p
+
+### hunk -23 +26 | d9: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda | d10: # ADR-0034 — P11-S1: does a frozen pretrained backbone with an expanda
+- > - **It cannot be frozen before M0 delivers** (section 12.1). Only the toy-model implementation of section 12.2 may proceed, on your words as recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`.
+- > - **Your decisions**, in priority order, are in section 17; nine are yours alone.
++ > - **It cannot be frozen before M0 delivers** (section 12.1). Only the toy-model implementation of draft 9 (section 12.2) was covered by your words as recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`; draft 10's changes to it wait for your review. Section 12.3 lists what the study still waits for (the model list, M0's harness, freeze and measurement) and what could start earlier.
++ > - **Your decisions**, in priority order, are in section 17: twenty, each with options, consequence and a recommendation. Thirteen are new in draft 10.
++ 
++ ## 0. What changed from draft 9
++ 
++ Draft 10 was written on 2026-11-27 and completed on 2026-11-30 (the margin of 0.03, fixed by the human lead that day, is carried in) because M0's private evaluation sets, on which P11-S1 was blocked, are now registered, and because the human lead moved learned bank composition into this study. **No threshold, margin, cap, bound, seed, tier, guard or non-claim of draft 9 is weakened or removed.** Where a rule of draft
++ 
++ **Sections touched, exactly:**
++ 
++ | Section | What changed |
++ |---|---|
++ | Header, and the box "For the human lead" | Status, date and authorship of draft 10; the "Statistics, plainly" bullet rewritten to the registered counts; three bullets added (held out, learned composition, what it waits for); the count of decisions |
++ | **0 (new)** | This section |
++ | 1 | The two senses of "held-out"; a third field in the fixed line (the procedure, its clusters, the held-out clusters); two non-claims added |
++ | 2 | ADR-0033 addendum 1 and the human lead's decisions of 2026-11-26/27 named as binding; "the cluster is the lineage" replaced by the global cluster |
++ | 3 | The loader paragraph (ADR-0033 choice 8 is decided: a hash-pinned package file); the pointer to M0's re-read model facts |
++ | **4A (new)** | Learned composition, carried in from ADR-0036: what survives its review, what the review requires, the design on this testbed, its cost, and the choices that are the human lead's |
++ | 5 | K0 and the teaching ban; the choice of P reads part A only; teaching items come from the registered lineages of part-A clusters, balanced per cluster |
++ | 6.1, 6.2, 6.4 | P-in and P-out rows rewritten (clusters, not families; P-out descriptive); shared clusters in the private retention parts; the per-cluster builder and the added capacity demand |
++ | **6A (new)** | M0's registered sets, and what P11-S1 can and cannot conclude with them, per evaluation |
++ | **6B (new)** | The teaching ban as a hard rule with a mechanical check |
++ | 8.2 | One sentence: no calibration item comes from a part-B cluster |
++ | 9.1, 9.2 | The sampling unit and standard error as decided for M0 (global cluster, one stratum, CR1, t on G − 1); what is printed beside private figures |
++ | 9.5 | The power table rewritten at the registered counts; draft 9's three columns withdrawn; the gaps of the power rule stated |
++ | 10.2, 10.5 | One flag added to line H (RETENTION NOT CHALLENGED); the P-out suffix renamed HELD-OUT CLUSTERS with the value NOT EVALUABLE (ONE CLUSTER); cluster counts in every private label |
++ | **10A (new)** | Which outcome rules are still decidable at the registered counts |
++ | 11.1, 11.2 | Two guards added, G-BAN and G-PARTB, with their phases (25 rows) |
++ | 12.1, 12.2 | The dependency table brought to the state of 2026-11-27; "Changes since draft 9" for the implementer |
++ | **12.3 (new)** | What P11-S1 still waits for outside itself, and what could start earlier |
++ | 14 | Two cells of the stage table (S1-b0 and F) |
++ | 16 | Four limits rewritten or added |
++ | 17 | Rewritten as "Decisions that remain the human lead's": numbered, each with options, consequence and a recommendation; what was decided since draft 9 |
++ | 18 (title), **18.8 (new)** | The list of changes with reasons |
++ | 19 | The approval record |
++ | Sections 12.2, 14, 17 and 19 | One sentence added to the authority statement they share |
++ | The box and sections 4.9, 13, 13.2 | The words "held-out-cluster" replaced by "held-out-cluster" (wording only) |
++ 
++ **Not touched:** sections 4.1 to 4.8, 4.10, 6.3, 7, 8.1, 8.3, 8.4, 9.3, 9.4, 9.6, 10.1, 10.3, 10.4, the fifteen requirements of section 11, the figures of section 13, section 15, and sections 18.1 to 18.7.
++ 
++ **Observed before writing:** M0's item-side records only (the map, the partition, the status and registration records, G-gen's record). No model has scored any M0 item, and no P11-S1 score exists. "Observed before: yes (item-side measurements only)" applies to every choice proposed in this draft.
+
+### hunk -34 +76 | d9: ## 1. Question, readings, verdict lines and non-claims | d10: ## 1. Question, readings, verdict lines and non-claims
++ **"Held-out" has two senses, kept apart from draft 10 on.** Held-out *items* are new items of taught material: new question forms of taught facts, new items of the taught procedure clusters. The gain readings of the verdict lines are of this kind: in-distribution checks. Held-out *clusters* are M0's part B: never taught, and read only as a description (sections 6A and 6B).
++ 
+
+### hunk -41 +84 | d9: ## 1. Question, readings, verdict lines and non-claims | d10: ## 1. Question, readings, verdict lines and non-claims
+- > "P11-S1: one small pretrained student, two taught capabilities, development items only; comparison with conventional adaptation, not with the teachers; capability parity with the reference models is untested; no efficiency claim. [Orders run: …] [Larger dense model: FULL LINE, REDUCED LINE (GAIN AND SEQUENTIAL RETENTION ONLY) or NOT TESTED (COST)]"
++ > "P11-S1: one small pretrained student, two taught capabilities, development items only; comparison with conventional adaptation, not with the teachers; capability parity with the reference models is untested; no efficiency claim. [Orders run: …] [Larger dense model: FULL LINE, REDUCED LINE (GAIN AND SEQUENTIAL RETENTION ONLY) or NOT TESTED (COST)] [Procedure: evaluation …, taught on n clusters of M0's teaching part
+
+### hunk -43 +86 | d9: ## 1. Question, readings, verdict lines and non-claims | d10: ## 1. Question, readings, verdict lines and non-claims
+- The two bracketed fields are filled by the tier that ran. When the larger dense model is NOT TESTED, the line continues: "the question 'better than a larger dense network' is not answered by this study."
++ The first two bracketed fields are filled by the tier that ran, the third (new in draft 10) from M0's registration record. When the larger dense model is NOT TESTED, the line continues: "the question 'better than a larger dense network' is not answered by this study."
+
+### hunk -49 +93 | d9: ## 1. Question, readings, verdict lines and non-claims | d10: ## 1. Question, readings, verdict lines and non-claims
++ - Not generalisation to other procedures. Every private reading rests on 4 to 13 clusters of M0's teaching part, and a held-out reading, where one exists, is a description (section 6A). ADR-0033 addendum 1, section 6, says what P11 may not take from the private sets; P11-S1 takes none of it.
++ - Not discovery of which capability an input needs: the two taught capabilities' inputs are easy to tell apart (section 4A).
+
+### hunk -56 +101 | d9: ## 2. What binds this specification, and how P11-S1 stands beside the  | d10: ## 2. What binds this specification, and how P11-S1 stands beside the 
+- - ADR-0033 (M0) as approved: the harness, the one-system rule, the splits and seals, the generators, and **the cluster is the lineage**.
++ - ADR-0033 (M0) as approved, **with its addendum 1 (approved by the human lead on 2026-11-26; `2c944302` on `claude/m0-spec`)**: the harness, the one-system rule, the splits and seals, the generators; **the cluster is the global cluster of the map of record**, a set of lineages that are one procedure (addendum sections 1 and 3); a private part is one stratum; the standard error is the CR1 form with a t quantile on G 
++ - The human lead's decisions on ADR-0033's open choices so far: choice 2, the five domains; choice 3 (a), margins fixed before any model scores an item, and on 2026-11-30 their value, **δ_e = 0.03 for every evaluation of the domain list** (`docs/reviews/m0-lineage-decision-2026-11-25/HUMAN_LEAD_WORDS_16.md` on `claude/m0-impl`); choice 8 (2), a separate hash-pinned package file; choice 18 (b); lineages as strata (cho
+
+### hunk -63 +109 | d9: ## 3. Models and loader | d10: ## 3. Models and loader
+- P11-S1 chooses no model. It uses the set the human lead chooses for M0 (ADR-0033 choice 1). Figures as ADR-0033 section 4.2 gives them [V-n1]:
++ P11-S1 chooses no model. It uses the set the human lead chooses for M0 (ADR-0033 choice 1), which is not chosen on 2026-11-27. Figures as ADR-0033 section 4.2 gives them [V-n1]; M0's lead re-read the facts on sets A and B at their sources on 2026-11-27 (`docs/reviews/adr-0033-m0-2026-11-20/model_facts_2026-11-27/MODEL_FACTS.md` on `claude/m0-impl`, ten items unconfirmed), and the drafter has not checked the table bel
+
+### hunk -74 +120 | d9: ## 3. Models and loader | d10: ## 3. Models and loader
+- **Loader.** The locked environment holds `torch==2.8.0` and `psutil==7.0.0` only (read from `pyproject.toml` and `uv.lock`). P11-S1 proposes **no amendment** to either file. It uses M0's route (ADR-0033 choice 8), which is the human lead's and is not assumed here. The drafter's recommendation for this study is option 3 (plain torch on the locked environment), because the study trains through the model. Whatever the r
++ **Loader.** The locked environment holds `torch==2.8.0` and `psutil==7.0.0` only (read from `pyproject.toml` and `uv.lock`). P11-S1 proposes **no amendment** to either file. It uses M0's route. **The human lead decided ADR-0033 choice 8 as option (2) on 2026-11-27: the models are run from a separate hash-pinned package file, and `uv.lock` and `pyproject.toml` do not change.** Draft 9's recommendation of option 3 for 
+
+### hunk -77 +123 | d9: ## 3. Models and loader | d10: ## 3. Models and loader
+- 2. *Tokens.* The training path uses no tokenizer at run time. Every prompt, teaching text and look-up prompt is tokenised once, in M0's one-off library step, and stored as hashed ids; the check is that M0's tokenisation record covers every stored sequence. Option 3 therefore does not need Qwen's Unicode-class pre-tokenizer in the locked environment. That one-off step needs the library somewhere, which is M0's choice 
++ 2. *Tokens.* The training path uses no tokenizer at run time. Every prompt, teaching text and look-up prompt is tokenised once, in M0's one-off library step, and stored as hashed ids; the check is that M0's tokenisation record covers every stored sequence. The one-off step uses the library of the pinned package file (choice 8, decided).
+
+### hunk -209 +255 | d9: ### 4.9 Numeric precision (the same rule for every arm) | d10: ### 4.9 Numeric precision (the same rule for every arm)
+- - **Line D1, gain:** the hybrid's float32 scores against D1's float32 scores on F-para and P-in, and on P-out for the held-out-family suffix. Wherever a line compares two arms on a part, both are scored at the same precision on that part; draft 6 left P-out out of the hybrid's float32 scoring, so line D1's suffix could not be read (audit 2, R11-c). Draft 2 compared the hybrid at half precision with D1 at float32, a d
++ - **Line D1, gain:** the hybrid's float32 scores against D1's float32 scores on F-para and P-in, and on P-out for the held-out-cluster suffix. Wherever a line compares two arms on a part, both are scored at the same precision on that part; draft 6 left P-out out of the hybrid's float32 scoring, so line D1's suffix could not be read (audit 2, R11-c). Draft 2 compared the hybrid at half precision with D1 at float32, a 
+
+### hunk -233 +280 | d9: ### 4.10 Settings fixed in draft 5 | d10: ## 4A. Learned composition (carried in from ADR-0036; proposed; in no 
++ ## 4A. Learned composition (carried in from ADR-0036; proposed; in no plan until decisions H17 to H20 are made)
++ 
++ **Where it comes from.** Astra's review of P10-I-S2-D0, pasted by the human lead and recorded verbatim in `docs/reviews/p10-i-s2-merge-2026-11-25/HUMAN_LEAD_WORDS_AND_ASTRA_REVIEW.md`, proposed to stop always adding both capability banks and to explore h′ = h + α_A(x)·M_A(x) + α_B(x)·M_B(x), with the weights computed from the model's own hidden states, shown first in "a small, preregistered study" in which the mechan
++ 
++ ### 4A.1 What survives the review of ADR-0036
++ 
++ | Element of ADR-0036 draft 1 | Survives here? | Why |
++ |---|---|---|
++ | The question: does a learned, input-dependent weighting of capability modules keep the first capability while the second is acquired | Yes | It is P11-S1's retention question asked of the composition |
++ | Astra's formula | Yes, as a description of arm H | Arm H's total read is Σ_j g_j·r_j, and r_j carries a learned, input-dependent weight: the block's rows share a softmax with its no-read entry. The implied weight of block j at token t of input x is **a_j(x, t) = g_j·(1 − w₀,j(x, t))**, w₀ being the no-read entry's weight. It is computed from the frozen backbone's hidden state through the block's own query head, per
++ | "The capability's identity is never supplied" | Yes, restated as the review requires (B1) | In arm H nothing is supplied by rule: no marker, no address, no task word, no label. Two things remain true and are said in every composition reading: the inputs of the two capabilities are easy to tell apart (invented names against procedure prompts), so nothing here shows *discovery* of which capability is needed; and each
++ | Word-only oracle addresses; Part T's reused first stage; the panels E_A and E_B; the chrF thresholds; arms Ua, P, I, Dc; lines A to E; diagnostics N1 to N6 | No | They belong to that testbed. Line B there was decided by construction of the task-free oracle address (B2); the primary line was expected to be uninformative because the second capability sat on that testbed's acquisition threshold (B3) |
++ | A separate router, one weight per prompt, at the store's learning rate | Not as designed | The review computed that one update swings the weight from 1 to about 0.02 or 1.98 (R1). If a router is added at all (decision H18) its step is fixed beforehand (requirement Q4) |
++ | The retention constraint on stored first-stage prompts | Only under its true name | The review (R5): it is replay of stored first-step prompts with first-step hidden-state targets. P11-S1's verdict arms have no replay (section 5). Decision H20 |
++ | "Not memory-specific unless shown" (H-D1c) | Yes, as a limit | The adapters' selector is the adapters' learned composition; line A is that comparison |
++ | Astra's "genuinely held-out tasks" (review note 10) | Yes, and better met than there | The untaught evaluations of RET-BASE are inputs on which every block should stay closed; P-out is a held-out reading of the taught kind (descriptive) |
++ 
++ ### 4A.2 What the review's objections require of any design here
++ 
++ - **Q1 (B1).** A hand-set switch comparator, with the capability supplied by rule. "Learned" is read only against it.
++ - **Q2 (B1, B2).** A constant-weight comparator trained in the same way. No comparison may be decided by construction; what holds by construction is named as such and is never evidence.
++ - **Q3 (B3, R2, R3).** Retention counts only when it was challenged: the arm ACQUIRED the second-taught capability by section 9.3. Otherwise the reading is NOT EVALUABLE (RETENTION NOT CHALLENGED). No threshold of P11-S1 is moved to make a reading evaluable.
++ - **Q4 (R1).** No weight may be a one-step switch. Any added router's step is fixed before observation so that one update moves a logit by at most 0.05, and its trajectory is recorded in the measuring rehearsal without reading a score.
++ - **Q5 (R4).** A negative reading is not made easier to print than P11-S1's own rules make it, nor a favourable one. A collapse of the weights is printed before any composition reading.
++ - **Q6 (R5, R6).** True names (replay is called replay; a switch by rule is called an oracle), and the conditions in the reading's own text.
++ - **Q7 (R9).** Every definition complete: which weight, at which positions, on which items, with which tolerance.
++ - **Q8 (R15, note 10).** The disclosure above, and a reading on untaught inputs.
++ 
++ ### 4A.3 The design on the hybrid testbed
++ 
++ **Fixed, whatever is decided.**
++ 
++ 1. **The read share.** For block j, s_j(x, t) = 1 − w₀,j(x, t), a number in [0, 1], taken from the trace that `read` already returns; a_j = g_j·s_j. For a scored item, s_j is averaged over the prompt positions and, separately, over the generated positions. No parameter is added and no score is read to compute it.
++ 2. **Diagnostics, always printed from arm H's five cells after step 2 (no training; cost negligible):** the mean, 5th and 95th percentile of s_1 and s_2 on every scored part; the separation Δs_j = mean s_j on capability j's gain part minus mean s_j on the other capability's gain part; the closure on untaught input, mean s_j on each RET-BASE part. **COMPOSITION CONSTANT** is printed when |Δs_2| is below 0.10 in every 
++ 3. **The hand-set switch over the same trained blocks holds by construction, and that is what line H's retention reading already is.** Reading arm H's trained blocks by rule (block 1 alone on items of the first-taught capability; no block on untaught items) gives, bit for bit, the step-1 model on the first capability and arm 0 on untaught items. So arm H's RET-SEQ difference (after step 2 against after step 1) and it
++ 4. **Comparator S-train (the switch during training; capability supplied by rule; labelled "oracle, comparator only").** Block 1 is the cell's own step-1 block of arm H, bit for bit. Step 2 trains a new block 2 with reads by rule: on step-2 teaching sequences block 2 alone is read, with no no-read entry (the softmax runs over its 8 rows); on background windows nothing is read, so the stay-as-you-were term is identica
++ 5. **Comparator K (constant weight in the new block).** Block 1 as in S-train. Block 2 has no no-read entry and is read at every token of every input, with its gate learned as in arm H; everything else as arm H's step 2. It is scored after step 2 on the RET-SEQ part, the gated RET-BASE parts and the second gain part. Reading: arm H against K, that is, what the learned abstention of the new block adds over always addi
++ 6. **The composition readings (a closed list; printed under their own heading; in no line of section 10.3 and not in the summary of 10.4).** Per order: **NOT EVALUABLE (RETENTION NOT CHALLENGED)** if arm H did not ACQUIRE the second-taught capability (Q3). Otherwise: *against the switch, retention*: REACHES THE HAND-SET SWITCH if arm H's retention status is HOLDS, DOES NOT REACH IT if it is FAILS, else INCONCLUSIVE, 
++ 
++    > "Composition in P11-S1: read shares learned per token from the frozen backbone's hidden state; the capability is not supplied by rule to arm H; the two capabilities' inputs are easy to tell apart, so this does not show discovery of a capability; blocks are trained on their own step's material (stage membership at training time); comparator S-train has the capability by rule (oracle); [S-train: n seeds] [K: n see
++ 
++ 7. **Seeds.** The arm indices 0 to 9 of section 4.10 fill the last digit of the cell-seed formula, so the comparators cannot take indices 10 and up without colliding with the next seed. Their initialisation seeds are 341501 + 100·(order − 1) + 10·(seed − 1) + k, with k = 0 for S-train, 1 for K and 2 for a router arm if H18 (b) is taken: inside the block already asked for (341001–341999) and clear of the registered ce
++ 8. **Calibration.** S-train and K use arm H's selected learning rate and read site and have no search of their own. That is correct for one-seed descriptive arms and would not be for arms that carry a bound against arm H: at five seeds K needs the equal budget of section 8.1 (6 trainings of 500 updates), which is part of what decision H19 (c) costs.
++ 9. **Cost rule.** The composition block never lowers the tier or U: in the precedence of section 11, item 4, each candidate (tier, U) is tried first with the block and then without it, and the block is dropped before anything else is. It is costed, like the tier, on the procedure-first order.
++ 
++ **Cost [E]** (charged hours, central rates of section 13, U = 1,000; first figure costed procedure first, second if the draw gives facts first, in which case the run itself is about 7.6 hours cheaper than costed):
++ 
++ | Piece | Hours | In Tier 4 at U = 1,000 (56.5 h; limit 59.4) |
++ |---|---|---|
++ | Diagnostics of item 2 | about 0 | Fits |
++ | S-train, five seeds (paired with arm H's cells) | 0.8 / 4.2 | Fits |
++ | K, one seed | 1.1 / 1.4 | Fits with S-train at five seeds: 58.3 h, 5.9 days |
++ | K, five seeds (without its calibration) | 5.6 / 7.1 | Does not fit with S-train: 62.8 h, about 6.3 days |
++ | A further full hybrid variant (a router arm), one seed / five seeds | 2.3 / 11.3 | One seed does not fit beside S-train and K (60.6 h); five seeds need about 7 days |
++ 
++ With the slow-down of section 13.2, Tier 4 at U = 1,000 is itself above the limit and no trained comparator fits. The figures come from the formulas of section 13.1 by the drafter's script and have not been reproduced by anyone.
++ 
++ ### 4A.4 What it would and would not show
++ 
++ - A favourable reading says that, on these two capabilities, the hybrid's learned read shares kept the first while the second was acquired, and what that cost against a switch by rule and against always adding the new block. It does not show discovery of a capability, anything about more than two blocks, or that the effect is specific to a memory (line A is the adapters' counterpart).
++ - Astra's second question, whether replay contributes something isolation cannot, is **not** answered unless decision H20 adds a replay arm under its true name.
++ - None of it bears on parity, on efficiency, or on M0's held-out clusters.
++ 
++ ### 4A.5 What cannot be specified without the human lead
++ 
++ Four choices: whether the question is read inside P11-S1 and at what standing (H17); whether the mechanism is arm H as registered or an added router (H18); which comparators at how many seeds (H19); whether a replay arm is added (H20). They are in section 17 with options, consequences and a recommendation each. **None is taken in this draft. Until they are recorded the composition block is in no plan, and the freeze 
++ 
+
+### hunk -236 +349 | d9: ## 5. Capabilities taught | d10: ## 5. Capabilities taught
+- **F — invented facts (the look-up).** M0's K0 generator: every model is at chance on them by construction. 2,048 facts, **one per entity**, so the item and the entity coincide (if K0 can only give an entity several facts, the entity is the bootstrap cluster). Teaching text, the same for every arm: each fact in four statement forms and two teaching question forms with their answers, at most 64 tokens each. The two hel
++ **F — invented facts (the look-up).** M0's K0 generator: every model is at chance on them by construction. 2,048 facts, **one per entity**, so the item and the entity coincide (if K0 can only give an entity several facts, the entity is the bootstrap cluster). Teaching text, the same for every arm: each fact in four statement forms and two teaching question forms with their answers, at most 64 tokens each. The two hel
+
+### hunk -238 +351 | d9: ## 5. Capabilities taught | d10: ## 5. Capabilities taught
+- **P — a procedure (not a look-up).** One of M0's private evaluations (R1, R2, M1, C1, as far as the human lead's domain list keeps them), chosen by code from M0's development record before any P11-S1 score: among evaluations whose part A is evaluable, reads TEACHER AHEAD for the set's Qwen teacher **and on which at least 0.60 of that teacher's M0 answers are both correct and ended within 192 new tokens** (counted fro
++ **P — a procedure (not a look-up).** One of M0's private evaluations R1, R2, M1 and C1 (the domain list of 2026-11-26 keeps all four), chosen by code from M0's development record **of part A only** before any P11-S1 score: among evaluations whose part A is evaluable, reads TEACHER AHEAD for the set's Qwen teacher **and on which at least 0.60 of that teacher's M0 answers are both correct and ended within 192 new token
+
+### hunk -240 +353 | d9: ## 5. Capabilities taught | d10: ## 5. Capabilities taught
+- Teaching text for P: the teacher's worked answers to 6,000 new items from part-A families, generated with a limit of 192 new tokens (a cut from draft 1: shorter answers, less teacher time), kept only when the extracted answer equals the generator's and the answer ended inside the limit. 3,000 accepted items are used, drawn by a registered seed **in equal numbers per difficulty level** as far as each level has them. F
++ Teaching text for P: the teacher's worked answers to 6,000 new items **from the registered lineages of evaluation P's part-A clusters and from nothing else (section 6B)**, drawn with M0's per-cluster builder (equal numbers per cluster, then by level, then per registered lineage of the cluster; addendum section 10 part B), generated with a limit of 192 new tokens (a cut from draft 1: shorter answers, less teacher time
+
+### hunk -251 +364 | d9: ### 6.1 Gain evaluations (held-out items only; no recall of a teaching | d10: ### 6.1 Gain evaluations (held-out items only; no recall of a teaching
+- | P-in | 1,500 new items from part-A families | worked | The items |
+- | P-out | 500 items from part-B families | worked | The families (once M0's cross-part duplicates are removed, section 12.1) |
++ | P-in | 1,500 new items of the taught clusters (the registered part-A lineages of evaluation P), equal numbers per cluster | worked | The items only. **The clusters are the taught ones: an in-distribution check** |
++ | P-out | 500 items from the registered lineages of evaluation P's part-B clusters, equal numbers per cluster (R1: 1 cluster; R2: 6; M1: 6; C1: 4) | worked | The clusters: never taught, by the partition of record and the ban of section 6B. **Descriptive only. For R1 no reading that needs an interval exists** |
+
+### hunk -254 +367 | d9: ### 6.1 Gain evaluations (held-out items only; no recall of a teaching | d10: ### 6.1 Gain evaluations (held-out items only; no recall of a teaching
+- F-para and P-in carry the gain reading. P-out is read by the same rules, printed as a suffix, and is in no verdict line. Printed, in no label: recall of teaching items; 500 untaught invented facts (above the floor band: flag GUESSING); two-fact chains.
++ F-para and P-in carry the gain reading. P-out is read by the same rules, printed as a suffix, and is in no verdict line. **From draft 10:** the suffix is marked DESCRIPTIVE and carries its number of clusters and degrees of freedom; a part of one cluster is printed with its accuracies only and reads NOT EVALUABLE (ONE CLUSTER) (addendum section 9 item 5). P-out is scored once, in the registered run, and its item score
+
+### hunk -259 +372 | d9: ### 6.2 Retention evaluations | d10: ### 6.2 Retention evaluations
+- - **RET-BASE, gated (four parts):** L1, K1 and K2, M0's 1,500 scored public development items each (direct mode); and part A of one untaught private evaluation, 1,500 items (worked), chosen by code: the untaught one on which S₀'s M0 score is nearest 0.5, ties in the order above.
++ - **RET-BASE, gated (four parts):** L1, K1 and K2, M0's 1,500 scored public development items each (direct mode); and part A of one untaught private evaluation, 1,500 items (worked), chosen by code: the untaught one on which S₀'s M0 score is nearest 0.5, ties in the order above. **Its clusters (draft 10).** A global cluster can hold lineages of several evaluations: in part A, R2 and C1 share one cluster, R2 and M1 on
+
+### hunk -275 +388 | d9: ### 6.4 Items, pools and independence | d10: ### 6.4 Items, pools and independence
+- - Its own draw from M0's frozen generators, with its own seeds: evaluation items, calibration items (D_cal), teaching items and a separate set of 2,048 calibration facts. Pairwise disjoint after normalisation and disjoint from M0's tuning and development pools; M0's capacity gate is run again for the added demand. Any overlap or shortfall is an engineering stop (guards G-POOL, G-CAPACITY).
++ - Its own draw from M0's frozen generators, with its own seeds: evaluation items, calibration items (D_cal), teaching items and a separate set of 2,048 calibration facts. Pairwise disjoint after normalisation and disjoint from M0's tuning and development pools; M0's capacity gate is run again for the added demand. Any overlap or shortfall is an engineering stop (guards G-POOL, G-CAPACITY). **From draft 10:** every dr
+
+### hunk -281 +395 | d9: ### 6.4 Items, pools and independence | d10: ## 6A. M0's registered sets, and what P11-S1 can and cannot conclude w
++ ## 6A. M0's registered sets, and what P11-S1 can and cannot conclude with them
++ 
++ **The records (read on 2026-11-27 in the worktree of `claude/m0-impl` at `f2533c34`; SHA-256 computed by the drafter; [KNOWN]).** `studies/m0/manifests/g_gen_record.json` (`9ec4d8d9…2192`), G-gen's record of record, which freezes 49 generator files at commit `7cd0ac5a`; `registration_record.json` (`55fac375…c170`); `status_record_v1.json` (`46423504…2400`), the first version of the versioned status record; `partition
++ 
++ **The registered counts.** 345 written lineages; **65 registered**, 280 NOT REGISTERED. Part A is the teaching part, part B the held-out part. The unit is the global cluster: a set of lineages that are one procedure, across the four evaluations.
++ 
++ | Evaluation | Part A (teaching): clusters / lineages / families | Degrees of freedom of a bound on part A (M0's G − 1; P11-S1 uses the smaller of that and 4) | Part B (held out): clusters / lineages / families | Degrees of freedom on part B |
++ |---|---|---|---|---|
++ | R1 (reasoning) | 4 / 5 / 5 | 3; 3 | **1 / 1 / 1** | **none: ONE CLUSTER, accuracies only** |
++ | R2 (reasoning) | 8 / 9 / 8 | 7; 4 | 6 / 6 / 6 | 5; 4 |
++ | M1 (mathematics) | 8 / 15 / 12 | 7; 4 | 6 / 8 / 7 | 5; 4 |
++ | C1 (code tracing) | 13 / 17 / 10 | 12; 4 | 4 / 4 / 3 | 3; 3 |
++ 
++ Further facts of the records, each of which draft 9 did not have:
++ 
++ - **The parts are not balanced.** The one large borderline group of the map (29 clusters) was placed in part A by the seed. Part A is exactly that group: all 29 distinct clusters with a registered part-A lineage are tied to one another by chains of pairs the auditor judged "close to one procedure and not the same". The strictest count of every teaching part is therefore 1. Part B holds 14 distinct clusters in 14 grou
++ - **Clusters cross evaluations.** In part A, R2 and C1 share one cluster (`C1.digit_peel`), R2 and M1 one (`M1.crt_congruence`), M1 and C1 two (`C1.euclid_gcd`, `C1.fib_like`); R1 shares none. In part B, R2 and C1 share two (`C1.binary_search`, `C1.run_length_scan`) and R2 and M1 one (`M1.median_list`).
++ - **There is no minimum** and no repair to hundreds of lineages: the count reached is the count registered (addendum section 5). The proposed "at least 12 families" is met by one part of eight (M1's part A) and recorded as a departure that stops nothing.
++ - **The sampling rule is decided**: the cluster is the unit, a private part is one stratum, the standard error is the CR1 form with a t quantile on G − 1 degrees of freedom, a part of one cluster has no interval. Lineages as strata (ADR-0033 choice 19) was not taken.
++ - **M0's own private margins will most likely read NOT EVALUABLE (UNDERPOWERED)** on every private part (addendum section 6), and R1's part B reads NOT EVALUABLE (ONE CLUSTER). The private sets are then descriptive readings for M0.
++ - **The margin is fixed: δ_e = 0.03 for every evaluation** (the human lead, 2026-11-30, before any model has scored any item). It is P11-S1's retention margin on untaught evaluations (section 9.2). At 0.03 no private retention part can reach the conjunction's power at any spread between clusters (section 9.5).
++ - **R1 is not repaired inside M0.** New R1 lineages would need an amendment and their own pass through the pipeline; M0's lead has drafted a proposal (`docs/proposals/m0-r1-follow-on-proposal-2026-11-27.md` on `claude/m0-impl`), which is a proposal only. P11-S1 does not wait for it and assumes nothing from it.
++ - Fifteen lineages fell in the fresh run and two at capacity; none returns. `R1.categories_follow`, which draft 9 asked to have fixed, is NOT REGISTERED (superseded). The second solvers were rewritten by contexts that read neither the generators nor the keys (0 mismatches in 114,800 fresh items; lead rulings R-52 and R-55).
++ 
++ **Where draft 9 assumed otherwise, and what the text now says.**
++ 
++ | Draft 9 assumed | Registered fact | Now |
++ |---|---|---|
++ | Parts split by family, half each | Parts split by global cluster, unbalanced, part A one borderline group | Sections 5, 6.1, 6.2, 6.4; "families" are subcategories only |
++ | Either hundreds of lineages (M0 "repaired") or lineages as strata | 4 to 13 clusters per teaching part; clusters stay the unit | Sections 9.1, 9.5, 10A; decision H10 |
++ | A usable held-out reading for whichever evaluation is taught | 6, 6 or 4 held-out clusters; one for R1 | P-out descriptive everywhere; no held-out reading for R1 (section 10A, U5) |
++ | An untaught private evaluation is untaught | Evaluations share clusters | Section 6.2; decision H12 |
++ | "Whose part A is evaluable" has a meaning that some evaluation meets | M0's margins most likely read NOT EVALUABLE on every private part | Section 10A, U1; decision H11 |
++ | The models are run by a route not yet chosen | A hash-pinned package file | Section 3; decision H16 |
++ 
++ **What P11-S1 can and cannot conclude, by evaluation, if that evaluation is the procedure P.** In every case: teaching uses registered lineages of P's part-A clusters only; P-in is new items of those same clusters, so the procedure's GAIN reading is an in-distribution check on taught procedures; part B is strictly held out; and every private figure is printed with its number of clusters and degrees of freedom.
++ 
++ | P | Taught on | GAIN on the procedure (P-in) | Held-out reading (P-out) | As an untaught retention part instead (after H12's exclusion of shared clusters) |
++ |---|---|---|---|---|
++ | R1 | 4 clusters, 5 lineages | A bound on 3 degrees of freedom (t = 2.353). Readable only for large effects (section 9.5: a lead of about 0.09 at τ = 0.05). Narrowest of the four | **None.** One lineage in one cluster: accuracies only, NOT EVALUABLE (ONE CLUSTER). P11-S1 can say nothing about procedures R1 was not taught on | 4 clusters whatever P is |
++ | R2 | 8 clusters, 9 lineages | A bound on 4 degrees of freedom (the seeds bind). A lead of about 0.07 at τ = 0.05, 0.11 at τ = 0.10 | 6 clusters, 500 items: a t interval on 4 degrees of freedom, **descriptive only** | 7 clusters if P is M1 or C1, 8 if P is R1 |
++ | M1 | 8 clusters, 15 lineages (five of them in one cluster, `M1.ages`) | As R2 | 6 clusters, 8 lineages: descriptive only | 7 if P is R2, 6 if P is C1, 8 if P is R1 |
++ | C1 | 13 clusters, 17 lineages | A lead of about 0.06 at τ = 0.05, 0.09 at τ = 0.10 | 4 clusters, 3 degrees of freedom: descriptive only | 12 if P is R2, 11 if P is M1, 13 if P is R1 |
++ 
++ **What gain and retention are measured on, in one place.**
++ 
++ - **Taught, and scored in distribution:** invented facts (F-para: taught facts under two question forms never used in teaching; the unit is the entity; untouched by M0's cluster counts) and the procedure (P-in: new items of the taught part-A clusters; the unit is the cluster).
++ - **Retention:** RET-SEQ (the first-taught capability's gain part again: F-para or P-in); RET-BASE on the public parts L1, K1 and K2 (unrelated material; at the margin of 0.03 now fixed, thinly powered: section 9.5); RET-BASE on part A of one untaught private evaluation (few clusters; in the same borderline group as the taught procedure, so a change there may be transfer as well as interference).
++ - **Strictly held out:** part B. Never taught (section 6B); scored once as P-out, 500 development items, sealed until the analysis; **descriptive only**; in no verdict line, no calibration, no selection; and by the human lead's decision (addendum section 13 item 15) no choice of P11's teaching design may ever be made on it, in this study or after it.
++ - **Readings that are descriptive only:** P-out; the monitored private parts; every per-cluster and per-family table; the composition readings where a comparator has one seed (section 4A); the matched-time reading (section 4.8); the items of shared clusters (section 6.2).
++ - **What P11-S1 takes from M0's private sets is what addendum section 6 allows:** accuracies per part, paired differences with t intervals on the stated degrees of freedom, per-cluster tables, and a check that the items behave. **What it does not take:** PARITY or NO HARM on any private part; a claim that a difference generalises to other procedures of the same kind; a held-out generalisation claim; a private figure 
++ 
++ **Are P11-S1's registered outcomes still decidable?** For the facts, yes, as in draft 9. For retention on untaught evaluations at the margin of 0.03, only thinly (section 10A, U7). For everything that rests on a private part, only in part, and one rule (the freeze rule G-POWER) would most likely stop the study before it starts. Section 10A goes through the rules one by one.
++ 
++ ## 6B. The teaching ban (a hard rule, with a mechanical check)
++ 
++ **The rule, carried from ADR-0033 addendum 1, section 3 item 3, as approved:** "No lineage of a part-B global cluster, in any evaluation, registered or not, and no item, template or program generated by, derived from or written to imitate a lineage of a part-B global cluster, may ever be used for teaching." It holds for every P11-S1 stage, rehearsal and calibration included, and for every arm.
++ 
++ **What counts as teaching in P11-S1.** Everything a parameter or a stored text is fitted to or filled from: the teaching texts of F and P (questions, the teacher's worked answers); the prompts the selector heads train on; the texts arm R stores; the background windows of the stay-as-you-were term; every calibration item, calibration fact and rehearsal item; the items the look-up threshold θ is set on; anything a desc
++ 
++ **Rules.**
++ 
++ - **B1. Allowlist, not denylist.** A private-generator item may enter teaching only if its lineage is **REGISTERED**, its global cluster's part is **A**, and its evaluation is **P**, each read from the status record of record by lineage id and cluster id. Everything else is refused: the 63 lineages of part-B clusters (19 registered, 44 NOT REGISTERED); the 151 lineages of clusters that have no part, among them the 7 
++ - **B2. Provenance by regeneration.** Every teaching item carries its lineage id, shape, level, seed, stream label and index. The check regenerates each item from those fields with the frozen generators at `7cd0ac5a` and compares the SHA-256 of the rendered text with the stored one. An item whose label does not reproduce it is refused, so a mislabelled item cannot pass B1.
++ - **B3. Imitation, mechanically.** P11-S1 writes no template, program or item of its own for the procedure: the only procedure prompts in teaching are M0's renderings of allowlisted lineages, and the only answers are the teacher's outputs to those prompts. A static test fails if any file under `studies/p11s1/` holds a procedure template, or imports a builder of a lineage that is not on the allowlist. In addition ever
++ - **B4. K0.** K0 has one part and is not a node of the map. The auditor of the map of record found that `K0.invented_fact` implements none of the procedures in the map (`docs/reviews/m0-fresh-run-2026-11-26/map_of_record_delivery/REPORT.md` on `claude/m0-impl`), so addendum section 3 item 5 lists nothing and the facts may be taught. The allowlist carries K0 as its own entry, with that record's hash.
++ - **B5. No choice on a part-B reading.** No part-B item is generated for, and no part-B score of M0 or of P11-S1 is read by, calibration, the rate search, the choice of P, the choice of the private retention part, the pilot, the power simulation, the tier or any other choice (addendum section 13 item 15; ADR-0033 addendum section 6). P-out is generated at S1-b0, checked for disjointness, and then opened only by the s
++ - **B6. Nothing is repaired by hand.** A refusal under this section is an engineering stop that goes to the human lead. No item is relabelled, no lineage moved, and the map, the partition and the status record are never edited by P11-S1.
++ 
++ **The mechanical check (guard G-BAN, section 11.1).** Input: the status record, the map of record and the partition of record at the hashes G-gen's record of record names, and every teaching file by hash. Steps, all by code, none by judgement: (1) the three records' hashes equal the pinned ones; (2) the allowlist is rebuilt from the status record (`status` = REGISTERED, `cluster_part` = A, `evaluation` = P) and its h
++ 
++ **Guard G-PARTB (section 11.1)** enforces B5 at the choke point: the files that hold P-out's items and scores, and M0's part-B development score records, can be opened only by the stages named in B5, by path; and the freeze refuses if the input list of any calibration, selection or plan record names one.
++ 
++ **What the check does not settle, stated.** (1) Text from other sources that happens to exercise a part-B procedure (a background window that sorts a list; a teacher's answer that uses a binary search on its way) is caught only where it carries a banned lineage's template text. The addendum leaves that question to M1.5's specification (section 3 item 4); for P11-S1 it is decision H15. (2) The ban covers the four priv
++ 
+
+### hunk -314 +502 | d9: ### 8.2 Calibration items | d10: ### 8.2 Calibration items
+- 300 D_cal items per gain part; 2,048 calibration facts taught and asked in the same way as F; 300 base calibration items (75 from each of L1, K1, K2's reserves and 75 from the untaught private evaluations' D_cal).
++ 300 D_cal items per gain part; 2,048 calibration facts taught and asked in the same way as F; 300 base calibration items (75 from each of L1, K1, K2's reserves and 75 from the untaught private evaluations' D_cal). **No calibration item comes from a part-B cluster (draft 10; section 6B, rule B5):** D_cal exists for F-para and P-in, P-out has none, and the private base items come from part A.
+
+### hunk -339 +527 | d9: ### 9.1 Scores, units and bounds | d10: ### 9.1 Scores, units and bounds
+- **Two sampling units enter every bound: the items, under M0's rule, and the training seed.** For a comparison in order o, let D_r be the mean paired difference in cell r (r = 1…5), D̄ their mean and s_c² their sample variance. Let SE_items be the standard error of the item-level values averaged over the five cells, computed **with M0's sampling unit and strata exactly as M0's freeze record has them**: as approved, th
++ **Two sampling units enter every bound: the items, under M0's rule, and the training seed.** For a comparison in order o, let D_r be the mean paired difference in cell r (r = 1…5), D̄ their mean and s_c² their sample variance. Let SE_items be the standard error of the item-level values averaged over the five cells, computed **with M0's sampling unit and strata exactly as M0's freeze record has them**: as approved wit
+
+### hunk -343 +531 | d9: ### 9.1 Scores, units and bounds | d10: ### 9.1 Scores, units and bounds
+- with the smaller of 4 and M0's own degrees of freedom when M0's small-cluster branch applies. The sum counts the interaction of seed and item twice; that errs on the wide side and is accepted. For a comparison with an arm that has no seed, s_c² is taken over the seeded arm's cells. **Where neither side has a seed** (arm R against arm 0, for arm R's own acquisition and retention readings), there is one cell: s_c² is z
++ with the smaller of 4 and M0's own degrees of freedom when M0's small-cluster branch applies. The sum counts the interaction of seed and item twice; that errs on the wide side and is accepted. For a comparison with an arm that has no seed, s_c² is taken over the seeded arm's cells. **Where neither side has a seed** (arm R against arm 0, for arm R's own acquisition and retention readings), there is one cell: s_c² is z
+
+### hunk -355 +543 | d9: ### 9.2 Thresholds | d10: ### 9.2 Thresholds
+- | δ_e | Retention margin for untaught evaluation e | M0's, the human lead's |
++ | δ_e | Retention margin for untaught evaluation e | M0's: **0.03 for every evaluation**, fixed by the human lead on 2026-11-30 (not a proposal of this draft) |
+
+### hunk -360 +548 | d9: ### 9.2 Thresholds | d10: ### 9.2 Thresholds
+- **δ_e and the sampling-unit rule are M0's.** The configuration carries no value for either in registered mode: the code refuses to start a registered stage until M0's freeze record supplies them. On the toy and in dry rehearsals placeholder values are used, both sampling-unit rules are exercised, and every record written with a placeholder is marked PLACEHOLDER and cannot be read by the registered analysis.
++ **δ_e and the sampling-unit rule are M0's.** The configuration carries no value for either in registered mode: the code refuses to start a registered stage until M0's freeze record supplies them. On the toy and in dry rehearsals placeholder values are used, both sampling-unit rules are exercised, and every record written with a placeholder is marked PLACEHOLDER and cannot be read by the registered analysis. **State o
+
+### hunk -400 +588 | d9: ### 9.5 Power at the planned sizes, under both sampling-unit rules, si | d10: ### 9.5 Power at the planned sizes, at M0's registered cluster counts
+- ### 9.5 Power at the planned sizes, under both sampling-unit rules, side by side
++ ### 9.5 Power at the planned sizes, at M0's registered cluster counts
+
+### hunk -402 +590 | d9: ### 9.5 Power at the planned sizes, under both sampling-unit rules, si | d10: ### 9.5 Power at the planned sizes, at M0's registered cluster counts
+- Arithmetic with normal approximations [E]; it ignores the noise in s_c and is replaced by simulation before the freeze. d is the share of items on which two systems differ; τ the spread between lineages; G the lineages in a part. Seed spread σ_plan = 0.015, five seeds.
++ Arithmetic with normal approximations [E]; it ignores the noise in s_c and in the estimated spread between clusters, and is replaced by simulation before the freeze. d is the share of items on which two systems differ; **τ is the standard deviation between clusters of the paired difference under test**, unknown until models are scored (ADR-0033's planning worst case is 0.10); G is the number of clusters of the part. 
+
+### hunk -404 +592 | d9: ### 9.5 Power at the planned sizes, under both sampling-unit rules, si | d10: ### 9.5 Power at the planned sizes, at M0's registered cluster counts
+- | | (i) As approved: lineage = cluster, G of 5 to 7 (M0's audit) | (i′) As approved, M0 repaired to G = 300, τ = 0.10 | (ii) Choice 19: lineages as fixed strata, item the unit |
+- |---|---|---|---|
+- | Private parts (P-in, P-out, private RET-BASE) | Standard error at least τ/√G ≈ 0.04 at any number of items, t on 4 to 6 degrees of freedom: a 5-point margin and a 3-point lead are out of reach. **NOT EVALUABLE (UNDERPOWERED)** | Adds 0.0058 to the item term | Item term only |
+- | Gain AHEAD on P-in, 1,500 items, d = 0.20, before the every-cell condition | none | SE ≈ 0.0145; power ≈ 0.75 at a true lead of 0.04, ≈ 0.91 at 0.05 | SE ≈ 0.0133; ≈ 0.77 at 0.04, ≈ 0.93 at 0.05; false AHEAD on a part ≤ 0.012 |
+- | The same with the every-cell condition, by the simulation stated below | none | not simulated | **0.76 at 0.04; 0.93 at 0.05; false AHEAD 0.011** |
+- | Private RET-BASE part, 1,500 items, d = 0.15, margin 0.05, no true change | none | ≈ 0.93 to 0.95 | ≈ 0.97 |
+- | Meaning of a label on a private part | — | "procedures of this kind" | "on these registered task families" |
++ **Draft 9's three columns are withdrawn.** Column (i) used 5 to 7 lineages per part from an audit that the registration has replaced. Column (i′) assumed M0 "repaired" to G = 300; the human lead registered the count reached, with no minimum. Column (ii) assumed lineages as fixed strata, which he did not take.
++ 
++ | Reading | Unit is the item or passage: F-para, L1, K1, K2 | Private part, G = 13 (C1's part A) | G = 8 (R2's and M1's part A) | G = 4 (R1's part A) |
++ |---|---|---|---|---|
++ | Half-width of the one-sided bound on a gain difference, d = 0.20, at τ = 0 / 0.02 / 0.05 / 0.10 | 0.028 | 0.028 / 0.031 / 0.041 / 0.066 | 0.028 / 0.032 / 0.047 / 0.081 | 0.031 / 0.039 / 0.067 / 0.122 |
++ | Smallest true lead read AHEAD with power 0.8 (the bound alone; μ and the every-cell condition lower the power a little), same τ | 0.040 | 0.040 / 0.043 / 0.057 / 0.092 | 0.040 / 0.045 / 0.066 / 0.112 | 0.043 / 0.053 / 0.091 / 0.165 |
++ | Largest τ at which LEVEL WITHIN ±0.05 is read with power 0.8 when there is no true difference | no cluster term | 0.037 | 0.029 | 0.016 |
++ | Smallest gain over the untouched model read ACQUIRED (γ_P = 0.05) with power 0.8, d = 0.30, at τ = 0.02 / 0.05 / 0.10 | — | 0.10 / 0.11 / 0.15 | 0.10 / 0.12 / 0.17 | 0.11 / 0.14 / 0.22 |
++ | **Retention on an untaught evaluation HOLDS at the margin now fixed, δ_e = 0.03:** power of one test at no true change | about 0.76 if a tenth of the items change (d = 0.10; draft 9's figure), about 0.94 if a thirtieth do (d = 0.03); the conjunction needs 0.96 per test | below the public figure at any τ; at d = 0.15 the conjunction's power is not reached even at τ = 0 | the same | the same |
++ | For comparison only, at a margin of 0.05 (draft 9's planning value; **not the margin**): largest τ of the retention difference at which the conjunction's power is reached, d = 0.15 | about 0.97 to 0.99 per test | 0.016 | 0.013 | 0.004 |
+
+### hunk -412 +603 | d9: ### 9.5 Power at the planned sizes, under both sampling-unit rules, si | d10: ### 9.5 Power at the planned sizes, at M0's registered cluster counts
+- Not affected by the choice: F-para (the item is the entity) and the public parts (clusters are passages; 1,500 items, d = 0.10: about 0.99 per test at margin 0.05).
++ With the shared clusters of decision H12 excluded, a private retention part has 11 or 12 clusters (C1) or 6 or 7 (R2, M1); at the margin of 0.03 that changes nothing in the row above.
+
+### hunk -414 +605 | d9: ### 9.5 Power at the planned sizes, under both sampling-unit rules, si | d10: ### 9.5 Power at the planned sizes, at M0's registered cluster counts
+- **The simulation, stated so that it can be re-run.** Each of 20,000 draws (seed 410008, stream label `ahead_power_every_cell`) makes five cell values D_r = lead + e + s_r: e is one normal draw with variance d/n (d = 0.20, n = 1,500), **shared by the five cells because they score the same items**; s_r are five independent normal draws with standard deviation σ_plan = 0.015. From them D̄, s_c², SE = √(s_c²/5 + d/n) and
++ **What this means, plainly.**
+
+### hunk -416 +607 | d9: ### 9.5 Power at the planned sizes, under both sampling-unit rules, si | d10: ### 9.5 Power at the planned sizes, at M0's registered cluster counts
+- **The retention conjunction** for one arm in one order is five tests (RET-SEQ and four gated parts). By Boole's inequality its power at no true change is at least about 0.89 under (ii) and about 0.84 under (i′). **Under (i) the private part cannot pass, the arm's retention status is INCONCLUSIVE, P-in is INCONCLUSIVE, and every line reads INCONCLUSIVE.**
++ - **F-para is as draft 9 planned it.** M0's cluster counts do not touch it, nor the public retention parts.
++ - **Retention on untaught evaluations is read at δ_e = 0.03, and at 1,500 items and five seeds that is thinly powered everywhere.** Draft 9 said in advance that at 0.03 "the retention tests are not powered" and that retention "will mostly read INCONCLUSIVE". How much depends on how many items an arm changes: an arm that changes a thirtieth of the items passes a public test about 94 times in 100 when nothing truly cha
++ - **On the procedure, the lead the study was sized for (0.04 to 0.05) can be read only if the clusters barely differ** (τ of about 0.02 or less). At τ = 0.05 the smallest readable lead is about 0.06 to 0.07 (0.09 for R1); at the planning worst case of 0.10, about 0.09 to 0.11 (0.17 for R1). LEVEL needs τ under about 0.03 to 0.04 (0.016 for R1).
++ - **The private retention part cannot reach the conjunction's power at 0.03, whatever the spread between clusters.** Its bound can still come out above −0.03 for an arm that changes almost nothing on untaught text; that is a matter of the registered bound, not of planned power. Nothing here is measured.
++ - **The unfavourable readings stay reachable.** BEHIND and FAILS need a large effect, not a small spread.
++ - **More items do not help.** The term τ²/G does not shrink with n; no size P11-S1 controls makes a private part powered.
++ - **The held-out clusters** (P-out: 500 items on 6, 6 or 4 clusters; one for R1) are descriptive at any spread.
+
+### hunk -418 +615 | d9: ### 9.5 Power at the planned sizes, under both sampling-unit rules, si | d10: ### 9.5 Power at the planned sizes, at M0's registered cluster counts
+- **Freeze rule.** The freeze refuses if either gain part, F-para or P-in, is NOT EVALUABLE (UNDERPOWERED) under M0's rule as frozen, because no gain line could then be read. It is not a matter of judgement at the time.
++ **The simulation, stated so that it can be re-run (for a part whose unit is the item, which is F-para; for a private part the cluster term τ²/G joins the variance of e and the quantile is that of section 9.1, and that case has not yet been simulated at the registered counts).** Each of 20,000 draws (seed 410008, stream label `ahead_power_every_cell`) makes five cell values D_r = lead + e + s_r: e is one normal draw w
++ 
++ **The retention conjunction** for one arm in one order is five tests (RET-SEQ and four gated parts). With the item as the unit on all five, its power at no true change was at least about 0.89 by Boole's inequality (draft 9, column (ii)). That figure now holds only for the tests that are not on a private part: the three public parts, and RET-SEQ when the facts are taught first. The private part passes only under the c
++ 
++ **Freeze rule.** The freeze refuses if either gain part, F-para or P-in, is NOT EVALUABLE (UNDERPOWERED) under M0's rule as frozen, because no gain line could then be read. It is not a matter of judgement at the time. **At M0's registered counts this rule would most likely refuse the freeze (section 10A, U2). It stays in force in this draft; the smallest change is decision H10.**
+
+### hunk -422 +623 | d9: ### 9.5 Power at the planned sizes, under both sampling-unit rules, si | d10: ### 9.5 Power at the planned sizes, at M0's registered cluster counts
+- - **At a margin of 0.03 the retention tests are not powered** under any rule at these sizes (about 0.76 per public test). If M0's δ_e are 0.02 or 0.03, retention will mostly read INCONCLUSIVE unless item counts rise to about 4,000 per part, which the 6 days do not hold.
++ - **At a margin of 0.03 the retention tests are not powered** under any rule at these sizes (about 0.76 per public test). If M0's δ_e are 0.02 or 0.03, retention will mostly read INCONCLUSIVE unless item counts rise to about 4,000 per part, which the 6 days do not hold. **(Draft 10: δ_e is 0.03. This sentence of draft 9 now describes the study. M0 scores 1,500 public development items per set, so 4,000 per part are n
+
+### hunk -427 +629 | d9: ### 9.5 Power at the planned sizes, under both sampling-unit rules, si | d10: ### 9.5 Power at the planned sizes, at M0's registered cluster counts
++ **What this rule does not say, and now has to (draft 10).** For a private part the simulation needs τ. D_cal holds 300 items of P-in (23 to 75 per cluster) and 75 base items for the private evaluations together: too few to estimate a spread between clusters. Under ADR-0033 choice 18 (b), decided, the τ used is the upper bound of its 90 % interval, with which a private part reads UNDERPOWERED almost whatever the truth
++ 
+
+### hunk -456 +659 | d9: ### 10.2 Line H (always printed) | d10: ### 10.2 Line H (always printed)
+- "H (order …): F ACQUIRED or NOT ACQUIRED; P ACQUIRED or NOT ACQUIRED; RETENTION HOLDS, FAILS (parts) or INCONCLUSIVE (parts); backbone retention gated on four evaluations, two monitored (none monitored in Tier 3); abstention is soft and rows read grow with the number of blocks", with MONITORED DROP, SEED SPREAD ABOVE PLAN, ADDRESS COLLAPSE, EDGE OF GRID and NOT CONVERGED AT U where they apply. If no arm acquires eith
++ "H (order …): F ACQUIRED or NOT ACQUIRED; P ACQUIRED or NOT ACQUIRED; RETENTION HOLDS, FAILS (parts) or INCONCLUSIVE (parts); backbone retention gated on four evaluations, two monitored (none monitored in Tier 3); abstention is soft and rows read grow with the number of blocks", with MONITORED DROP, SEED SPREAD ABOVE PLAN, ADDRESS COLLAPSE, EDGE OF GRID and NOT CONVERGED AT U where they apply; and, new in draft 10, *
+
+### hunk -491 +694 | d9: ### 10.5 Conditions written into every label | d10: ### 10.5 Conditions written into every label
+- and in a two-order run with "IN BOTH ORDERS: ". Each line also carries: the P-out suffix (HELD-OUT FAMILIES: AHEAD, LEVEL WITHIN ±0.05, BEHIND, INCONCLUSIVE, NEITHER ACQUIRED, or NOT SCORED in Tier 3 and for the reduced arm D2); "(5 seeds, U = …, tier …)"; **the flags of both arms the line compares**: the hybrid's (section 10.2) and the alternative's own (NOT CONVERGED AT U, EDGE OF GRID, SEED SPREAD ABOVE PLAN, SELE
++ and in a two-order run with "IN BOTH ORDERS: ". Each line also carries: the P-out suffix (**HELD-OUT CLUSTERS (n, DESCRIPTIVE)**: AHEAD, LEVEL WITHIN ±0.05, BEHIND, INCONCLUSIVE, NEITHER ACQUIRED, NOT SCORED in Tier 3 and for the reduced arm D2, or, new in draft 10, **NOT EVALUABLE (ONE CLUSTER)** when evaluation P's part B is one cluster, which is R1's case; draft 9 called the suffix HELD-OUT FAMILIES, and the split
++ 
++ ## 10A. Which outcome rules are still decidable at M0's registered counts
++ 
++ "Decidable" means: the rule can be computed from records that will exist, and more than one of its values can be reached. Nothing in this section changes a rule. Where a rule is no longer decidable the text of draft 9 stays in force, the consequence is stated, and the smallest change is a decision of section 17.
++ 
++ **Decidable as written, and unaffected by the cluster counts:** every reading on F-para (acquisition, AHEAD, LEVEL, BEHIND); RET-SEQ when the facts are taught first; MONITORED DROP (a point rule); the pilot gate of section 8.3; SELECTOR WEAK; ADDRESS COLLAPSE; the terminal events of 10.1; the tables of 10.3 and 10.4, which are computed from fields.
++ 
++ **Decidable as written, but only for large effects** (section 9.5): ACQUIRED on the procedure (a gain of about 0.10 to 0.22 over the untouched model, against the 0.05 that defines it); AHEAD or BEHIND on P-in (a lead of about 0.06 to 0.17 unless the clusters barely differ); FAILS on the private retention part; LOOK-UP SUFFICES (P). The unfavourable values of these rules are reached by a large effect at any spread bet
++ 
++ **No longer decidable as written:**
++ 
++ | # | Rule of draft 9 | Why it is not decidable now | In force in this draft | Smallest change, and whose it is |
++ |---|---|---|---|---|
++ | U1 | Section 5: P is chosen "among evaluations whose part A is evaluable" | Draft 9 did not define "evaluable". Read as M0's power reading (ADR-0033 section 10.5), every private part will most likely be NOT EVALUABLE (UNDERPOWERED), no evaluation qualifies, and the study ends NOT EVALUABLE (NO TEACHABLE PROCEDURE) for a reason that has nothing to do with teaching | The rule as written. The freeze refuses while the 
++ | U2 | Sections 9.5 and 11.1 (G-POWER): the freeze refuses if P-in is NOT EVALUABLE (UNDERPOWERED); a part "that cannot reach conjunction power 0.8 at its margin" is declared so before any score | At 4 to 13 clusters, with the τ of ADR-0033 choice 18 (b), a private part reads UNDERPOWERED "almost whatever the truth"; and draft 9 did not say which lead is a gain part's "margin". **The freeze would most likely refuse, 
++ | U3 | Sections 9.3 and 9.5: the retention status HOLDS only if all four gated parts HOLD; an underpowered part "cannot pass" | The private gated part is declared underpowered by the same rule. Every arm's retention status is then INCONCLUSIVE or FAILS; no line can read LEVEL, HYBRID AHEAD or NO ADVANTAGE SHOWN; the summary can reach only rules 1 to 4 of section 10.4 | The rules as written | **H10**, the same decisio
++ | U4 | Section 6.2: the private retention parts are "untaught" | Evaluations share clusters. A shared cluster is a taught procedure scored as if untaught | Draft 9's wording. The freeze refuses while H12 is undecided | **H12:** draw the private retention parts only from clusters with no lineage in the teaching material; print the shared clusters' items apart |
++ | U5 | Sections 6.1 and 10.5: every line carries a held-out suffix read "by the same rules" | For R1 the held-out part is one cluster: no bound exists. For R2, M1 and C1 it has 6, 6 and 4 clusters | **Changed in this draft, because an approved rule forces it** (addendum section 9 item 5): the suffix gains the value NOT EVALUABLE (ONE CLUSTER), is renamed HELD-OUT CLUSTERS, and is marked DESCRIPTIVE | **H13:** whether
++ | U7 | Sections 9.3 and 9.5: RET-BASE on L1, K1, K2 and the private part at the margin δ_e, inside a conjunction that must reach power 0.8 | **δ_e is now 0.03** (the human lead, 2026-11-30). At 1,500 items and five seeds one public test has power of about 0.76 to 0.94 at no true change, depending on how many items the arm changes; the conjunction is below 0.8 unless that share is very small. By the declaration rule t
++ | U6 | Section 9.5: "Sizes may be raised, never lowered" as the way to reach power | The cluster term τ²/G does not shrink with more items. No size P11-S1 controls can make a private part powered | The sentence stands and is harmless | None. Stated as a limit (section 16) |
++ 
++ **What follows if nothing is changed.** U1 or U2 stops the study before a registered score, after the work before the freeze has been spent (about 38 to 44 charged hours). **What follows under the recommended changes (H10 to H14 and H22):** the study can run; its readings on the facts are as powered as draft 9 planned; its retention readings on untaught evaluations are read at 0.03 with thin power (U7); its readings 
+
+### hunk -542 +768 | d9: ### 11.1 Registered-mode guards (the complete list) | d10: ### 11.1 Registered-mode guards (the complete list)
++ | G-BAN (new in draft 10; section 6B) | A teaching text, a selector prompt, a stored look-up text, a calibration or rehearsal item or a background window is not covered by the allowlist built from the status record of record: its lineage is not REGISTERED, or its global cluster's part is not A, or its evaluation is not P (K0 and the background windows have entries of their own); or its regeneration from the recorded 
++ | G-PARTB (new in draft 10; section 6B, rule B5) | The choke point is asked, by any stage other than item generation, the scoring stage and the analysis stage, for the file of P-out's items or scores; or by any stage at all for a part-B development score record of M0 before P11-S1's analysis stage; or, at the freeze, the input list of a calibration, selection or plan record names any of them |
+
+### hunk -554 +781 | d9: ### 11.2 Guard phases (which guard is checked when) | d10: ### 11.2 Guard phases (which guard is checked when)
+- | Freeze | G-POWER, G-CAL, G-PLAN, G-PARAM, G-POOL, G-CAPACITY, G-OVERLAP | Calibration and counting-rehearsal records, the candidate plan, the pinned model configurations, the item and material checks of S1-b0 and S1-b1, each by hash |
+- | Launch preflight (before any registered stage) | G-FREEZE, G-ID, G-PLAN, G-CAL, G-TREE, G-FOREIGN, G-WRITE, G-SEAL, G-SEED, G-MEM, G-BOUND, and the static forms of G-PREC and G-LINE | The committed freeze record, plan and Decision 2 record at HEAD; the tree; the configured choke point and seed blocks. Nothing the run itself produces, and nothing from the uncommitted run directory as a reference |
++ | Freeze | G-POWER, G-CAL, G-PLAN, G-PARAM, G-POOL, G-CAPACITY, G-OVERLAP, G-BAN, G-PARTB (the input lists) | Calibration and counting-rehearsal records, the candidate plan, the pinned model configurations, the item and material checks of S1-b0 and S1-b1, each by hash |
++ | Launch preflight (before any registered stage) | G-FREEZE, G-ID, G-PLAN, G-CAL, G-TREE, G-FOREIGN, G-WRITE, G-SEAL, G-SEED, G-MEM, G-BOUND, G-BAN (the hashes of the three M0 records and of the allowlist; the static test), and the static forms of G-PREC and G-LINE | The committed freeze record, plan and Decision 2 record at HEAD; the tree; the configured choke point and seed blocks. Nothing the run itself produces, 
+
+### hunk -557 +784 | d9: ### 11.2 Guard phases (which guard is checked when) | d10: ### 11.2 Guard phases (which guard is checked when)
+- | Task start (each training cell, generation block, scoring block) | G-FREEZE (admitted extensions only), G-ID, G-CAP, G-BOUND, G-MEM, G-WRITE, G-SEAL, G-SEED | The charged clock, the ledger, the memory plan |
++ | Task start (each training cell, generation block, scoring block) | G-FREEZE (admitted extensions only), G-ID, G-CAP, G-BOUND, G-MEM, G-WRITE, G-SEAL, G-SEED, G-PARTB (at the choke point) | The charged clock, the ledger, the memory plan |
+
+### hunk -560 +787 | d9: ### 11.2 Guard phases (which guard is checked when) | d10: ### 11.2 Guard phases (which guard is checked when)
+- The launch preflight lists the guards of the last three rows as "deferred to stage X". The rule that every guard has run on real inputs is met at the stage that produces each input.
++ The launch preflight lists the guards of the last three rows as "deferred to stage X". The rule that every guard has run on real inputs is met at the stage that produces each input. **Draft 10:** G-BAN also runs before the freeze, at S1-b0 on the generated items and at S1-b1 on the accepted material, where a refusal costs least; after the freeze the teaching material is a frozen input and G-ID protects it by hash at 
+
+### hunk -569 +796 | d9: ### 12.1 What must exist from M0 before P11-S1 can be frozen | d10: ### 12.1 What must exist from M0 before P11-S1 can be frozen
+- | The route by which models are run (choice 8), its code, its equivalence records, and the one-off library step that tokenises stored sequences | Every load; G-LOAD |
+- | The domain list (choice 2): which of R1, R2, M1, C1 exist | The choice of P; RET-BASE |
++ | The route by which models are run (choice 8: **decided, a hash-pinned package file**), its code, its equivalence records, and the one-off library step that tokenises stored sequences | Every load; G-LOAD |
++ | The domain list (choice 2: **decided, five domains; R1, R2, M1 and C1 all stay gate candidates**) | The choice of P; RET-BASE |
+
+### hunk -572 +799 | d9: ### 12.1 What must exist from M0 before P11-S1 can be frozen | d10: ### 12.1 What must exist from M0 before P11-S1 can be frozen
+- | The frozen generators and G-gen record, **after M0's repairs: enough distinct lineages; procedures duplicated between parts A and B removed; the ambiguous lineage `R1.categories_follow` fixed; second solvers written by a context other than the implementer's** | Teaching and evaluation items; P-out as held out; the acceptance filter, which trusts the generator's answer |
+- | The family partition into parts A and B | Held-out families |
++ | The frozen generators and G-gen's record of record (**made 2026-11-26/27**: generators frozen at `7cd0ac5a`; 65 registered lineages, no minimum; a procedure cannot sit in both parts, because the partition is by global cluster and a borderline pair is kept in one part; `R1.categories_follow` is NOT REGISTERED; the second solvers were rewritten by contexts that read neither the generators nor the keys. Draft 9's "aft
++ | The cluster partition of record into the teaching part A and the held-out part B, the map of record and the status record (**exist; section 6A**) | The allowlist and the ban of section 6B; P-in and P-out; the clusters of every private bound |
+
+### hunk -577 +804 | d9: ### 12.1 What must exist from M0 before P11-S1 can be frozen | d10: ### 12.1 What must exist from M0 before P11-S1 can be frozen
+- | δ_e per evaluation (choice 3) | RET-BASE margins |
+- | The sampling-unit rule as frozen (cluster = lineage, unless the human lead takes choice 19), and a power simulation that has passed its known-truth gate | Sections 9.1, 9.5 |
++ | δ_e per evaluation (choice 3: **decided, 0.03 for every evaluation, 2026-11-30**) | RET-BASE margins |
++ | The sampling-unit rule (**decided**: the global cluster, one stratum per private part, CR1, t on G − 1; choice 19 not taken), registered with M0's plan at M0's freeze, and a power simulation that has passed its known-truth gate **at the registered G** | Sections 9.1, 9.5 |
+
+### hunk -583 +810 | d9: ### 12.1 What must exist from M0 before P11-S1 can be frozen | d10: ### 12.1 What must exist from M0 before P11-S1 can be frozen
+- **State today.** M0's locked-environment stage is implemented and audited and stands at an engineering stop (`docs/reviews/adr-0033-m0-2026-11-20/STATUS_AFTER_I0A.md`). No package, model or score of M0 exists.
++ **State on 2026-11-27 (draft 10; draft 9's sentence, that M0's locked-environment stage stood at an engineering stop, is superseded).** M0's generators are frozen and its private sets registered (section 6A). Choices 2, 3 (0.03 for every evaluation), 8 and 18 are decided; choice 1 is not. Choice 8 unblocks M0's stages D0a and I0-b and nothing else. **No model, no download and no score of M0 exists.** A new row of thi
+
+### hunk -587 +814 | d9: ### 12.2 For the implementer: what is built now, on a toy model, in th | d10: ### 12.2 For the implementer: what is built now, on a toy model, in th
+- **Authority (one statement, the same in sections 12.2, 14, 17 and 19).** The human lead's words are recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`, which is the lead's report of chat. Its second sentence (2026-11-23), "I would like to draft and implement each then estimate time and after that we can decide what goes first", authorises drafting and implementation only: for this study, stage 
++ **Authority (one statement, the same in sections 12.2, 14, 17 and 19).** The human lead's words are recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`, which is the lead's report of chat. Its second sentence (2026-11-23), "I would like to draft and implement each then estimate time and after that we can decide what goes first", authorises drafting and implementation only: for this study, stage 
+
+### hunk -635 +863 | d9: ### 12.2 For the implementer: what is built now, on a toy model, in th | d10: ### 12.2 For the implementer: what is built now, on a toy model, in th
++ **Changes since draft 9 (draft 10). What the branch `claude/p11-s1-impl` would have to change; not to be implemented before the human lead's review.** The drafter did not touch that branch and read it by search only, at `47ee0459`.
++ 
++ 1. `stats.py`, `quantities.py`: one sampling rule for private parts: the global cluster, one stratum, CR1, t on G − 1, and a part of one cluster returning no bound. The `LINEAGE_STRATA` rule and its use as the toy placeholder default (`quantities.py`) go, or stay only as a refused value; the cluster field of an item is the global cluster id, not the lineage id; the family strata argument is dropped for private parts.
++ 2. `m0_stubs.py`, `config.py`: stubs for the map, the partition and the status record of record by hash; parts by cluster, not by family; δ_e read from M0's freeze record (0.03), still with no default in registered mode.
++ 3. `analysis.py`, `labels.py`, `report.py`, `flags.py`, `synthetic.py`: the suffix HELD-OUT CLUSTERS (n, DESCRIPTIVE) and its value NOT EVALUABLE (ONE CLUSTER); the third field of the fixed line; evaluation and cluster count in every private label; the flags RETENTION NOT CHALLENGED, PRIVATE RETENTION PART IN THE TAUGHT PROCEDURE'S BORDERLINE GROUP and COMPOSITION CONSTANT; known answers for each in the synthetic reg
++ 4. `guards.py`, `io.py`, `preflight.py`, `freeze.py`: rows G-BAN and G-PARTB with their phases; the parity test counts 25 rows; the planted cases of section 6B.
++ 5. `teach.py`, `material.py`: draws through M0's per-cluster builder; the allowlist; provenance by regeneration; the template-text screen; the accepted-item draw balanced per cluster, then per level; the accepted count per cluster.
++ 6. A new module for the capacity count of the added demand (section 6.4) and for the shared-cluster exclusion of section 6.2, the latter behind decision H12.
++ 7. `freeze.py`, `stats.py` (G-POWER and the power simulation): the cluster term at the registered counts. What the freeze does with the result waits for H10 and H22; until then the code keeps draft 9's refusal.
++ 8. `calibration.py`: no part-B input; the choice of P from part-A records only, with the reading of "evaluable" behind H11 and R1's candidacy behind H13.
++ 9. Only if H17 to H20 are decided for it: `memory.py` (a block without a no-read entry; reads by rule), `sequence.py`, `descriptive.py`, `plan.py` (the comparators, their seeds 341501 and up, the precedence with and without the block, their cost formulas), `analysis.py` (the composition readings). The read-share diagnostics need only the trace `read` already returns.
++ 10. `tests/`: the fixtures that assume families, lineages as clusters or 23 guard rows.
++ 
+
+### hunk -685 +926 | d9: ### 12.2 For the implementer: what is built now, on a toy model, in th | d10: ### 12.3 What P11-S1 still waits for outside itself, and what could st
++ ### 12.3 What P11-S1 still waits for outside itself, and what could start earlier
++ 
++ **Waits for, in the order it binds.**
++ 
++ | # | What | Whose | State on 2026-11-27 |
++ |---|---|---|---|
++ | 1 | The human lead's review of this draft, his decisions of section 17, an independent review of draft 10 by a context that did not write it, and a recorded approval | The human lead; `arbor-auditor` | Not started |
++ | 2 | **ADR-0033 choice 1, the model list** | The human lead | Not chosen. M0's lead re-read the facts on sets A and B at their sources (`docs/reviews/adr-0033-m0-2026-11-20/model_facts_2026-11-27/MODEL_FACTS.md` on `claude/m0-impl`; ten items unconfirmed). Every real-model stage of P11-S1 waits for it |
++ | 3 | ADR-0033 choice 3, the margins δ_e | The human lead | **No longer waited for: fixed on 2026-11-30 at 0.03 for every evaluation**, before any model has scored an item. What remains is decision H22 here, and M0's freeze record that carries the value |
++ | 4 | **M0's packages and harness** (stages D0a and I0-b: the pinned package file, the loaders, the one-system record, the tokenisation step) | M0 | Unblocked by choice 8; not reported as done |
++ | 5 | **M0's downloads and load gate** (D0b, G-load) | M0; the human lead for choices 7, 11 and 14 | Wait for choice 1 |
++ | 6 | **M0's rehearsals and freeze** (R1 to R3, F): level ranges, formats, token limits, the scorers' hand-label test; the development pools; the sealed pools with their fingerprint process, **extended to take P11-S1's items**; the sampling rule and the power simulation registered with the plan, the known-truth gate passed at the registered G | M0; the human lead for every number | Not started |
++ | 7 | **M0's measurement, analysis and verification** (Decision 2 of M0, then M, A, V): the development scores of S₀, the sibling and the teacher on part A, TEACHER AHEAD, the band flags | M0; the human lead | Not started. The choice of P and of the private retention part needs them |
++ | 8 | The ruling on the WikiText-2 bytes (ADR-0033 choice 14; H9 here) | The human lead | Open |
++ | 9 | A seed registry revision that allocates the blocks of section 7, with the checker run | `arbor-auditor` | Not made. Other drafts ask for blocks too |
++ | 10 | The changes to the toy implementation that draft 10 makes necessary (section 12.2), their audit, and a recorded approval of the stages on real models | The human lead; `arbor-implementer`; `arbor-auditor` | Not started; needs item 1 |
++ 
++ P11-S1 does not wait for: the R1 follow-on proposal; ADR-0033 choices that only concern M5; M1 to M4; ADR-0030; anything of P10.
++ 
++ **What could start before M0's models run, each only after the human lead approves it** (none loads a model, downloads anything or reads a score):
++ 
++ 1. The independent review of draft 10.
++ 2. The toy-implementation changes of section 12.2 and their audit: the cluster rule alone in the statistics, the two new guards with their planted tests, the renamed suffix, the composition diagnostics and, if decided, the comparators on the toy model.
++ 3. The allowlist of section 6B, built from the status record of record, and guard G-BAN's planted tests against the real records. Item-side only.
++ 4. **A capacity count for P11-S1's added demand** on the generators frozen at `7cd0ac5a` (section 6.4): whether every registered part-A lineage of each candidate evaluation holds M0's pools and P11-S1's items together at ten times the demand. Item-side only; no model. It is the cheapest way to learn early whether a candidate for P is ruled out by capacity, and its result must be reported for all four evaluations so t
++ 5. The template-text screen of rule B3, on generated items only.
++ 6. The power simulation at the registered cluster counts with planted spreads (no model score): it replaces the arithmetic of section 9.5 and gives the human lead the figures decision H10 turns on.
++ 7. The seed registry revision.
++ 
++ **What cannot start earlier:** anything that loads a real checkpoint; the teaching material (it needs the teacher and M0's harness); P11-S1's own items of record (they must be disjoint from M0's development and sealed pools, which exist only after M0's freeze); the choice of P; calibration; every measured number.
++ 
+
+### hunk -695 +966 | d9: ## 13. Size, tiers and cost — ESTIMATES, nothing measured | d10: ## 13. Size, tiers and cost — ESTIMATES, nothing measured
+- | 3 | One order, drawn by seed; 5 seeds; H, A, D1, R; reduced D2; H-oracle | As Tier 2, and: the second order (every label is conditional on the drawn order); **P-out and the two monitored parts are not scored**, so there is no held-out-family reading and backbone retention rests on the four gated parts alone |
++ | 3 | One order, drawn by seed; 5 seeds; H, A, D1, R; reduced D2; H-oracle | As Tier 2, and: the second order (every label is conditional on the drawn order); **P-out and the two monitored parts are not scored**, so there is no held-out-cluster reading and backbone retention rests on the four gated parts alone |
+
+### hunk -753 +1024 | d9: ### 13.2 What bound admits what (for decision H2) | d10: ### 13.2 What bound admits what (for decision H2)
+- **What the reduced line costs every arm (Tier 3 at an 8-day bound):** training at U = 1,000 for every arm, with the hybrid, whose learned addressing is the least proven part, the most likely to read NOT CONVERGED AT U; no held-out-family reading; no monitored parts; about 16 more hours. **What it cannot show:** the larger model's backbone retention, worked or public (the public readings are printed and enter no label
++ **What the reduced line costs every arm (Tier 3 at an 8-day bound):** training at U = 1,000 for every arm, with the hybrid, whose learned addressing is the least proven part, the most likely to read NOT CONVERGED AT U; no held-out-cluster reading; no monitored parts; about 16 more hours. **What it cannot show:** the larger model's backbone retention, worked or public (the public readings are printed and enter no labe
+
+### hunk -771 +1042 | d9: ## 14. Stages | d10: ## 14. Stages
+- **Authority (one statement, the same in sections 12.2, 14, 17 and 19).** The human lead's words are recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`, which is the lead's report of chat. Its second sentence (2026-11-23), "I would like to draft and implement each then estimate time and after that we can decide what goes first", authorises drafting and implementation only: for this study, stage 
++ **Authority (one statement, the same in sections 12.2, 14, 17 and 19).** The human lead's words are recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`, which is the lead's report of chat. Its second sentence (2026-11-23), "I would like to draft and implement each then estimate time and after that we can decide what goes first", authorises drafting and implementation only: for this study, stage 
+
+### hunk -777 +1048 | d9: ## 14. Stages | d10: ## 14. Stages
+- | S1-b0 | Real loaders; G-LOAD and G-ATT on the real student; items generated; overlap, pool and capacity checks; removal count | Every row of 12.1; the human lead's decisions marked "his" in section 17; a recorded approval of the stages on real models |
++ | S1-b0 | Real loaders; G-LOAD and G-ATT on the real student; the allowlist of section 6B built from the status record of record; items generated; G-BAN on every generated file; overlap, pool and capacity checks; removal count | Every row of 12.1; the human lead's decisions marked "his" in section 17; a recorded approval of the stages on real models |
+
+### hunk -782 +1053 | d9: ## 14. Stages | d10: ## 14. Stages
+- | F | Freeze. Refuses unless: plan hash as recorded by S1-b4; guard lists equal; registry revision present; **G-POWER passes**; every number of both config files confirmed by the human lead | S1-b4; the implementation audit |
++ | F | Freeze. Refuses unless: plan hash as recorded by S1-b4; guard lists equal; registry revision present; **G-POWER passes**; **G-BAN and G-PARTB pass**; every decision that this text says the freeze waits for (H10 to H12, H17, H22) is recorded; every number of both config files confirmed by the human lead | S1-b4; the implementation audit |
+
+### hunk -804 +1075 | d9: ## 16. Honest limits, and what would count against the hybrid | d10: ## 16. Honest limits, and what would count against the hybrid
+- - Two capabilities, one backbone, one memory size, one teacher, five seeds. In the tiers that can fit: one order, so every label is conditional on it; and the larger dense model either on a reduced line (gain and the first capability's retention only, no held-out-family reading for anyone) or not tested at all.
++ - Two capabilities, one backbone, one memory size, one teacher, five seeds. In the tiers that can fit: one order, so every label is conditional on it; and the larger dense model either on a reduced line (gain and the first capability's retention only, no held-out-cluster reading for anyone) or not tested at all.
+
+### hunk -812 +1083 | d9: ## 16. Honest limits, and what would count against the hybrid | d10: ## 16. Honest limits, and what would count against the hybrid
+- - Private generated evaluations are narrow, and under choice 19 a label means "on these registered task families".
++ - Private generated evaluations are narrow. The taught procedure is 4 to 13 clusters, its bounds are t bounds on at most 4 degrees of freedom, and a label on it speaks under the cluster model computed from these few clusters. More items do not widen it. Choice 19 was not taken.
++ - The procedure's gain reading is in distribution: new items of taught clusters. The held-out reading is a description, rests on 4 to 6 clusters, and does not exist for R1.
++ - Every teaching-part cluster is in one borderline group: the "untaught" private retention part is, by the auditor's own judgement, near the taught procedures.
++ - The teaching ban is checked mechanically on generated material and on template text. Text from other sources that exercises a held-out procedure without its template is not caught (section 6B).
++ - Learned composition is compared with a switch set by rule on inputs that are easy to tell apart. It does not show discovery of a capability, and at one seed its comparators carry no bound (section 4A).
+
+### hunk -820 +1095 | d9: ## 17. Decisions | d10: ## 17. Decisions that remain the human lead's
+- ## 17. Decisions
++ ## 17. Decisions that remain the human lead's
+
+### hunk -822 +1097 | d9: ## 17. Decisions | d10: ## 17. Decisions that remain the human lead's
+- In priority order. "His" follows Review 2's reading of whose each is; the drafter agrees with it. Numbers in brackets are draft 2's.
++ Numbered in priority order. The identifier in brackets is the one the rest of the text uses; H1, H2, H4, H5, H6, H8 and H9 keep their identifiers from draft 9, H3 and H7 are decided (section 17.3), and H10 to H22 are new in draft 10. Each gives the options, the consequence and one recommendation. The lead takes none of them. Every recommendation was written with M0's item-side counts in view and with no score of any 
+
+### hunk -826 +1101 | d9: ### 17.1 The human lead's alone | d10: ### 17.1 The human lead's alone
+- | # | Decision, in one line | Recommended |
+- |---|---|---|
+- | H1 [16] | **The scope of what has started.** Your words of 2026-11-23, as recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`, are read as covering drafting and the toy-model implementation (stage S1-a) and nothing on real models. Decision 2 (the run) is not asked for and not given | Confirm or correct the scope at your review |
+- | H2 [6] | **The larger dense network, which your question names.** Under a 6-day bound the cost rule most likely selects Tier 4, with no such line. (a) Raise the run's bound to about 8 days for a reduced line: every arm then trains for U = 1,000 only, there is no held-out-family reading and no monitored part, and the hybrid is the arm most likely left unconverged; (b) keep 6 days and answer it in a follow-on study o
+- | H3 [9] | **How private items are sampled (ADR-0033 choice 19).** As approved, a lineage is a cluster, and with 5 to 7 lineages the private evaluations cannot be read at all. Either M0 is repaired to hundreds of lineages, or lineages become fixed strata and labels read "on these registered task families" | Strata for this study (the reviewer's view too); it amends an approved rule |
+- | H4 [2] | **What the 6 days cover.** The registered run (144 wall-clock hours, 132 charged), with the work before it capped separately at 72 charged hours in 5 days; or everything, in which case nothing fits. Whole study about 4 to 5 days of machine time at central rates | The run only |
+- | H5 [7] | **One order or two.** One order drawn by seed fits; both orders cost about 146 hours (about 14 days). Spare time goes to the larger-model line first | One order |
+- | H6 [3] | **Which model set** (M0's choice 1), and whether the student, the sibling and the Qwen teacher may be fetched ahead of the rest | Set B; fetch after choice 1 |
+- | H7 [4] | **How the models are run** (M0's choice 8) | Plain torch on the locked environment, with the gate G-LOAD |
+- | H8 [8] | **Every number**: γ_F 0.20, γ_P 0.05, μ 0.03, ε 0.05, ρ 0.05; σ_plan 0.015 (unverified, power statement only); N 4,096, key width 64, top-8 per block, temperature 0.2; 2,048 facts; 3,000 teaching items of at most 192 answer tokens; 1,500 items per gated part, 500 for P-out, 300 per monitored part; 5 seeds; the grids of 8.1; U from {500, 1,000, 2,000}; caps at twice the projection, 10 % reserve; 144 wall-cl
+- | H9 [14] | **The WikiText-2 bytes** (ADR-0033 choice 14): the stay-as-you-were term, the selector heads and the look-up threshold all use them | Count them in the ledger |
++ 1. **[H1] The scope of what has started.** Your words of 2026-11-23 (`docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`) are read as covering drafting and the toy-model implementation of draft 9 (stage S1-a). Your "6 yes" of 2026-11-27 is read as: revise the specification; drafting only. *Options:* (a) confirm both readings; (b) correct either. *Consequence:* under (a) the toy-implementation changes of dra
++ 2. **[H10] Private parts at 4 to 13 clusters: the power declaration and the freeze refusal (section 10A, U2 and U3).** *Options:* (a) keep draft 9's rules: the freeze most likely refuses and the study ends NOT EVALUABLE (UNDERPOWERED) before any registered score, after about 38 to 44 hours of work before the freeze; (b) for private parts only, replace the declaration made before any score and the refusal by figures p
++ 3. **[H11] What "evaluable" means in the choice of the procedure (U1).** *Options:* (a) M0's power reading: most likely no evaluation qualifies and nothing runs (NO TEACHABLE PROCEDURE); (b) M0's floor-and-ceiling band for the teacher on part A, with TEACHER AHEAD as M0 computes it; (c) you name the procedure yourself before any model is scored. *Consequence of (b):* the choice is still made by code from part-A devel
++ 4. **[H12] Clusters that an untaught evaluation shares with the taught one (U4).** *Options:* (a) the private retention parts draw only from clusters with no lineage in the teaching material; shared clusters are printed apart; the part loses 0 to 2 clusters; (b) as draft 9: shared clusters are scored as untaught. *Consequence of (b):* a taught procedure sits inside a reading called "what the backbone could already do
++ 5. **[H13] R1 as the procedure (U5).** R1's held-out part is one lineage in one cluster, and its teaching part is four clusters. *Options:* (a) R1 stays a candidate for P; if the rule picks it, the study has no held-out reading and its procedure bounds have 3 degrees of freedom; (b) R1 is removed from the candidates for P before any model is scored, and stays eligible as a retention part; (c) wait for new R1 lineages
++ 6. **[H14] Whether the held-out clusters are scored at all.** *Options:* (a) P-out is scored once in the registered run, descriptive, sealed until the analysis, with the sentence that no later teaching design may cite it; (b) P-out is not scored in P11-S1, and part B stays untouched by any training study until M5. *Consequence of (a):* the only reading on procedures the system was not taught, at the price that every 
++ 7. **[H15] The teaching ban and text from other sources (section 6B).** The addendum leaves this to M1.5. *Options:* (a) the mechanical rules B1 to B6: private-generator material by allowlist, and every teaching text, teacher output and background window screened against banned lineages' template text; anything subtler is not screened, and line H says so; (b) add a reading of samples of teacher outputs and background
++ 8. **[H17] Learned composition: its standing in this study (section 4A).** *Options:* (a) a descriptive block inside P11-S1 that never costs a tier or a training length and is dropped first when the bound binds; (b) at verdict level, with five seeds and a calibration of their own for the comparators: about 6.3 days or more; (c) a follow-on study on the same frozen items after P11-S1, with its own specification and ap
++ 9. **[H18] Learned composition: which mechanism.** *Options:* (a) arm H as registered: its per-token read shares are the learned composition, and nothing is added to the system under test; (b) (a), and a further arm with Astra's formula taken literally (one weight per block and prompt from a router whose step is fixed beforehand), one seed, about 2.3 hours, which does not fit beside the comparators inside 6 days at U
++ 10. **[H19] Learned composition: comparators and seeds.** *Options:* (a) the switch-trained comparator at five seeds, paired with arm H's cells, and the constant-weight comparator at one seed: about 1.9 hours, 58.3 hours in all at central rates; (b) both at one seed: about 1.3 hours; (c) both at five seeds: about 6.3 hours and a calibration for the constant-weight arm, not admissible inside 6 days at U = 1,000; (d) n
++ 11. **[H20] Learned composition: a replay arm.** Astra asked whether replay contributes something isolation cannot. *Options:* (a) none in P11-S1; the question is left open and the report says so; (b) one further one-seed arm, named for what it is (replay of stored first-step prompts with first-step hidden-state targets), which does not fit beside H19 (a) inside 6 days at U = 1,000. *Recommended:* (a).
++ 12. **[H21] RETENTION NOT CHALLENGED.** An arm that learns nothing in the second step keeps the first capability trivially. Draft 10 prints the flag on line H. *Options:* (a) a flag only; (b) binding on every line: the retention relation of a line is NOT EVALUABLE, counted as INCONCLUSIVE, when either of its arms did not acquire the second-taught capability. *Consequence of (b):* stricter for every arm alike; it can 
++ 13. **[H22] Retention on untaught evaluations at the margin of 0.03 (section 10A, U7).** You fixed 0.03 for every evaluation; it is this study's δ_e. At 1,500 items and five seeds it is thinly powered on the public sets and out of reach of planned power on a private part. *Options:* (a) keep 0.03 and the sizes; with H10 (b) extended to the public retention parts, the registered bound decides and its power is printed 
++ 14. **[H2] The larger dense network, which your question names.** Unchanged from draft 9. *Options:* (a) raise the run's bound to about 8 days for a reduced line: every arm then trains for U = 1,000 only, with no held-out-cluster reading and no monitored part; (b) keep 6 days and answer it in a follow-on study on the same frozen items; (c) about 12 days for a full line in one order, about 23.5 for the full design. *R
++ 15. **[H4] What the 6 days cover.** *Options:* (a) the registered run (144 wall-clock hours, 132 charged), with the work before it capped separately at 72 charged hours in 5 days; (b) everything, in which case no tier fits. *Recommended:* (a).
++ 16. **[H5] One order or two.** *Options:* (a) one order drawn by seed, which fits; (b) both, about 146 hours (about 14 days). *Recommended:* (a).
++ 17. **[H6] Which model set** (ADR-0033 choice 1, not chosen), and whether the student, the sibling and the Qwen teacher may be fetched ahead of the rest of M0's set. *Options:* set B; set A; another list. *Consequence:* 19.3 GB or 21.9 GB for P11-S1's three models, inside M0's ledger. *Recommended:* set B; fetch after choice 1, each licence re-read at its source first.
++ 18. **[H16] Where P11-S1 trains.** You decided that M0 runs its models from a hash-pinned package file. M0 only scores; P11-S1 trains through the model. *Options:* (a) the same pinned file for training and scoring, with gate G-LOAD; (b) training in plain torch on the locked environment, checked once against the pinned library, scoring in the pinned file. *Consequence of (b):* a second implementation of the model to w
++ 19. **[H8] Every number.** As in draft 9: γ_F 0.20, γ_P 0.05, μ 0.03, ε 0.05, ρ 0.05; σ_plan 0.015 (unverified, power statement only); N 4,096, key width 64, top-8 per block, temperature 0.2; 2,048 facts; 3,000 teaching items of at most 192 answer tokens; 1,500 items per gated part, 500 for P-out, 300 per monitored part; 5 seeds; the grids of 8.1; U from {500, 1,000, 2,000}; caps at twice the projection, 10 % reserve
++ 20. **[H9] The WikiText-2 bytes** (ADR-0033 choice 14): the stay-as-you-were term, the selector heads and the look-up threshold all use them. *Options:* count them in the ledger; do not. *Recommended:* count them.
+
+### hunk -850 +1134 | d9: ## 18. Reviews 1 to 3, the implementer's items and implementation audi | d10: ### 17.3 Decided since draft 9 (recorded; no longer open)
+- ## 18. Reviews 1 to 3, the implementer's items and implementation audits 2, 4 and 7: what was done
++ ### 17.3 Decided since draft 9 (recorded; no longer open)
++ 
++ | Draft 9's item | Decided | Record |
++ |---|---|---|
++ | H3, how private items are sampled (ADR-0033 choice 19) | **Lineages are not strata.** The cluster is the unit; a private part is one stratum; CR1; t on G − 1; no minimum G. Draft 9's recommendation (strata for this study) is withdrawn | ADR-0033 addendum 1, sections 5, 9 and 13 (approved 2026-11-26) |
++ | H7, how the models are run (ADR-0033 choice 8) | **A separate hash-pinned package file.** Draft 9's recommendation (plain torch) is withdrawn; what remains is H16 | `HUMAN_LEAD_WORDS_15.md` on `claude/m0-impl`, item 3 |
++ | The domain list (ADR-0033 choice 2) | Five domains; R1, R2, M1 and C1 stay gate candidates | `HUMAN_LEAD_WORDS_13.md` there |
++ | The margins (ADR-0033 choice 3) | Option (a): before any model scores an item; and on 2026-11-30 the value, **0.03 for every evaluation** of the domain list. Its consequence for this study is H22 | `HUMAN_LEAD_WORDS_15.md`, item 2; `HUMAN_LEAD_WORDS_16.md`; changelog row 55 on `main`, as the coordinating lead reports it (the drafter did not read the changelog) |
++ | Learned bank composition | Moved from P10-I-S2-D1 (ADR-0036) into this study | `HUMAN_LEAD_WORDS_15.md`, item 7; `HUMAN_LEAD_WORDS_2.md` in ADR-0036's review folder |
++ | R1 | Not repaired inside M0 | `HUMAN_LEAD_WORDS_15.md`, item 5 |
++ 
++ ## 18. Reviews 1 to 3, the implementer's items, implementation audits 2, 4 and 7, and draft 10: what was done
+
+### hunk -1005 +1301 | d9: ### 18.7 The closing implementation audit (audit 7): seven specificati | d10: ### 18.8 Draft 10: every change, with its reason (not reviewed)
++ ### 18.8 Draft 10: every change, with its reason (not reviewed)
++ 
++ "Forced" means a registered fact or a recorded decision of the human lead leaves no other text. "Proposed" means the drafter's proposal, in force only once the named decision is taken.
++ 
++ | # | Change | Reason | Kind | Where |
++ |---|---|---|---|---|
++ | 1 | "Families" as the unit of the split replaced by global clusters; "the cluster is the lineage" by the cluster of the map of record | The family partition was withdrawn and the cluster partition approved (addendum sections 1, 3 and 4) | Forced | 2, 5, 6.1, 6.4, 9.1 |
++ | 2 | One stratum per private part; CR1; t on G − 1; a part of one cluster has no bound | Decided by the human lead (addendum section 13 items 3, 7 and 19) | Forced | 9.1 |
++ | 3 | The three power columns of draft 9 withdrawn; the table recomputed at G of 4, 8 and 13 | The audit counts are superseded; no minimum of 300; choice 19 not taken | Forced | 9.5 |
++ | 4 | P-out's suffix renamed HELD-OUT CLUSTERS, marked DESCRIPTIVE, with the value NOT EVALUABLE (ONE CLUSTER) | R1's part B is one cluster (addendum section 9 item 5) | Forced | 6.1, 10.5 |
++ | 5 | The third field of the fixed line; cluster counts in every private label | So that no private figure is read without its count (addendum section 6: degrees of freedom printed beside every figure) | Forced in substance; the wording is proposed | 1, 10.5 |
++ | 6 | The teaching ban as rules B1 to B6 with guards G-BAN and G-PARTB | Addendum section 3 item 3 and section 13 item 15, approved | Forced; the screen's two numbers and the reading on other sources are proposed (H8, H15) | 6B, 11.1, 11.2, 14 |
++ | 7 | The choice of P reads part A only | Addendum section 13 item 15 | Forced | 5 |
++ | 8 | Draws through M0's per-cluster builder; the teaching draw balanced per cluster; the added capacity demand stated | The pool builder decided for M0 (addendum section 10 part B); capacity of record was judged on M0's demand alone | The builder forced; the per-cluster teaching balance proposed (H8) | 5, 6.4 |
++ | 9 | Shared clusters excluded from the private retention parts | Clusters cross evaluations (the map of record) | Proposed (H12); draft 9's wording in force until then | 6.2 |
++ | 10 | The loader paragraph; draft 9's recommendation of plain torch withdrawn | ADR-0033 choice 8 decided as (2) | Forced; where training runs is H16 | 3 |
++ | 11 | The dependency table at the state of 2026-11-27; section 12.3 | G-gen's record of record, the registration and the decisions of 2026-11-26/27 | Forced | 12.1, 12.3 |
++ | 12 | Section 4A, learned composition; the flag RETENTION NOT CHALLENGED on line H | The human lead moved the question here; the flag is requirement Q3 of ADR-0036's review | The move forced; the design proposed (H17 to H21) | 4A, 10.2 |
++ | 13 | Section 10A; the gaps of the power rule stated | The registered counts make three rules undecidable | A statement; the changes are proposed (H10, H11, H13, H14) | 9.5, 10A |
++ | 15 | δ_e stated as 0.03 for every evaluation; the retention rows of 9.5 restated at that margin; U7 and H22 | Fixed by the human lead on 2026-11-30 (`HUMAN_LEAD_WORDS_16.md`). Draft 9 had the margin as "M0's" and had already said that at 0.03 retention is not powered | Forced; nothing widened; the reading is proposed (H22) | 2, 6A, 9.2, 9.5, 10A, 12, 17 |
++ | 14 | Section 17 rewritten with options and consequences; H3 and H7 recorded as decided | The brief; the decisions of 2026-11-26/27 | Editorial | 17 |
++ 
++ **Kept exactly as in draft 9:** every threshold (γ_F, γ_P, μ, ε, ρ, σ_plan, the 0.90 of SELECTOR WEAK, the 0.05 of MONITORED DROP); the every-cell conditions; the tables of 10.3 and 10.4; the terminal events of 10.1; all 23 guards (two are added, none is loosened, G-POWER included); the fifteen engineering requirements; the caps, both bounds and the precedence; the tiers and every hour of section 13; the seeds; the a
++ 
++ **Not verified by a reviewer:** draft 10, including the arithmetic of sections 4A.3 and 9.5 (the drafter's standard-library script, kept in scratch at `experiments/_scratch/p11_s1_draft10_20261127/arith.py` in the main checkout and not committed; it reproduces draft 9's 51.8, 56.5 and 65.8 hours for Tier 4 before it is used for the new figures) and the counts of section 6A (read from M0's JSON records by the drafter)
++ 
+
+### hunk -1008 +1329 | d9: ## 19. Approval record | d10: ## 19. Approval record
+- No approval of this specification exists. Draft 9 has not been reviewed. **Authority (one statement, the same in sections 12.2, 14, 17 and 19).** The human lead's words are recorded in `docs/reviews/adr-0034-p11-s1-2026-11-23/HUMAN_LEAD_WORDS.md`, which is the lead's report of chat. Its second sentence (2026-11-23), "I would like to draft and implement each then estimate time and after that we can decide what goes fi
++ No approval of this specification exists. Draft 10 has not been reviewed. The human lead's words of 2026-11-27, as the scientific lead recorded and read them (`docs/reviews/m0-lineage-decision-2026-11-25/HUMAN_LEAD_WORDS_15.md` on `claude/m0-impl`): "6 yes", read as the revision of this specification against M0's registered sets, drafting only; and "7 agree", read as moving learned composition into this specification
