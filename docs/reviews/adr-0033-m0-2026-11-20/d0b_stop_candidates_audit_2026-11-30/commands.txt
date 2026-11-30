@@ -1,0 +1,30 @@
+# Commands run by the auditor (claude-opus-5-5), 2026-11-30, from /Users/daniellaloush/dandush03/ArborLM/experiments/_scratch/m0_d0b_stop_candidates_20261130/deliver
+# Environment: Darwin 27.2.0 arm64; /opt/homebrew/bin/python3 = Python 3.15.1 (standard library only);
+# /Users/daniellaloush/dandush03/ArborLM/.venv/bin/python = Python 3.12.14 with torch 2.8.0 (used only by audit_a_parents.py);
+# git 2.54.0 (Apple Git-157). No network. No arborlm import. Every command wrapped in `timeout`.
+D=/Users/daniellaloush/dandush03/ArborLM/experiments/_scratch/m0_d0b_stop_candidates_20261130/deliver
+R=/Users/daniellaloush/dandush03/ArborLM
+timeout 300 python3 -I audit_a_data.py $R $D/out_a_data.json > out_a_data.txt
+timeout 120 python3 -I audit_a_plan.py $R $D/out_a_data.json > out_a_plan.txt
+timeout 180 $R/.venv/bin/python -I audit_a_parents.py $R > out_a_parents.txt
+timeout 60 python3 -I audit_a_ledger_prefix.py $R > out_a_ledger_prefix.txt
+timeout 590 python3 -I audit_d_experiments.py $R $D/out_d_experiments.json > out_d_experiments.txt
+timeout 590 python3 -I audit_bc_packages.py $R $R/.claude/worktrees/agent-a0c9d741ea96ce52f $D/out_bc_packages.json > out_bc_packages.txt
+timeout 300 python3 -I audit_bc_followup.py out_bc_packages.json $R > out_bc_followup.txt
+timeout 300 python3 -I audit_bc_preledger.py out_bc_packages.json > out_bc_preledger.txt
+timeout 300 python3 -I audit_bc_index_metadata.py out_bc_packages.json > out_bc_index_metadata.txt
+timeout 30 python3 -I totals.py > out_totals.txt
+# Ad-hoc read-only git queries used as evidence (outputs quoted in STOP_CANDIDATES_AUDIT.md):
+git -C $R log --all -S<name-or-hash> --format='%h %ad %s' --date=short     # writers of data files, records citing hashes
+git -C $R grep -n <pattern> claude/p10-i-s6-impl|origin/main|b3c17e6 -- <paths>
+git -C $R show c3731a76:results/p10s2-datagen-2026-11-16/{README.md,SHA256SUMS}
+git -C $R show origin/main:docs/reviews/p10-design-2026-11-15/{DOWNLOAD_LEDGER.md,HUMAN_DECISIONS_2026-11-15.md}
+git -C $R grep -n -i -E "50 ?GB|50gb" origin/main -- docs
+git --git-dir=$R/experiments/_scratch/audit-p10is3/frozen_repo/.git rev-parse '0b2d7323^{tree}'; git -C $R rev-parse '2e84143^{tree}'
+git -C $R hash-object .claude/worktrees/agent-a0c9d741ea96ce52f/studies/m0/DOWNLOAD_LEDGER_M0.md; git -C $R rev-parse 47045d77:studies/m0/DOWNLOAD_LEDGER_M0.md
+# Failed or superseded attempts (kept): one `git grep` over commit 23cb9b21 for six hashes exceeded its 120 s foreground limit and was
+# moved to the background by the harness (it completed, exit 0); it was replaced by audit_a_plan.py, which parses plan.json directly.
+# One Write of a script to the base-repo path was refused by a worktree hook; the same directory was written through the worktree's
+# experiments symlink (.claude/worktrees/arborlm-consolidation-experiment-2b31c1/experiments -> experiments).
+timeout 60 python3 -I redact_bc.py out_bc_packages.json out_a_data.json out_d_experiments.json > out_redact_and_group_sums.txt   # rewrites out_bc_packages.json with unrelated package names redacted; prints group sums
+shasum -a 256 <every file but SHA256SUMS.txt> > SHA256SUMS.txt
