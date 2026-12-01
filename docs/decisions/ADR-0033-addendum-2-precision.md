@@ -1,18 +1,19 @@
-# ADR-0033 addendum 2 — precision: bfloat16 or wider, no automatic float16 fallback, dtype verified from the loaded tensors
+# ADR-0033 addendum 2 — precision: bfloat16 or float32, no automatic float16 fallback, dtype verified from the loaded tensors
 
-**Status: DRAFT 1 — NOT APPROVED. Not reviewed. Nothing in this document authorises a load, a run, a download or a decision. It becomes registered text for M0 only on the human lead's recorded approval, which is needed before stage G-load.**
+**Status: DRAFT 2 — NOT APPROVED. Draft 1 (commit `a096d326` on local `claude/m0-spec`; the same content as `0fed9a8f` on the pushed branch) was checked once, independently (`docs/reviews/adr-0033-m0-2026-11-20/addendum2_review1/REVIEW.md`, SHA-256 `fcd6f824…293f`: approvable after required changes, 0 blocking, 7 required, 8 notes). This draft applies that check (section 12) and has not been checked again. Nothing in this document authorises a load, a run, a download or a decision. It becomes registered text for M0 only on the human lead's recorded approval, which is needed before stage G-load.**
 
-- Date: 2026-11-30 (Panama time). Drafted by the `arbor-lead` subagent (Claude Fable 5.2, `claude-fable-5-2`) on the coordinating lead's brief. The drafter read records only: it loaded no model, ran no model, fetched nothing and edited no existing file.
+- Date: 2026-11-30 (Panama time). Drafts 1 and 2 by the `arbor-lead` subagent (Claude Fable 5.2, `claude-fable-5-2`) on the coordinating lead's briefs. Check 1 by the `arbor-auditor` role (Claude Opus 5.5, `claude-opus-5-5`, as its record states). The drafter read records only: it loaded no model, ran no model and fetched nothing.
 - `SPEC: PENDING ASTRA REVIEW`. `Astra review: NOT_PERFORMED`. Claude review is not Astra review.
-- ArborLM is unproven research. This document claims no result. No real model's loaded precision has been verified by anyone: the source verification read file headers only, and stage D0a ran tiny random models only.
-- Marks: **[SV]** read in `docs/reviews/adr-0033-m0-2026-11-20/source_verification_2026-11-30/SOURCE_VERIFICATION.md` (safetensors headers and configuration files, on `claude/m0-impl`); **[D] UNVERIFIED** from the drafter's memory; **[E]** arithmetic, by `docs/reviews/adr-0033-m0-2026-11-20/addendum2_scripts/addendum2_float32_sizes.py` (output beside it).
-- **Why.** The human lead's rule of 2026-11-30 (`HUMAN_LEAD_WORDS_17.md` on `claude/m0-impl`): "for M0 and P11-S1, all pretrained models and neural-memory weights must use a minimum of BF16 precision. training should remain FP32 initially, with any mixed precision separately validated. no 4-bit or 8-bit quantization in registered scientific comparisons. please explicitly freeze the precision and verify it from the actual loaded tensors, not just the model metadata." ADR-0033 section 5 as approved falls back to float16 by itself if bfloat16 fails the load gate. This addendum narrows that text to his rule.
+- ArborLM is unproven research. This document claims no result. No real model's loaded precision has been verified by anyone: the source verification read file headers, stage D0a ran tiny random models, and check 1 read library source and ran tensor arithmetic on no model.
+- Marks: **[SV]** read in `docs/reviews/adr-0033-m0-2026-11-20/source_verification_2026-11-30/SOURCE_VERIFICATION.md` (on `claude/m0-impl`); **[C1]** found by check 1, from the source of the installed `transformers` 4.57.1 and `torch` 2.8.0 or from its own scripts, not re-read by the drafter; **[D] UNVERIFIED** from the drafter's memory; **[E]** arithmetic, by `docs/reviews/adr-0033-m0-2026-11-20/addendum2_scripts/addendum2_float32_sizes.py` (recomputed by check 1, 0 mismatches). Library paths are relative to `experiments/m0_env_20261130_b/lib/python3.12/site-packages/`.
 
 ## 1. The rule, as registered text for M0
 
-1. Every reference model (set B, all four: `HUMAN_LEAD_WORDS_18.md`) is loaded and run at **bfloat16 or wider** in every registered comparison, rehearsals and gates included.
+**His words (2026-11-30, `HUMAN_LEAD_WORDS_17.md` on `claude/m0-impl`):** "for M0 and P11-S1, all pretrained models and neural-memory weights must use a minimum of BF16 precision. training should remain FP32 initially, with any mixed precision separately validated. no 4-bit or 8-bit quantization in registered scientific comparisons. please explicitly freeze the precision and verify it from the actual loaded tensors, not just the model metadata."
+
+1. **The admitted set.** In every registered comparison, rehearsals and gates included, every weight of every reference model (set B, all four: `HUMAN_LEAD_WORDS_18.md`) is held at a dtype of the set **{`torch.bfloat16`, `torch.float32`}**. "Or wider" in this document means float32 and nothing else. Whether float16, which has the same 16 bits as bfloat16, also meets "a minimum of BF16" is **his decision 2 (section 8) and is not decided by this text**: float16 is outside the admitted set because nothing here specifies a float16 run, and it could enter only by an amendment of its own (section 8, decision 2).
 2. No quantised weights of any kind: no 4-bit, 8-bit, other integer or other reduced-bit representation, and no converted or re-exported checkpoint. The files loaded are the published safetensors files at the pinned revisions, by hash (ADR-0033 section 4.2).
-3. One precision per system and the same precision for every system (ADR-0033's one-stack rule, sections 5 and 7). **The precision of record is bfloat16 on MPS.** It is what all four published checkpoints store: BF16 in 290, 338, 339 and 523 of their tensors [SV].
+3. One precision per system and the same for every system (ADR-0033's one-stack rule). **The precision of record is bfloat16 on MPS**, which is what all four published checkpoints store: BF16 in 290, 338, 339 and 523 of their tensors [SV].
 4. M0 holds no neural-memory weight; that half of his rule has no object in M0.
 
 ## 2. What replaces section 5's precision order
@@ -23,96 +24,183 @@
 | (2) | If any model fails the load gate in bfloat16, float16 on MPS for every system | **WITHDRAWN as an automatic fallback** |
 | (3) | No further fallback: float32 does not fit a 9B model beside other work, and CPU is too slow | The lead takes no fallback. The options are the human lead's (below) |
 
-**The stop.** If any model of the set fails the load gate in bfloat16 on MPS (an unsupported operator, a non-finite value, a load failure, or a refusal of G-DTYPE-M0 that is not an implementation error), the lead stops G-load for every model, records the facts (which model, which operator or tensor, the error text, the stage) and returns to the human lead. No model is run at another precision or on another device meanwhile, except the CPU reference that section 7's numerical check already specifies. Nothing is scored.
+**The stop.** If any model of the set fails the load gate in bfloat16 on MPS (an unsupported operator, a non-finite value, a load failure, or a refusal of G-DTYPE-M0 that is not an implementation error), the lead stops G-load for every model, records the facts and returns to the human lead. No model is run at another precision or on another device meanwhile, except the CPU reference that section 7's numerical check already specifies. Nothing is scored.
 
-**The options then, his alone; the lead recommends at that time and chooses none now:**
+**The options then, his alone; the lead chooses none now:**
 
 | Option | What it is | Consequences |
 |---|---|---|
-| A. float16 on MPS for every system | Section 5's old step (2) | Two readings of "a minimum of BF16", and **the lead does not choose between them**. *Reading 1:* the rule sets a floor of 16 bits, so float16 meets it; float16 has more significand bits than bfloat16 (11 against 8). *Reading 2:* the rule names bfloat16 and wider formats (float32), so float16 does not meet it; float16 has a smaller exponent range (largest finite value 65,504), and overflow of Qwen-family activations in float16 is the hazard ADR-0033 names ([D] UNVERIFIED there). ADR-0034 draft 12 (not approved) writes reading 2 for P11-S1. The checkpoints would be cast from their stored bfloat16, which is exact for values within float16's range and overflows or loses subnormal values outside it |
-| B. float32 on MPS | Wider than BF16; inside his rule | It cannot be one precision for every system on this machine. Weight bytes at float32 [E]: 0.5B 1.84 GiB; 1.5B 5.75 GiB; **7B 28.37 GiB**; **9B 35.02 GiB**. The 9B model's weights alone exceed the 34 GiB peak cap by 1.02 GiB: MEMORY by section 10.1. The 7B model's weights are 5.63 GiB under the peak cap before any activation, cache or framework byte, and 4.37 GiB above the 24 GiB of the batch-size rule, so no batch size, not even 1, meets that rule as written. Only the two small models fit with room. A mixed arrangement (float32 for some, bfloat16 for others) breaks the one-precision rule and is a different study design |
+| A. float16 on MPS for every system | Section 5's old step (2) | Two readings of "a minimum of BF16", and **the lead does not choose between them**. *Reading 1:* a floor of 16 bits, so float16 meets it; float16 has more significand bits than bfloat16 (11 against 8). *Reading 2:* bfloat16 and float32 only; float16 has a smaller exponent range. The stored bfloat16 values convert to float16 exactly only for magnitudes from 2^-17 to 65,504; smaller values lose bits as float16 subnormals and become zero below about 2^-25; larger ones overflow [C1, N1]. Overflow of Qwen-family activations in float16 is the hazard ADR-0033 names ([D] UNVERIFIED there). ADR-0034 draft 12 (not approved) writes reading 2 for P11-S1. Needs its own amendment (section 8, decision 2) |
+| B. float32 on MPS | Inside the admitted set | It cannot be one precision for every system on this machine. Weight bytes at float32 [E]: 0.5B 1.84 GiB; 1.5B 5.75 GiB; **7B 28.37 GiB**; **9B 35.02 GiB**. The 9B model's weights alone exceed the 34 GiB peak cap by 1.02 GiB: MEMORY by section 10.1. The 7B model's weights are 5.63 GiB under the peak cap before any activation or cache byte and 4.37 GiB above the 24 GiB of the batch-size rule, so no batch size meets that rule. If the CPU copy and the MPS copy coexist during the load, the transient could reach about twice the weights (7B: 56.74 GiB; an upper bound from check 1, not measured). A mixed arrangement breaks the one-precision rule and is a different study design |
 | C. REFERENCE NOT RUNNABLE LOCALLY (PRECISION) for the affected models | The registered outcome | The model stays in the reference set; its rows read NOT MEASURED and its comparisons NOT EVALUABLE LOCALLY (section 4.3). If the affected model is S₀, M0 has no student |
-| D. CPU, bfloat16 or float32, for every system | A change of the stack of record | Section 5 calls CPU too slow; no rate has been measured here. It binds M1 to M5 to the same stack (section 5's condition), where a memory would be trained |
+| D. CPU, bfloat16 or float32, for every system | A change of the stack of record | Section 5 calls CPU too slow; no rate has been measured here. It binds M1 to M5 to the same stack |
 
-**Section 10.1, cause PRECISION.** As written: "Section 5's precision order ends without a finite run of the model." With step (2) withdrawn the order has one step, so the cause would apply as soon as bfloat16 on MPS fails. This addendum puts the stop first: on a bfloat16 failure the lead returns to the human lead, and PRECISION is assigned only by his ruling (option C), or after an option he chose (A, B or D) also ends without a finite run of the model. The cause's place in the order (after NEEDS REPOSITORY CODE, before MEMORY and COST) and "decided before Decision 2, from gates and timing only, never from a score" are unchanged.
+**Section 10.1, cause PRECISION.** As written: "Section 5's precision order ends without a finite run of the model." With step (2) withdrawn the stop comes first: on a bfloat16 failure the lead returns to the human lead, and PRECISION is assigned only by his ruling (option C), or after an option he chose also ends without a finite run. The cause's place in the order and "decided before Decision 2, from gates and timing only, never from a score" are unchanged.
 
-## 3. Verification from the loaded tensors: gate G-DTYPE-M0 (new; part of G-load)
+## 3. The load recipe and gate G-DTYPE-M0 (new; part of G-load)
 
-Run for each model, after it is loaded on the device and **before any generation**. It runs again after every later load of a model in every stage (R1, R2, R3, M, and each fresh process of the repeat identity gate), and must give the same table hash.
+### 3.1 The load recipe, fixed
 
-1. **Enumerate** every parameter (`named_parameters()`) and every buffer (`named_buffers()`, persistent or not). For each, read **from the tensor object**: name, shape, dtype, device. Nothing is taken from `config.json`, a safetensors header, a `torch_dtype` argument or the model's `.dtype` property.
-2. **Require** every floating-point parameter to be exactly `torch.bfloat16` on `mps`. Any parameter of another dtype (float16, float32, float64, any integer, quantised or complex type) or on another device is a refusal.
-3. **Exceptions are fixed beforehand, never found at the gate.** The configuration lists, per model, by name, each tensor that is legitimately another dtype, with its expected dtype, device and reason (integer buffers, position ids; a floating buffer the architecture's code creates and uses in float32, if any). The list is derived from the code of the pinned library's `Qwen2ForCausalLM` and `Glm4ForCausalLM` classes at stage I0-b, written into the configuration and committed **before** the gate first runs on a real model. A tensor that is neither bfloat16 on `mps` nor on the list with exactly its listed dtype is a refusal, and so is a listed tensor that is absent. An exception may only be an integer or boolean buffer or a floating buffer **wider** than bfloat16; no parameter may be an exception; no exception may be float16. Whether these classes have any such buffer on the real load path is [D] UNVERIFIED: D0a's tiny random models showed bfloat16 buffers only, but they were built and cast, not loaded from a checkpoint, and the two paths may treat a non-persistent buffer differently.
-4. **Compare with the published files.** The parameter count and each parameter's shape must equal the safetensors headers recorded in the source verification: 494,032,768 / 1,543,714,304 / 7,615,616,512 / 9,400,279,040 parameters in 290 / 338 / 339 / 523 header tensors [SV], name by name. The comparison is on parameters counted once. The two small models tie the output head to the input embedding and store no `lm_head.weight`; the 7B and GLM models store a separate one [SV]. The gate records whether `lm_head.weight` shares storage with `model.embed_tokens.weight` and requires it to match the configuration's `tied_output_head` for that model. The headers on disk are re-read and must equal the recorded ones.
-5. **Record.** The full table (one row per tensor, sorted by name) is written into the load-gate record with its SHA-256, the count of tensors per dtype and the parameter total.
-6. **Refuse on any mismatch**: ENGINEERING STOP (PRECISION GATE), before any generation. A refusal caused by the implementation is fixed and the gate repeated, with the failed attempt kept. A refusal that shows the stack cannot hold the model at bfloat16 on MPS is the stop of section 2.
-7. **The CPU reference of section 7's numerical check** passes the same enumeration with its own expected dtype (`torch.float32` or `torch.bfloat16` on `cpu`) before it generates.
+For the system of record:
 
-**At run time, in every registered stage:**
+`model = <class>.from_pretrained(<local path>, dtype=torch.bfloat16, trust_remote_code=False, local_files_only=True, attn_implementation=<the one value section 7 pins>)`, then `model.to("mps")` **with no dtype argument**.
 
-- **Autocast off.** `torch.is_autocast_enabled` is false for the device type in use and for `cpu`, checked and recorded immediately before and after every registered forward or generation call. True is a refusal.
-- **Float32 matmul precision.** `torch.get_float32_matmul_precision()` is recorded at process start and with each stage record, and must equal the configuration's value, `highest` (the library default; the value ADR-0034 draft 12 requires).
-- **No `torch.compile`, no quantisation hook or wrapper, no `.half()`, no cast after the gate.** A static test over the import walk of every registered entry point refuses them. A test plants an open autocast context and requires a refusal.
+For the CPU reference of section 7's numerical check: the same call with `dtype=torch.float32` (models up to 1.5B; an exact widening of the stored values) or `dtype=torch.bfloat16` (larger models), and no move.
+
+**Never, at any point:** `model.to(dtype=...)`, `model.to(device, dtype=...)`, `.half()`, `.bfloat16()`, `.float()`, or any other cast of a module. `dtype=` is always passed: without it the library loads at float32 [C1, `transformers/modeling_utils.py:1289`]. `device_map=` is not used (`accelerate` is not installed).
+
+**Why.** Each class registers exactly one buffer, `model.rotary_emb.inv_freq`, which the library creates in float32 and which the recipe above leaves in float32 [C1, section 9]. A module-level dtype cast turns it into bfloat16. Check 1 computed what that does: a relative error of up to 3.65e-3 in the rotary frequencies, and rotary-angle errors at positions below 3,072 of up to 2.90 rad (0.5B), 3.55 rad (1.5B and 7B) and 1.34 rad (GLM) (`addendum2_review1/rope_invfreq_bf16_error.out.txt`). Such a load is still "a minimum of BF16" tensor by tensor, and it is a different model. **D0a's smoke run built its tiny random models and cast them (`cls(cfg).to(device=dev, dtype=dt)`), which is the cast recipe: its "bfloat16 buffers only" line is not evidence about the real load path, and under this addendum that state is a refusal.**
+
+### 3.2 The gate
+
+Run for each model after the recipe of 3.1 and **before any generation**; again after every later load in every stage (R1, R2, R3, M, each fresh process of the repeat identity gate), where it must give the same table hash.
+
+1. **Enumerate** every parameter (`named_parameters()`) and every buffer (`named_buffers()`, which lists non-persistent buffers; `state_dict()` does not [C1]). For each, read **from the tensor object**: name, shape, dtype, device. Nothing is taken from `config.json`, a safetensors header, a `dtype` argument or the model's `.dtype` property.
+2. **Parameters.** Every parameter must be exactly `torch.bfloat16` on `mps`. Any other dtype or device is a refusal. No parameter may be an exception.
+3. **The exception list is closed and exact.** It has one entry per model, fixed here and in the configuration before the gate first runs:
+
+   | Model | Name | Dtype | Device (system / CPU reference) | Shape |
+   |---|---|---|---|---|
+   | `Qwen2.5-0.5B-Instruct` | `model.rotary_emb.inv_freq` | `torch.float32` | `mps` / `cpu` | [32] |
+   | `Qwen2.5-1.5B-Instruct` | `model.rotary_emb.inv_freq` | `torch.float32` | `mps` / `cpu` | [64] |
+   | `Qwen2.5-7B-Instruct` | `model.rotary_emb.inv_freq` | `torch.float32` | `mps` / `cpu` | [64] |
+   | `GLM-4-9B-0414` | `model.rotary_emb.inv_freq` | `torch.float32` | `mps` / `cpu` | [32] |
+
+   **A listed tensor passes only at exactly its listed dtype, device and shape. Anything else is a refusal, bfloat16 included.** Its values must also equal, bit for bit, a float32 recomputation from the model's configuration by the library's own formula (`transformers/modeling_rope_utils.py:131`), so that a tensor cast down and back up is refused too. A buffer that is not on the list is a refusal, whatever its dtype; so is a listed buffer that is absent. There is no class of admitted exceptions (no "integer buffers"): neither class has an integer or boolean buffer [C1], and such a class would be where packed quantised weights would sit. Any change to the list after the gate's first run on a real model returns to the human lead.
+4. **Compare with the published files.** The parameter count and each parameter's shape must equal the safetensors headers of the source verification, name by name: 494,032,768 / 1,543,714,304 / 7,615,616,512 / 9,400,279,040 parameters in 290 / 338 / 339 / 523 tensors [SV]. `named_parameters()` lists a tied tensor once, which is what the comparison needs. The tie is tested by identity, `model.lm_head.weight is model.model.embed_tokens.weight`, and must equal the configuration's `tied_output_head` (true for the two small models, false for the 7B and GLM models [SV]). The headers on disk are re-read and must equal the recorded ones.
+5. **Library state, at run time:** `getattr(model, "hf_quantizer", None) is None`; no `quantization_config` in the loaded configuration; a census of module types that admits only `Linear`, `Embedding`, the class's RMSNorm, its rotary class, SiLU and the containers, with the count of each recorded.
+6. **Record.** The full table (one row per tensor, sorted by name) goes into the load-gate record with its SHA-256, the count of tensors per dtype, the parameter total and the results of points 3 to 5.
+7. **Refuse on any mismatch**: ENGINEERING STOP (PRECISION GATE), before any generation. Every refused attempt is kept with its table. Whether a refusal is an implementation error (fixed, gate repeated) or shows that the stack cannot hold the model (the stop of section 2) is the lead's classification, and each classification is reported to the human lead with the kept table.
+8. **The CPU reference** passes the same gate with its own expected parameter dtype (`torch.float32` or `torch.bfloat16` on `cpu`) and the `cpu` column of point 3.
+
+### 3.3 Run-time checks in every registered stage
+
+- **Autocast off.** `torch.is_autocast_enabled` is false for `mps` and for `cpu`, checked and recorded immediately before and after every registered forward or generation call; true is a refusal. This check matters: the default autocast dtype on MPS is **float16** [C1, measured], below his floor, so a stray `torch.autocast("mps")` would compute under it while every stored tensor stayed bfloat16. A test plants an open autocast context for each device and requires a refusal.
+- **Float32 matmul precision.** `torch.get_float32_matmul_precision()` is recorded and must equal the configuration's `highest`. **It is recorded for completeness and is not evidence of anything here:** torch's own docstring says the flag "currently only affects one native device type: CUDA" [C1, `torch/__init__.py:1536`], so on MPS and CPU the check is vacuous, and it never applied to bfloat16 products.
+- **No compilation.** `disable_compile=True` is set in the generation configuration of section 7, and `torch.compiler.is_compiling()` is recorded. (The library would not compile on MPS with the dynamic cache in any case [C1, `transformers/generation/utils.py:2141-2151`].)
 - **`PYTORCH_ENABLE_MPS_FALLBACK` unset** (already ADR-0033 section 5), read from the process environment and recorded.
-- **First batch of every stage, per model:** the dtype and device of the logits tensor from which the greedy choice is taken are recorded (expected bfloat16 on `mps`; a cast inside the library before the choice is recorded as found, not assumed), and the dtype of the generated ids.
+- **Static test, the repository's own code only.** Over the repository-owned modules reachable from every registered entry point, a static test refuses `torch.compile`, `autocast`, `.half()`, any cast of a module or a weight, any quantisation call and `set_float32_matmul_precision`. **It does not cover the library**, which contains all of these in its own source (an autocast context in the rotary code, casts to float32 in RMSNorm) and would always be refused; the library is covered by the run-time checks above and by 3.2 point 5.
+- **First batch of every stage, per model, recorded and required:** `outputs.logits` is `torch.bfloat16` on `mps` (the classes do not upcast it [C1, qwen2 `:461-463`, glm4 `:490-492`]); the tensor from which `generate()` takes the greedy choice is a **`torch.float32`** copy of the last position's logits on `mps` [C1, `transformers/generation/utils.py:2800, 2831`], an exact widening that changes no argmax and no tie; the generated ids are `torch.int64`; the key-value cache tensors' dtype is recorded (expected bfloat16). Any other finding is a refusal.
 
-**What this cannot see.** The gate reads the type of each stored tensor and the framework's flags. It does not see the arithmetic inside an operator on the device: a backend kernel may compute a product, a reduction or a normalisation at another internal precision or in another order, and nothing in the framework reports it. **The evidence for that remains section 7's numerical check** (greedy output in MPS bfloat16 against CPU float32 or CPU bfloat16 on 32 fixed prompts; a non-finite value fails the precision gate) and the repeat identity gate. That check is on 32 prompts, and ADR-0033 registers no threshold on its token-agreement rate; this addendum adds none.
+### 3.4 What this cannot see
+
+The gate reads stored tensors and the framework's flags. It does not see: the arithmetic inside an operator on the device (a kernel may compute at another internal precision or in another order, and nothing reports it); which kernel path MPS chooses for scaled-dot-product attention; `original_inv_freq`, a plain attribute and not a buffer (CPU float32, unused with these configurations [C1]); and that the library's rotary code switches autocast off for `cpu` only when the device is MPS [C1, qwen2 `:299-300`], which is why 3.3 checks both devices itself.
+
+**For the device's internal arithmetic the only check is section 7's numerical check, and as ADR-0033 has it that check is NOT sufficient evidence by itself.** Its one pass criterion is finiteness ("a non-finite value fails the precision gate"); the token-agreement rate is recorded and gates nothing, so a low agreement with finite values passes. It is descriptive evidence on 32 prompts unless the human lead registers a criterion (section 8, decision 4), which he can only do before G-load observes any agreement rate. For the two large models the reference is itself bfloat16, so the check compares devices, not precisions.
 
 ## 4. The freeze
 
-`configs/m0_reference_models.toml` gains, per model: `dtype_of_record = "bfloat16"`, `device_of_record = "mps"`, `tied_output_head`, the header parameter count and tensor count, the numerical check's reference dtype and device, and `allowed_dtype_exceptions` (a list of name, dtype, device, reason; possibly empty); and, for the stack: `autocast = false`, `float32_matmul_precision = "highest"`. They are hashed at F with the rest of the file (section 13). A test asserts that the configuration's dtype of record, exceptions and matmul value equal the load-gate record's, model by model, and the freeze refuses otherwise. A second test asserts that no key or code path names float16 or a quantised type.
+`configs/m0_reference_models.toml` gains: `admitted_dtypes = ["bfloat16", "float32"]`; per model `dtype_of_record = "bfloat16"`, `device_of_record = "mps"`, `tied_output_head`, the header parameter and tensor counts, the numerical check's reference dtype and device, and `allowed_dtype_exceptions` (exactly the entry of 3.2 point 3: name, dtype, device, shape); for the stack `autocast = false`, `float32_matmul_precision = "highest"`, `disable_compile = true`, the load recipe's arguments, and the hashes of the files of section 7. They are hashed at F with the rest of the file. Tests: (1) the configuration's dtype of record, exceptions and flags equal the load-gate record's, model by model, or the freeze refuses; (2) no key or repository-owned code path names a dtype outside `admitted_dtypes` or a quantised type. Test 2 refuses float16 **as a consequence of decision 2's recommended option (a)**. If he chooses otherwise, float16 is still refused until an amendment of its own changes `admitted_dtypes`, the recipe, the gate's expected dtypes and this test together.
 
 ## 5. The numerical check's reference precision
 
-Unchanged. Section 7 compares against CPU float32 for models up to 1.5B and CPU bfloat16 for larger ones. Both are at or above BF16, so his rule is met by either. CPU float32 for the 7B and 9B models would need about 30 GB and 38 GB of weights (30.46 and 37.60 GB; 28.37 and 35.02 GiB [E]) and is not asked for. The limit this leaves is stated: for the two large models the reference shares the 16-bit format with the system under check, so the check compares devices, not precisions.
+Unchanged. Section 7 compares against CPU float32 for models up to 1.5B and CPU bfloat16 for larger ones. Both are in the admitted set. CPU float32 for the 7B and 9B models would need 30.46 GB and 37.60 GB of weights (28.37 and 35.02 GiB [E]) and is not asked for.
 
 ## 6. What this addendum does not change
 
-Every threshold, margin, grid, cap, size and seed of ADR-0033 and addendum 1; the one-system rule; the decoding rule; the order of the stages; the memory numbers (34 GiB, 24 GiB, 4 GiB); the outcome rules other than the PRECISION cause's trigger; every choice of section 16. Training precision (float32; mixed precision only after separate validation) concerns P11 and is registered in P11's own specification. M0 trains nothing.
+Every threshold, margin, grid, cap, size and seed of ADR-0033 and addendum 1; the one-system rule; the decoding rule; the order of the stages; the memory numbers (34 GiB, 24 GiB, 4 GiB); the outcome rules other than the PRECISION cause's trigger; every choice of section 16. Check 1 found the withdrawal of the float16 fallback complete across ADR-0033 and found no sentence that admits a model below bfloat16 or a quantised or converted checkpoint (N7). Training precision (float32; mixed precision only after separate validation) concerns P11 and is registered in P11's own specification. M0 trains nothing.
 
-## 7. Which load-gate steps touch no M0 item
+## 7. The prompts of G-load, defined, and which steps touch no M0 item
 
-A separate rule holds any scoring of an M0 item until other decisions are recorded. "M0 item" here means any item of a generator, the tuning draw, a development or sealed pool, or a public set of section 6.7.
+"M0 item" means any item of a generator, the tuning draw, a development or sealed pool, or a public set of section 6.7. A separate rule holds any scoring of an M0 item until other decisions are recorded.
 
-| G-load step (section 13) | Prompts it uses, by ADR-0033's text | M0 item? |
+**The fixed prompts (ADR-0033 names "32 fixed prompts" and "the fixed example" and defines neither).** One file, `studies/m0/gload_fixed_prompts.json`: 32 prompts; one template example; and the number of new tokens of the numerical check, **64** (a design value proposed here; ADR-0033 states none). They are handwritten for this purpose by one named context, a fresh `arbor-implementer` context recorded with its model from session metadata, that has not read the outputs of M0's generators, any pool, the tuning draw or any public set. They are drawn from no generator, seed, pool, tuning draw or public set. The hand-checked expected token sequence of the template example is written by a different context (`arbor-auditor`). The file is committed and SHA-256-hashed **before the first load of a real model**, and is frozen at F; a test at F asserts no exact-string overlap with the development pools and none with the sealed pools through their fingerprint set.
+
+**The synthetic sizing prompts.** Per tokenizer, one prompt of **exactly 2,048 tokens** after the chat template (the admission cap of section 7), built from a fixed handwritten passage repeated and cut, stored as ids and hashed with the file above. A batch is that prompt repeated, so no padding reduces the load.
+
+| Sizing run | Prompt | Generation |
 |---|---|---|
-| Load without repository code | None | No |
-| G-DTYPE-M0 (section 3) | None; before any generation | No |
-| Precision (a finite run) and the numerical check | "32 fixed prompts" (section 7); their source is not stated | No, **if** the 32 are written for the gate, drawn from no generator, pool or public set, and hashed before the gate. This addendum requires that |
-| Template rendering and token ids | "The fixed example", against a hand-checked sequence (section 7) | No, on the same condition |
-| Memory at batch size 1 (section 10.1, MEMORY) | Not stated | No, on a synthetic prompt |
-| Batch size per (model, mode) | "The longest admitted prompt plus the token limit" (section 7) | No, **if** sized on a synthetic prompt at the admission cap of 2,048 tokens generated to 1,024 new tokens. That is the upper bound of what the rule names, not the same quantity (section 9, row 6) |
-| **Repeat identity** | **64 tuning items, twice** | **Yes. It waits.** It also needs the fixed batch size and a prompt format |
+| MEMORY at batch size 1 (section 10.1) | 2,048 tokens | 1,024 new tokens |
+| Batch size, worked mode | 2,048 tokens | 1,024 new tokens (section 7: the largest candidate) |
+| Batch size, direct mode | 2,048 tokens | 32 new tokens |
 
-So loading, G-DTYPE-M0, the finite run and numerical check, the template check and the memory and batch sizing can run once this addendum is approved and section 13's other needs for G-load hold (I0-b; D0b, done for the models; G-gen's record of record; the memory numbers of choice 10). Repeat identity waits for the rule on M0 items to lift, and G-load is not complete until it has run. No output of any of these steps is scored against an answer.
+Each is forced to full length: `min_new_tokens` equal to `max_new_tokens`, with the end-of-sequence tokens suppressed. **This is a sizing-only setting: no scored run and no other gate uses it**, the text produced is never scored, and the setting is written in the record of each sizing run. Peak memory is read as section 10.1 specifies.
+
+| G-load step (section 13) | Prompts | M0 item? |
+|---|---|---|
+| Load without repository code; G-DTYPE-M0 | None | No |
+| Finite run and numerical check | The 32 fixed prompts, 64 new tokens | No |
+| Template rendering and token ids | The fixed template example | No |
+| Memory at batch size 1; batch sizes | The synthetic sizing prompts | No |
+| **Repeat identity** | **64 tuning items, twice** | **Yes. It waits** |
+
+No output of any step is scored against an answer. G-load is not complete until repeat identity has run.
 
 ## 8. Decisions that remain the human lead's
 
-1. **Approval of this addendum.** (a) Approve as drafted; (b) approve with changes; (c) leave section 5 as written. Recommended: (a) after one independent check by `arbor-auditor`.
-2. **Would float16 ever be acceptable in M0?** (a) Never: "a minimum of BF16" means bfloat16 or float32 (reading 2); (b) acceptable as a fallback he rules on if bfloat16 fails (reading 1); (c) decide only if the stop of section 2 happens. Recommended: (a), which agrees with ADR-0034 draft 12; the stop of section 2 holds under all three.
-3. **The principle of the exceptions list.** (a) As section 3 point 3: fixed in the configuration from the architectures' code before the gate; integer or boolean buffers and floating buffers wider than bfloat16 only; no parameter, no float16; (b) no exception at all for a floating tensor, so a float32 buffer is a refusal and returns to him; (c) another rule. Recommended: (a).
+1. **Approval of this addendum.** (a) As drafted; (b) with changes; (c) leave section 5 as written. Recommended: (a). It covers the load recipe, the fixed-prompt definition and the 64 new tokens of section 7 unless he says otherwise. It does not decide items 2 to 7.
+2. **Would float16 ever be acceptable in M0?** (a) Never: "a minimum of BF16" means bfloat16 or float32; (b) acceptable as a fallback he rules on if bfloat16 fails; (c) decided only if the stop of section 2 happens. Recommended: (a), which agrees with ADR-0034 draft 12. **Coupling:** under any answer float16 is outside the admitted set today and the stop of section 2 holds. Under (a) that is the registered rule. Under (b) or (c) a float16 run would need its own amendment first (the admitted set, the recipe, the gate, the test of section 4), approved by him before any float16 load.
+3. **The exception.** (a) Exactly the one listed float32 `inv_freq` per model, at its exact dtype, device, shape and values; changes return to him; (b) no exception, which no model can meet without the cast that 3.1 forbids; (c) another rule. Recommended: (a).
+4. **A pass criterion for the numerical check, decided before G-load observes any agreement rate.** (a) None, as ADR-0033 has it: finiteness only, agreement descriptive. (b) Exact token agreement over the 64 new tokens on all 32 prompts for the models up to 1.5B (against CPU float32), and a stated minimum agreement rate for the two larger ones (against CPU bfloat16). (c) A tolerance on the largest logit difference at the first generated position. (d) **Recommended, the least favourable to passing that the drafter can defend physically:** for all four models, exact agreement on all 32 prompts, except that a prompt's first differing token is admitted only where the CPU reference's own gap between its two highest logits at that position is at most two bfloat16 units in the last place at the higher logit's magnitude (0.25 for a logit between 16 and 32); tokens after a first difference are not compared. A failure is a stop that returns to him with the positions and gaps, never an automatic outcome. Reasons: exact agreement is not guaranteed even for a correct kernel, because bfloat16 activations differ from float32 ones by design and a near-tie can flip, so (b)'s exact clause can fail for a benign reason, and the drafter has no basis for a minimum rate in (b). The tolerance in (d) follows from the format's resolution; nothing has been measured, and rounding accumulated over 24 to 40 layers may exceed it. **The number is his.** It may not be set or changed after an agreement rate has been seen.
+5. **Sizing at the cap (departure 6) and the MEMORY prompt.** Batch sizes and the batch-1 MEMORY reading taken on the synthetic 2,048-token prompts of section 7, forced to full length. This can give a smaller batch size than "the longest admitted prompt" would, never a larger one, and it fixes a parameter that every later stage uses. (a) As drafted; (b) wait for a pool-based reading, which ADR-0033's own order does not allow before F. Recommended: (a).
+6. **Running part of G-load first (departure 8).** Loading, G-DTYPE-M0, the finite run and numerical check, the template check and the sizing may run while repeat identity waits. (a) Yes; (b) G-load runs only whole. Recommended: (a); none of those steps touches an M0 item.
+7. **The memory numbers of choice 10** (34 GiB peak, 24 GiB in the batch rule, 4 GiB free). They are still marked PROPOSED in the configuration, and no record of his confirmation was found by the drafter or by check 1. The memory and batch steps wait for it; loading, G-DTYPE-M0 and the numerical check do not use them. Recommended: confirm as proposed.
 
-## 9. Departures from ADR-0033 as written
+## 9. Facts carried in from check 1 [C1]
+
+Not re-read by the drafter. All upcasts below are to float32, which is at or above BF16 and consistent with his rule; they are known behaviour of the pinned library, recorded here so that no gate discovers them.
+
+| Fact | file:line |
+|---|---|
+| One buffer per class: `model.rotary_emb.inv_freq`, non-persistent | `transformers/models/qwen2/modeling_qwen2.py:290`; `transformers/models/glm4/modeling_glm4.py:309` |
+| It is created as float32 whatever the default dtype; the load leaves buffers that are not in the checkpoint untouched | `transformers/modeling_rope_utils.py:131`; `transformers/modeling_utils.py:1287, 659` |
+| No position-id, mask, integer or boolean buffer | qwen2 `:350-357, 371-376`; glm4 `:387-394, 396-403` |
+| RMSNorm computes in float32 and casts back | qwen2 `:196-201`; glm4 `:281-286` |
+| Rotary cos and sin are computed in float32 under `autocast(enabled=False)`, then cast to bfloat16; on MPS the context is opened for `cpu` | qwen2 `:296-306`; glm4 `:315-325` |
+| `generate()` takes the greedy choice from a float32 copy of the last logits | `transformers/generation/utils.py:2800, 2831` |
+| Eager attention would take its softmax in float32; this applies only if eager attention were pinned | qwen2 `:114`; glm4 `:145` |
+| SDPA attention, the library's default, has no cast; the MPS kernel's internal precision cannot be seen | `transformers/modeling_utils.py:2696`; `transformers/integrations/sdpa_attention.py:96-104` |
+| The default autocast dtype on MPS is float16 | `addendum2_review1/probe_torch_flags.out.txt` |
+| `get_float32_matmul_precision` affects CUDA only | `torch/__init__.py:1536` |
+
+## 10. Departures from ADR-0033 as written
 
 | # | Text as written | What the addendum does | Whose call |
 |---|---|---|---|
-| 1 | Section 5: "the checkpoint's published half precision" | Names it: bfloat16 on MPS, or wider only by his ruling | Human lead (decision 1) |
-| 2 | Section 5, step (2): float16 on MPS for every system if bfloat16 fails | Withdrawn as automatic; the lead stops and returns to him | Human lead (decisions 1, 2) |
-| 3 | Section 5, step (3): "No further fallback" | Kept for the lead; the options are listed for him with their costs | Human lead |
-| 4 | Section 10.1, PRECISION: "Section 5's precision order ends without a finite run" | Assigned only by his ruling after the stop, or after an option he chose also fails | Human lead (decision 1) |
-| 5 | Section 13, G-load: "precision" with no dtype verification from tensors; frozen items name no dtype key | Adds gate G-DTYPE-M0, the run-time checks, the configuration keys and two tests | Human lead (decisions 1, 3) |
-| 6 | Section 7: batch size at "the longest admitted prompt plus the token limit" | For the early steps, sized on a synthetic prompt at the 2,048-token cap. This can give a smaller batch size than the text as written | Human lead, on the lead's recommendation |
-| 7 | Section 7: "32 fixed prompts", "the fixed example", source unstated | Required not to be M0 items, and hashed before the gate | Lead; disclosed to him |
-| 8 | Section 13: G-load as one stage | Its steps that touch no M0 item may run first; repeat identity waits; G-load's record is complete only with it | Human lead |
-| 9 | Section 7, numerical check: reference precisions | None; stated to be inside his rule | — |
+| 1 | Section 5: "the checkpoint's published half precision" | Names it: bfloat16 on MPS; admitted set {bfloat16, float32} | Human lead (decision 1) |
+| 2 | Section 5, step (2): float16 for every system if bfloat16 fails | Withdrawn as automatic; the lead stops and returns to him | Human lead (decisions 1, 2) |
+| 3 | Section 5, step (3): "No further fallback" | Kept for the lead; the options are listed for him | Human lead |
+| 4 | Section 10.1, PRECISION | Assigned only by his ruling after the stop, or after an option he chose also fails | Human lead (decision 1) |
+| 5 | Section 13, G-load: no dtype verification; frozen items name no dtype key | Adds the load recipe, G-DTYPE-M0, the run-time checks, the keys and the tests | Human lead (decisions 1, 3) |
+| 6 | Section 7: batch size at "the longest admitted prompt plus the token limit"; section 10.1: MEMORY "at batch size 1", prompt unstated | Synthetic prompts at the 2,048-token cap, forced to full length | Human lead (decision 5) |
+| 7 | Section 7: "32 fixed prompts", "the fixed example"; no number of new tokens | Defined in section 7; 64 new tokens | Human lead (decision 1) |
+| 8 | Section 13: G-load as one stage | Steps that touch no M0 item may run first; repeat identity waits | Human lead (decision 6) |
+| 9 | Section 7, numerical check: finiteness is the only criterion | Unchanged unless he registers one; stated as not sufficient by itself | Human lead (decision 4) |
+| 10 | Section 7, generation config: the listed fields | Adds `disable_compile=True` | Human lead (decision 1) |
 
-## 10. What the drafter could not settle from ADR-0033's text
+## 11. What must be defined or decided before G-load can run
 
-1. What the 32 fixed prompts and the fixed example are, and who writes them.
-2. Which prompt "the longest admitted prompt" is at G-load: the development pools are generated at F, after G-load, so only the tuning draw or the 2,048-token cap is available then.
-3. Whether the pinned library's classes hold any buffer at a dtype other than the parameters' on the real load path. Not read by the drafter; it is settled from the library's code at I0-b (section 3, point 3).
-4. Whether the human lead has confirmed the memory numbers of choice 10, which G-load's memory steps need. Not found in the records read.
-5. The numerical check has no registered threshold on agreement; a low agreement rate with finite values passes as written. Noted, not changed.
-6. Whether bfloat16 on MPS runs these four models at all under `torch` 2.8.0. Not known; the gate decides.
+1. The fixed prompts file of section 7, written, committed and hashed before the first real-model load.
+2. The load recipe and the exception list (section 3), in the configuration.
+3. The value of `attn_implementation`: section 7 pins "one value for every model" and names none. The library's default is SDPA [C1]. It is part of the recipe and must be written in the configuration before the first load; the lead proposes it and discloses it to him.
+4. Decision 4 (the criterion of the numerical check), before any agreement rate is observed.
+5. The synthetic sizing prompts (section 7) and decision 5.
+6. His confirmation of choice 10's memory numbers, before the memory and batch steps (decision 7).
+7. Decision 6, for any step to run ahead of repeat identity.
+8. Section 13's other needs for G-load: I0-b; G-gen's record of record.
+
+Still not known, and for the gate to find: whether bfloat16 on MPS runs these four models at all under `torch` 2.8.0.
+
+## 12. Response to check 1
+
+| Finding | Status | Where |
+|---|---|---|
+| R1 exceptions pass a degraded load | APPLIED: exact dtype, device, shape and values; closed list of one; fixed recipe with no cast; D0a's run named as the cast recipe | 3.1; 3.2 point 3 |
+| R2 float16 pre-empted | APPLIED: his words stated; admitted set defined; the test's refusal tied to decision 2 (a); the amendment needed otherwise stated | 1; 4; 8 (2) |
+| R3 logits record | APPLIED: `outputs.logits` bfloat16 and the float32 selection copy, both recorded and required | 3.3 |
+| R4 static test would always refuse | APPLIED: repository's own code only; library covered at run time | 3.2 point 5; 3.3 |
+| R5 numerical check has no criterion | APPLIED: stated as not sufficient by itself; decision 4 with a recommendation | 3.4; 8 (4) |
+| R6 sizing prompts underspecified | APPLIED | 7; 8 (5) |
+| R7 decisions list incomplete | APPLIED: decisions 4 to 7 and the coupling under 2 | 8 |
+| N1 float16 conversion wording | APPLIED | 2, option A |
+| N2 exception classes | APPLIED: no class, one named tensor | 3.2 point 3 |
+| N3 matmul flag vacuous | APPLIED | 3.3; 9 |
+| N4 tie by identity | APPLIED | 3.2 point 4 |
+| N5 what the gate cannot see | APPLIED; cache dtype recorded | 3.3; 3.4 |
+| N6 who classifies a refusal | APPLIED | 3.2 points 3 and 7 |
+| N7 withdrawal complete | No change needed; recorded | 6 |
+| N8 arithmetic confirmed; load transient | APPLIED (the transient, as an unmeasured upper bound) | 2, option B |
+
+Added by the drafter beyond the check, each stricter: the bit-for-bit value test of `inv_freq` (3.2 point 3); `local_files_only=True` in the recipe, on the coordinator's brief.
 
 Astra review: NOT_PERFORMED
