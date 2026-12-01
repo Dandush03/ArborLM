@@ -1,0 +1,62 @@
+ADR-0037 draft 2 -- d2_stop_rule.py -- exact arithmetic under a stated idealisation; nothing measured
+
+P(first batch of 24 yields fewer than 4 groups):
+  y=0.03: 0.995  y=0.05: 0.970  y=0.08: 0.879  y=0.12: 0.676  y=0.15: 0.505  y=0.2: 0.264  y=0.25: 0.115  y=0.3: 0.042  y=0.4: 0.004
+
+Draft 1's printed figure, P(Binomial(240, y) >= 40), which ignores the rule's own stops:
+  y=0.03: 0.000  y=0.05: 0.000  y=0.08: 0.000  y=0.12: 0.020  y=0.15: 0.259  y=0.2: 0.917  y=0.25: 0.999  y=0.3: 1.000  y=0.4: 1.000
+
+== futility factor: 0.40 ==
+yield | P(40 groups reached) | P(stop after batch 1) | P(futility stop) | P(ceiling, short) | expected procedures written
+0.03  | 0.000 | 0.995 | 0.005 | 0.000 | 25
+0.05  | 0.000 | 0.970 | 0.030 | 0.000 | 29
+0.08  | 0.000 | 0.879 | 0.120 | 0.001 | 45
+0.12  | 0.013 | 0.676 | 0.236 | 0.075 | 87
+0.15  | 0.170 | 0.505 | 0.129 | 0.196 | 126
+0.2   | 0.693 | 0.264 | 0.005 | 0.038 | 158
+0.25  | 0.885 | 0.115 | 0.000 | 0.000 | 153
+0.3   | 0.958 | 0.042 | 0.000 | 0.000 | 139
+0.4   | 0.996 | 0.004 | 0.000 | 0.000 | 111
+
+== futility factor: 0.20 ==
+yield | P(40 groups reached) | P(stop after batch 1) | P(futility stop) | P(ceiling, short) | expected procedures written
+0.03  | 0.000 | 0.995 | 0.005 | 0.000 | 24
+0.05  | 0.000 | 0.970 | 0.030 | 0.000 | 26
+0.08  | 0.000 | 0.879 | 0.121 | 0.000 | 33
+0.12  | 0.009 | 0.676 | 0.309 | 0.005 | 62
+0.15  | 0.141 | 0.505 | 0.331 | 0.024 | 103
+0.2   | 0.667 | 0.264 | 0.061 | 0.008 | 154
+0.25  | 0.883 | 0.115 | 0.001 | 0.000 | 153
+0.3   | 0.958 | 0.042 | 0.000 | 0.000 | 139
+0.4   | 0.996 | 0.004 | 0.000 | 0.000 | 111
+
+== futility factor: cp90 ==
+yield | P(40 groups reached) | P(stop after batch 1) | P(futility stop) | P(ceiling, short) | expected procedures written
+0.03  | 0.000 | 0.995 | 0.005 | 0.000 | 24
+0.05  | 0.000 | 0.970 | 0.030 | 0.000 | 25
+0.08  | 0.000 | 0.879 | 0.121 | 0.000 | 31
+0.12  | 0.009 | 0.676 | 0.310 | 0.005 | 56
+0.15  | 0.134 | 0.505 | 0.339 | 0.022 | 96
+0.2   | 0.656 | 0.264 | 0.073 | 0.007 | 151
+0.25  | 0.882 | 0.115 | 0.003 | 0.000 | 153
+0.3   | 0.958 | 0.042 | 0.000 | 0.000 | 139
+0.4   | 0.996 | 0.004 | 0.000 | 0.000 | 111
+
+== futility factor: none ==
+yield | P(40 groups reached) | P(stop after batch 1) | P(futility stop) | P(ceiling, short) | expected procedures written
+0.03  | 0.000 | 0.995 | 0.000 | 0.005 | 25
+0.05  | 0.000 | 0.970 | 0.000 | 0.030 | 30
+0.08  | 0.000 | 0.879 | 0.000 | 0.121 | 50
+0.12  | 0.013 | 0.676 | 0.000 | 0.311 | 94
+0.15  | 0.170 | 0.505 | 0.000 | 0.325 | 129
+0.2   | 0.693 | 0.264 | 0.000 | 0.043 | 158
+0.25  | 0.885 | 0.115 | 0.000 | 0.000 | 153
+0.3   | 0.958 | 0.042 | 0.000 | 0.000 | 139
+0.4   | 0.996 | 0.004 | 0.000 | 0.000 | 111
+
+Procedures to write for 40 groups in expectation, 40 / y:
+  y=0.03: 1333  y=0.05: 800  y=0.08: 500  y=0.12: 333  y=0.15: 267  y=0.2: 200  y=0.25: 160  y=0.3: 133  y=0.4: 100
+
+Supply test, section 0: the survivors needed for 40 registered groups if a share q of accepted
+descriptions later passes every gate (q is unknown; 67/82 = 0.817 is M0's fresh-run pass, an upper bound):
+  q=1.0: 40  q=0.817: 49  q=0.65: 62  q=0.5: 80  q=0.4: 100
