@@ -1,0 +1,21 @@
+{
+  "id": "template_example",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You help people tidy their homes, and you answer in short, friendly sentences."
+    },
+    {
+      "role": "user",
+      "content": "I'm arranging my books on a single shelf, and I have novels, cookbooks, and one café guidebook. Where should I start?"
+    },
+    {
+      "role": "assistant",
+      "content": "Start by putting the tallest books at one end, then group the cookbooks together. The novels can fill the middle, perhaps sorted by author."
+    },
+    {
+      "role": "user",
+      "content": "That's helpful, but what about the small paperbacks that keep falling over?"
+    }
+  ]
+}

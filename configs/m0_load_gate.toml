@@ -1,0 +1,202 @@
+# M0 stage G-load, item-free steps: configuration of the load gate (ADR-0033 with its APPROVED addendum 2).
+#
+# NEW file; configs/m0_reference_models.toml is not edited. At the freeze (stage F) the keys listed in
+# studies/m0/loadgate/NOTES.md section 5 are to be merged into that file (addendum 2 section 4).
+# Each value carries the section it comes from. Values marked PROPOSED-BY-IMPLEMENTER are not in the ADR or
+# the addendum and are the lead's to confirm. Nothing here is a result. Self-checked: not independent
+# review, not Astra validation, not human approval.
+
+[meta]
+adr = "ADR-0033"
+addendum = "ADR-0033 addendum 2 (precision), approved by the human lead 2026-12-01 as draft 3 (HUMAN_LEAD_WORDS_21.md)"
+status = "approved text; values below copied from it; header facts and generation-config fields read from files on disk"
+
+[stack]
+# Addendum 2 section 1 item 1 and section 4: the admitted set.
+admitted_dtypes = ["bfloat16", "float32"]
+# Addendum 2 section 3.1 and decision 8: pinned explicitly for every model, MPS system and CPU reference alike.
+attn_implementation = "sdpa"
+# Addendum 2 section 3.3: autocast off for mps and cpu.
+autocast = false
+# Addendum 2 section 3.3: recorded; vacuous on MPS and CPU (torch docstring: CUDA only).
+float32_matmul_precision = "highest"
+# Addendum 2 section 3.3 and ADR-0033 section 7 (generation config): no compilation.
+disable_compile = true
+# ADR-0033 section 5 (repository code, network) and addendum 2 section 3.1.
+trust_remote_code = false
+local_files_only = true
+hf_hub_offline = true
+mps_fallback_env_must_be_unset = true
+# Addendum 2 section 3.1: the load recipe's arguments, in words (load.py LOAD_KWARGS holds them as code).
+load_recipe = "from_pretrained(<local path>, dtype=<bfloat16 | float32 for the CPU reference>, trust_remote_code=False, local_files_only=True, attn_implementation=\"sdpa\"), then .to(\"mps\") with no dtype argument (system only); eval()"
+# ADR-0033 section 7: left padding, batches by stable sort on prompt length.
+padding_side = "left"
+
+[numerical_check]
+# ADR-0033 section 7 (check at G-load; reference CPU float32 up to 1.5B, CPU bfloat16 for larger).
+# Addendum 2 section 7: 32 fixed prompts, 64 new tokens, batch size 1 (design values proposed there,
+# approved with the addendum). Addendum 2 section 8 decision 4(d): 2 units, in the checker's wording.
+n_prompts = 32
+new_tokens = 64
+batch_size = 1
+tolerance_units = 2
+unit_definition = "u = 2^(floor(log2|max(r)|) - 7) on the float32 value max(r); u = 2^-133 if max(r) = 0"
+system_device = "mps"
+system_dtype = "bfloat16"
+
+[memory]
+# ADR-0033 section 14 (caps) and section 10.1 (MEMORY: the peak of ri_lifetime_max_phys_footprint).
+# Confirmed by the human lead 2026-12-01 (HUMAN_LEAD_WORDS_21.md, "the lead's reading": choice 10's memory numbers).
+peak_gib = 34
+batch_gib = 24
+free_margin_gib = 4
+
+[sizing]
+# Addendum 2 section 7: synthetic prompt of exactly 2,048 tokens after the chat template (the admission
+# cap, ADR-0033 section 7); 1,024 new tokens for the MEMORY run and for worked mode; 32 for direct mode.
+prompt_tokens = 2048
+memory_new_tokens = 1024
+worked_new_tokens = 1024
+direct_new_tokens = 32
+force_length = "min_new_tokens = max_new_tokens on a separate generation-config object; no suppress_tokens"
+
+[scored_generation_config]
+# ADR-0033 section 7 (generation config) and addendum 2 section 3.3. Built per model by
+# genconfig.build_scored_config from the model's listed ids below. Every Qwen shipped default is
+# neutralised explicitly: do_sample=False (shipped: true), temperature/top_p/top_k unset (shipped 0.7,
+# 0.8, 20), repetition_penalty=1.0 (shipped 1.1 for 0.5B and 1.5B, 1.05 for 7B, per their generation_config.json;
+# GLM-4-9B-0414 ships no sampling parameters).
+do_sample = false
+num_beams = 1
+repetition_penalty = 1.0
+temperature = "unset"
+top_p = "unset"
+top_k = "unset"
+min_new_tokens = "unset (scored calls); equal to max_new_tokens only in sizing runs"
+min_length = 0
+disable_compile = true
+use_model_defaults = false
+ignored_by_fingerprint = ["max_length", "max_new_tokens", "output_logits", "return_dict_in_generate"]
+
+[models.qwen25_0p5b]
+repo = "Qwen/Qwen2.5-0.5B-Instruct"                          # fetch_plan_set_b.json
+revision = "7ae557604adf67be50417f59c2c2f167def9a775"         # fetch_plan_set_b.json (full 40-character pin)
+local_path = "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775"
+expected_class = "Qwen2ForCausalLM"            # transformers class; addendum 2 section 3.2 point 5 (census)
+expected_model_type = "qwen2"        # ADR-0033 section 5 (model_type built into the pinned library)
+dtype_of_record = "bfloat16"             # addendum 2 section 1 item 3
+device_of_record = "mps"                 # addendum 2 section 1 item 3
+attn_implementation = "sdpa"             # addendum 2 section 3.1, decision 8
+tied_output_head = true   # addendum 2 section 3.2 point 4 (SV)
+header_tensor_count = 290            # addendum 2 section 3.2 point 4; headers on disk re-read
+header_parameter_count = 494032768
+header_listing_sha256 = "30cc75bcd116a6a650a54c2de9dfe1c8b7fa6ee85df5e764bb74619e31e34572"   # sha256 of sorted 'name TAB DTYPE TAB shape' lines (common.header_facts)
+cpu_reference_dtype = "float32"       # ADR-0033 section 7: float32 up to 1.5B, bfloat16 for larger
+cpu_reference_device = "cpu"
+eos_token_ids = [151645, 151643]   # generation_config.json at the pin (text read), ADR-0033 section 7
+pad_token_id = 151643
+bos_token_id = 151643
+generation_config_json_sha256 = "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+scored_config_fingerprint_sha256 = "4a1a4a4ad09fa3e4b67575c63fe386b3cbb22106e32950853921125e5a6ae34e"   # genconfig.frozen_scored_fingerprint; computed by this code, checked by a test
+census_allowed = ["Qwen2ForCausalLM", "Qwen2Model", "Qwen2DecoderLayer", "Qwen2Attention", "Qwen2MLP", "Qwen2RMSNorm", "Qwen2RotaryEmbedding", "ModuleList", "Linear", "Embedding", "SiLUActivation"]
+
+[[models.qwen25_0p5b.allowed_dtype_exceptions]]
+# Addendum 2 section 3.2 point 3: closed list, one entry per model, exact dtype, device, shape and values.
+name = "model.rotary_emb.inv_freq"
+kind = "buffer"
+dtype = "torch.float32"
+device_system = "mps"
+device_cpu_reference = "cpu"
+shape = [32]
+
+[models.qwen25_1p5b]
+repo = "Qwen/Qwen2.5-1.5B-Instruct"                          # fetch_plan_set_b.json
+revision = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"         # fetch_plan_set_b.json (full 40-character pin)
+local_path = "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+expected_class = "Qwen2ForCausalLM"            # transformers class; addendum 2 section 3.2 point 5 (census)
+expected_model_type = "qwen2"        # ADR-0033 section 5 (model_type built into the pinned library)
+dtype_of_record = "bfloat16"             # addendum 2 section 1 item 3
+device_of_record = "mps"                 # addendum 2 section 1 item 3
+attn_implementation = "sdpa"             # addendum 2 section 3.1, decision 8
+tied_output_head = true   # addendum 2 section 3.2 point 4 (SV)
+header_tensor_count = 338            # addendum 2 section 3.2 point 4; headers on disk re-read
+header_parameter_count = 1543714304
+header_listing_sha256 = "31158ea622a46d8b304e3c143c0ca8c3e31d97b61ed95f8809ca71b2d86e4507"   # sha256 of sorted 'name TAB DTYPE TAB shape' lines (common.header_facts)
+cpu_reference_dtype = "float32"       # ADR-0033 section 7: float32 up to 1.5B, bfloat16 for larger
+cpu_reference_device = "cpu"
+eos_token_ids = [151645, 151643]   # generation_config.json at the pin (text read), ADR-0033 section 7
+pad_token_id = 151643
+bos_token_id = 151643
+generation_config_json_sha256 = "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+scored_config_fingerprint_sha256 = "4a1a4a4ad09fa3e4b67575c63fe386b3cbb22106e32950853921125e5a6ae34e"   # genconfig.frozen_scored_fingerprint; computed by this code, checked by a test
+census_allowed = ["Qwen2ForCausalLM", "Qwen2Model", "Qwen2DecoderLayer", "Qwen2Attention", "Qwen2MLP", "Qwen2RMSNorm", "Qwen2RotaryEmbedding", "ModuleList", "Linear", "Embedding", "SiLUActivation"]
+
+[[models.qwen25_1p5b.allowed_dtype_exceptions]]
+# Addendum 2 section 3.2 point 3: closed list, one entry per model, exact dtype, device, shape and values.
+name = "model.rotary_emb.inv_freq"
+kind = "buffer"
+dtype = "torch.float32"
+device_system = "mps"
+device_cpu_reference = "cpu"
+shape = [64]
+
+[models.qwen25_7b]
+repo = "Qwen/Qwen2.5-7B-Instruct"                          # fetch_plan_set_b.json
+revision = "a09a35458c702b33eeacc393d103063234e8bc28"         # fetch_plan_set_b.json (full 40-character pin)
+local_path = "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28"
+expected_class = "Qwen2ForCausalLM"            # transformers class; addendum 2 section 3.2 point 5 (census)
+expected_model_type = "qwen2"        # ADR-0033 section 5 (model_type built into the pinned library)
+dtype_of_record = "bfloat16"             # addendum 2 section 1 item 3
+device_of_record = "mps"                 # addendum 2 section 1 item 3
+attn_implementation = "sdpa"             # addendum 2 section 3.1, decision 8
+tied_output_head = false   # addendum 2 section 3.2 point 4 (SV)
+header_tensor_count = 339            # addendum 2 section 3.2 point 4; headers on disk re-read
+header_parameter_count = 7615616512
+header_listing_sha256 = "3b23bd87f7c96accc16461b01aace308ec1ccc23f87539dd006b4dfd7b12d1be"   # sha256 of sorted 'name TAB DTYPE TAB shape' lines (common.header_facts)
+cpu_reference_dtype = "bfloat16"       # ADR-0033 section 7: float32 up to 1.5B, bfloat16 for larger
+cpu_reference_device = "cpu"
+eos_token_ids = [151645, 151643]   # generation_config.json at the pin (text read), ADR-0033 section 7
+pad_token_id = 151643
+bos_token_id = 151643
+generation_config_json_sha256 = "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f"
+scored_config_fingerprint_sha256 = "4a1a4a4ad09fa3e4b67575c63fe386b3cbb22106e32950853921125e5a6ae34e"   # genconfig.frozen_scored_fingerprint; computed by this code, checked by a test
+census_allowed = ["Qwen2ForCausalLM", "Qwen2Model", "Qwen2DecoderLayer", "Qwen2Attention", "Qwen2MLP", "Qwen2RMSNorm", "Qwen2RotaryEmbedding", "ModuleList", "Linear", "Embedding", "SiLUActivation"]
+
+[[models.qwen25_7b.allowed_dtype_exceptions]]
+# Addendum 2 section 3.2 point 3: closed list, one entry per model, exact dtype, device, shape and values.
+name = "model.rotary_emb.inv_freq"
+kind = "buffer"
+dtype = "torch.float32"
+device_system = "mps"
+device_cpu_reference = "cpu"
+shape = [64]
+
+[models.glm4_9b]
+repo = "zai-org/GLM-4-9B-0414"                          # fetch_plan_set_b.json
+revision = "645b8482494e31b6b752272bf7f7f273ef0f3caf"         # fetch_plan_set_b.json (full 40-character pin)
+local_path = "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf"
+expected_class = "Glm4ForCausalLM"            # transformers class; addendum 2 section 3.2 point 5 (census)
+expected_model_type = "glm4"        # ADR-0033 section 5 (model_type built into the pinned library)
+dtype_of_record = "bfloat16"             # addendum 2 section 1 item 3
+device_of_record = "mps"                 # addendum 2 section 1 item 3
+attn_implementation = "sdpa"             # addendum 2 section 3.1, decision 8
+tied_output_head = false   # addendum 2 section 3.2 point 4 (SV)
+header_tensor_count = 523            # addendum 2 section 3.2 point 4; headers on disk re-read
+header_parameter_count = 9400279040
+header_listing_sha256 = "a855d71f43084f1aad72cbec7d12758dda2884f2ff2ccef5f502380c04df7b4b"   # sha256 of sorted 'name TAB DTYPE TAB shape' lines (common.header_facts)
+cpu_reference_dtype = "bfloat16"       # ADR-0033 section 7: float32 up to 1.5B, bfloat16 for larger
+cpu_reference_device = "cpu"
+eos_token_ids = [151329, 151336, 151338]   # generation_config.json at the pin (text read), ADR-0033 section 7
+pad_token_id = 151329
+generation_config_json_sha256 = "56ee0be8c595f22a6a80a822096533e10455fcd1e859e0fc36a6e760088147fa"
+scored_config_fingerprint_sha256 = "72a8cf20e2c4717dd43596ba7ba6fa0f7f46bde711a4c07f27cd4c92d991c14c"   # genconfig.frozen_scored_fingerprint; computed by this code, checked by a test
+census_allowed = ["Glm4ForCausalLM", "Glm4Model", "Glm4DecoderLayer", "Glm4Attention", "Glm4MLP", "Glm4RMSNorm", "Glm4RotaryEmbedding", "ModuleList", "Linear", "Embedding", "SiLUActivation"]
+
+[[models.glm4_9b.allowed_dtype_exceptions]]
+# Addendum 2 section 3.2 point 3: closed list, one entry per model, exact dtype, device, shape and values.
+name = "model.rotary_emb.inv_freq"
+kind = "buffer"
+dtype = "torch.float32"
+device_system = "mps"
+device_cpu_reference = "cpu"
+shape = [32]

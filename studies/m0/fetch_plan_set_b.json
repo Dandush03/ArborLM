@@ -1,0 +1,525 @@
+{
+ "schema": "m0-fetch-plan-set-b/1",
+ "note": "Built by studies/m0/build_fetch_plan_set_b.py from pins.json. Not a success statement. Astra review: NOT_PERFORMED",
+ "pins_json": "docs/reviews/adr-0033-m0-2026-11-20/source_verification_2026-11-30/pins.json",
+ "pins_json_sha256": "189b3e62a1029a7531e4bc89406c819124b1928569eae1707d74291087f32996",
+ "limit_bytes": 50000000000,
+ "start_cumulative": {
+  "total": 1814219880,
+  "components": {
+   "ledger of record (larger of main and claude/p10-i-s6-impl aa41a62)": 1502260446,
+   "M0 package rows (attempt 2 file of record, 14 wheels at full size)": 25958573,
+   "attempt 1's regex 2026.11.30 wheel (really transferred)": 297802,
+   "WikiText-2 (ADR-0033 choice 14)": 7030741,
+   "53 unowned uv-cache entries (owner unresolved)": 252068063,
+   "package-index metadata (owner unresolved)": 26368440,
+   "pre-fetch reads of the model repositories (source verification)": 235815
+  }
+ },
+ "dataset_allowance_bytes": 1000000000,
+ "ceiling_margin_bytes": 1000000000,
+ "models_total_bytes": 38162000477,
+ "m0_ceiling_bytes": 41976220357,
+ "ceiling_rule": "start + models + dataset allowance + 1 GB margin (the lead's reading of ADR-0033 section 4.1 rule 2)",
+ "dest_root": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models",
+ "allowed_hosts": [
+  "huggingface.co",
+  "us.aws.cdn.hf.co"
+ ],
+ "allowed_hosts_note": "huggingface.co: resolve URLs and API (307 on the same host); us.aws.cdn.hf.co: the weight redirect target seen in SOURCE_VERIFICATION.md section 5. Any other host is refused.",
+ "allowed_model_types": [
+  "qwen2",
+  "glm4"
+ ],
+ "file_count": 40,
+ "models": [
+  {
+   "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "listing_url": "https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775?recursive=true",
+   "expected_model_type": "qwen2",
+   "allowed_tokenizer_classes": [
+    "Qwen2Tokenizer"
+   ],
+   "total_bytes": 999597690,
+   "files": [
+    {
+     "path": "LICENSE",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/LICENSE",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/LICENSE",
+     "size": 11343,
+     "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "config.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/config.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/config.json",
+     "size": 659,
+     "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "0dbb161213629a23f0fc00ef286e6b1e366d180f",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "generation_config.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/generation_config.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/generation_config.json",
+     "size": 242,
+     "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "merges.txt",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/merges.txt",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/merges.txt",
+     "size": 1671839,
+     "sha256": null,
+     "sha256_source": "to be computed at fetch and recorded in the ledger",
+     "git_oid_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "model.safetensors",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/model.safetensors",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/model.safetensors",
+     "size": 988097824,
+     "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "d7db405a3f0d9bf1ba5bdd4e4211db8022ebe4eb",
+     "lfs": true,
+     "class": "weights"
+    },
+    {
+     "path": "tokenizer.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer.json",
+     "size": 7031645,
+     "sha256": null,
+     "sha256_source": "to be computed at fetch and recorded in the ledger",
+     "git_oid_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer_config.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer_config.json",
+     "size": 7305,
+     "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "vocab.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/vocab.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/vocab.json",
+     "size": 2776833,
+     "sha256": null,
+     "sha256_source": "to be computed at fetch and recorded in the ledger",
+     "git_oid_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+     "lfs": false,
+     "class": "config"
+    }
+   ]
+  },
+  {
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "listing_url": "https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306?recursive=true",
+   "expected_model_type": "qwen2",
+   "allowed_tokenizer_classes": [
+    "Qwen2Tokenizer"
+   ],
+   "total_bytes": 3098967011,
+   "files": [
+    {
+     "path": "LICENSE",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/LICENSE",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/LICENSE",
+     "size": 11343,
+     "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "config.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json",
+     "size": 660,
+     "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "f81ead14ab072d65a07817f83a3ee0e5a1890d10",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "generation_config.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/generation_config.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/generation_config.json",
+     "size": 242,
+     "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "merges.txt",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/merges.txt",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/merges.txt",
+     "size": 1671839,
+     "sha256": null,
+     "sha256_source": "to be computed at fetch and recorded in the ledger",
+     "git_oid_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "model.safetensors",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/model.safetensors",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/model.safetensors",
+     "size": 3087467144,
+     "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "9127f71e7314df0064f469223749e5f237e06463",
+     "lfs": true,
+     "class": "weights"
+    },
+    {
+     "path": "tokenizer.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer.json",
+     "size": 7031645,
+     "sha256": null,
+     "sha256_source": "to be computed at fetch and recorded in the ledger",
+     "git_oid_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer_config.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer_config.json",
+     "size": 7305,
+     "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "vocab.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/vocab.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/vocab.json",
+     "size": 2776833,
+     "sha256": null,
+     "sha256_source": "to be computed at fetch and recorded in the ledger",
+     "git_oid_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+     "lfs": false,
+     "class": "config"
+    }
+   ]
+  },
+  {
+   "repo": "Qwen/Qwen2.5-7B-Instruct",
+   "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "listing_url": "https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct/tree/a09a35458c702b33eeacc393d103063234e8bc28?recursive=true",
+   "expected_model_type": "qwen2",
+   "allowed_tokenizer_classes": [
+    "Qwen2Tokenizer"
+   ],
+   "total_bytes": 15242799511,
+   "files": [
+    {
+     "path": "LICENSE",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/LICENSE",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28/LICENSE",
+     "size": 11343,
+     "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "config.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/config.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28/config.json",
+     "size": 663,
+     "sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "0178295f88afc3c7f279ed284f961f8c1be00654",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "generation_config.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/generation_config.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28/generation_config.json",
+     "size": 243,
+     "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "0eb3c536657dcd12626e09eca4b6198c0cbcde1e",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "merges.txt",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/merges.txt",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28/merges.txt",
+     "size": 1671839,
+     "sha256": null,
+     "sha256_source": "to be computed at fetch and recorded in the ledger",
+     "git_oid_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "model-00001-of-00004.safetensors",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/model-00001-of-00004.safetensors",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28/model-00001-of-00004.safetensors",
+     "size": 3945441440,
+     "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "5e68dcea92e3696ddd4e1d44d9b420a31fe5622c",
+     "lfs": true,
+     "class": "weights"
+    },
+    {
+     "path": "model-00002-of-00004.safetensors",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/model-00002-of-00004.safetensors",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28/model-00002-of-00004.safetensors",
+     "size": 3864726352,
+     "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "e07e23d4595678a717aaad11eef9bc22056c284a",
+     "lfs": true,
+     "class": "weights"
+    },
+    {
+     "path": "model-00003-of-00004.safetensors",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/model-00003-of-00004.safetensors",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28/model-00003-of-00004.safetensors",
+     "size": 3864726424,
+     "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "114c07bb791bac8d2b32109b7729ef2f9a489dfe",
+     "lfs": true,
+     "class": "weights"
+    },
+    {
+     "path": "model-00004-of-00004.safetensors",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/model-00004-of-00004.safetensors",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28/model-00004-of-00004.safetensors",
+     "size": 3556377672,
+     "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "f4841c787f178938010ce784a3ec99e5568524b5",
+     "lfs": true,
+     "class": "weights"
+    },
+    {
+     "path": "model.safetensors.index.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/model.safetensors.index.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28/model.safetensors.index.json",
+     "size": 27752,
+     "sha256": null,
+     "sha256_source": "to be computed at fetch and recorded in the ledger",
+     "git_oid_sha1": "14d037fdda5a1311dcc0275003a7a370d84114e6",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "tokenizer.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/tokenizer.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28/tokenizer.json",
+     "size": 7031645,
+     "sha256": null,
+     "sha256_source": "to be computed at fetch and recorded in the ledger",
+     "git_oid_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/tokenizer_config.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28/tokenizer_config.json",
+     "size": 7305,
+     "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "vocab.json",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/vocab.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/Qwen__Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28/vocab.json",
+     "size": 2776833,
+     "sha256": null,
+     "sha256_source": "to be computed at fetch and recorded in the ledger",
+     "git_oid_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+     "lfs": false,
+     "class": "config"
+    }
+   ]
+  },
+  {
+   "repo": "zai-org/GLM-4-9B-0414",
+   "revision": "645b8482494e31b6b752272bf7f7f273ef0f3caf",
+   "listing_url": "https://huggingface.co/api/models/zai-org/GLM-4-9B-0414/tree/645b8482494e31b6b752272bf7f7f273ef0f3caf?recursive=true",
+   "expected_model_type": "glm4",
+   "allowed_tokenizer_classes": [
+    "PreTrainedTokenizer"
+   ],
+   "total_bytes": 18820636265,
+   "files": [
+    {
+     "path": "LICENSE",
+     "url": "https://huggingface.co/zai-org/GLM-4-9B-0414/resolve/645b8482494e31b6b752272bf7f7f273ef0f3caf/LICENSE",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf/LICENSE",
+     "size": 1064,
+     "sha256": "d08ac7b31e69ddf9845d56f2705325e69873f87b0b34b4bd53a3185428a784ae",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "cf2a38504aa4ec4e24fb6c606aee78c14918a78b",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "chat_template.jinja",
+     "url": "https://huggingface.co/zai-org/GLM-4-9B-0414/resolve/645b8482494e31b6b752272bf7f7f273ef0f3caf/chat_template.jinja",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf/chat_template.jinja",
+     "size": 1015,
+     "sha256": "db700f25fa300e53634c6fc78dee86b7fbd6d27e624edb855b18a4078c83a822",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "fdd583731de8bdf1830d38a3e34f7cd8f80605dd",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "config.json",
+     "url": "https://huggingface.co/zai-org/GLM-4-9B-0414/resolve/645b8482494e31b6b752272bf7f7f273ef0f3caf/config.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf/config.json",
+     "size": 689,
+     "sha256": "98794d8150da03ca7baec63208584810d01caf43427e376071c00e770f4b4fa7",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "9ecfae699d5973828d1915369265c15f26c175df",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "generation_config.json",
+     "url": "https://huggingface.co/zai-org/GLM-4-9B-0414/resolve/645b8482494e31b6b752272bf7f7f273ef0f3caf/generation_config.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf/generation_config.json",
+     "size": 160,
+     "sha256": "56ee0be8c595f22a6a80a822096533e10455fcd1e859e0fc36a6e760088147fa",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "fad97f31b18ab9c97c65a0361061784c9b6e4b81",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "model-00001-of-00004.safetensors",
+     "url": "https://huggingface.co/zai-org/GLM-4-9B-0414/resolve/645b8482494e31b6b752272bf7f7f273ef0f3caf/model-00001-of-00004.safetensors",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf/model-00001-of-00004.safetensors",
+     "size": 4984283160,
+     "sha256": "f428f8621a3b09c8dc85640d35b147fd52515c4de3eeed71a0bd24fe28a475e8",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "2a553138d4988d0afb4633d0dfd4fafc7db02eb1",
+     "lfs": true,
+     "class": "weights"
+    },
+    {
+     "path": "model-00002-of-00004.safetensors",
+     "url": "https://huggingface.co/zai-org/GLM-4-9B-0414/resolve/645b8482494e31b6b752272bf7f7f273ef0f3caf/model-00002-of-00004.safetensors",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf/model-00002-of-00004.safetensors",
+     "size": 4895274600,
+     "sha256": "5fe3a4f6c126a8f831df97dcd3436660b5e744f7307b84e8512d4847c369b359",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "7b7c38ca62b7d5edf9126de9845497b8afb9b7be",
+     "lfs": true,
+     "class": "weights"
+    },
+    {
+     "path": "model-00003-of-00004.safetensors",
+     "url": "https://huggingface.co/zai-org/GLM-4-9B-0414/resolve/645b8482494e31b6b752272bf7f7f273ef0f3caf/model-00003-of-00004.safetensors",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf/model-00003-of-00004.safetensors",
+     "size": 4895274616,
+     "sha256": "9716302a052d79c2750e3c98d34f4c4048871092831fc158cd89286513df83d9",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "d341f73c0c7144727c02fef16d298699f752d6b1",
+     "lfs": true,
+     "class": "weights"
+    },
+    {
+     "path": "model-00004-of-00004.safetensors",
+     "url": "https://huggingface.co/zai-org/GLM-4-9B-0414/resolve/645b8482494e31b6b752272bf7f7f273ef0f3caf/model-00004-of-00004.safetensors",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf/model-00004-of-00004.safetensors",
+     "size": 4025786080,
+     "sha256": "d81b5e2c294f5f2aecd6c82ae522f86a4ce25c00d24bab19bb41386ab6874de4",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "d9a3b2ebcc0f7972705a58017e58d346856aea3e",
+     "lfs": true,
+     "class": "weights"
+    },
+    {
+     "path": "model.safetensors.index.json",
+     "url": "https://huggingface.co/zai-org/GLM-4-9B-0414/resolve/645b8482494e31b6b752272bf7f7f273ef0f3caf/model.safetensors.index.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf/model.safetensors.index.json",
+     "size": 43614,
+     "sha256": null,
+     "sha256_source": "to be computed at fetch and recorded in the ledger",
+     "git_oid_sha1": "4249927b07765edc88b15824d344f46356be7089",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "special_tokens_map.json",
+     "url": "https://huggingface.co/zai-org/GLM-4-9B-0414/resolve/645b8482494e31b6b752272bf7f7f273ef0f3caf/special_tokens_map.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf/special_tokens_map.json",
+     "size": 601,
+     "sha256": null,
+     "sha256_source": "to be computed at fetch and recorded in the ledger",
+     "git_oid_sha1": "582da4ad333feaaa0c427b4678a3e48447ea932f",
+     "lfs": false,
+     "class": "config"
+    },
+    {
+     "path": "tokenizer.json",
+     "url": "https://huggingface.co/zai-org/GLM-4-9B-0414/resolve/645b8482494e31b6b752272bf7f7f273ef0f3caf/tokenizer.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf/tokenizer.json",
+     "size": 19966496,
+     "sha256": "76ebeac0d8bd7879ead7b43c16b44981f277e47225de2bd7de9ae1a6cc664a8c",
+     "sha256_source": "lfs.oid (listing)",
+     "git_oid_sha1": "4d1dde37a2715c11628fc84bf571976f9f80eb69",
+     "lfs": true,
+     "class": "config"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "url": "https://huggingface.co/zai-org/GLM-4-9B-0414/resolve/645b8482494e31b6b752272bf7f7f273ef0f3caf/tokenizer_config.json",
+     "dest": "/Users/daniellaloush/dandush03/ArborLM/data/m0/models/zai-org__GLM-4-9B-0414/645b8482494e31b6b752272bf7f7f273ef0f3caf/tokenizer_config.json",
+     "size": 4170,
+     "sha256": "e316474d867ad1f91165a12d90c73b27a7e0f9a1c9293831cca66c792bfe9a36",
+     "sha256_source": "computed from fetched bytes",
+     "git_oid_sha1": "b79e60cb8d3ae38f85f30f5740cab08f531749fa",
+     "lfs": false,
+     "class": "config"
+    }
+   ]
+  }
+ ]
+}
