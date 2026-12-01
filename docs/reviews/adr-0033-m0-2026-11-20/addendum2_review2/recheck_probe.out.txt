@@ -1,0 +1,19 @@
+== 1. inv_freq: library construction vs the draft's recomputation
+Qwen_Qwen2.5-0.5B-Instruct: buffers ['inv_freq']; dtype torch.float32; device cpu; shape [32]; bitwise == CPU recompute: True; after .to('mps') and back bitwise == CPU recompute: True; MPS recompute bitwise == CPU recompute: False (max abs diff 1.490e-08); bf16 round trip bitwise == : False
+Qwen_Qwen2.5-1.5B-Instruct: buffers ['inv_freq']; dtype torch.float32; device cpu; shape [64]; bitwise == CPU recompute: True; after .to('mps') and back bitwise == CPU recompute: True; MPS recompute bitwise == CPU recompute: False (max abs diff 2.980e-08); bf16 round trip bitwise == : False
+Qwen_Qwen2.5-7B-Instruct: buffers ['inv_freq']; dtype torch.float32; device cpu; shape [64]; bitwise == CPU recompute: True; after .to('mps') and back bitwise == CPU recompute: True; MPS recompute bitwise == CPU recompute: False (max abs diff 2.980e-08); bf16 round trip bitwise == : False
+zai-org_GLM-4-9B-0414: buffers ['inv_freq']; dtype torch.float32; device cpu; shape [32]; bitwise == CPU recompute: True; after .to('mps') and back bitwise == CPU recompute: True; MPS recompute bitwise == CPU recompute: False (max abs diff 7.451e-09); bf16 round trip bitwise == : False
+== 2. bfloat16 spacing (ulp) by magnitude; ulp(x) = 2^(floor(log2|x|) - 7)
+|x|=1.0: bf16(x)=1.0, next bf16 up=1.0078125, measured spacing=0.0078125, formula ulp=0.0078125, two ulp=0.015625
+|x|=4.0: bf16(x)=4.0, next bf16 up=4.03125, measured spacing=0.03125, formula ulp=0.03125, two ulp=0.0625
+|x|=8.0: bf16(x)=8.0, next bf16 up=8.0625, measured spacing=0.0625, formula ulp=0.0625, two ulp=0.125
+|x|=15.99: bf16(x)=16.0, next bf16 up=16.125, measured spacing=0.125, formula ulp=0.0625, two ulp=0.125
+|x|=16.0: bf16(x)=16.0, next bf16 up=16.125, measured spacing=0.125, formula ulp=0.125, two ulp=0.25
+|x|=20.0: bf16(x)=20.0, next bf16 up=20.125, measured spacing=0.125, formula ulp=0.125, two ulp=0.25
+|x|=31.99: bf16(x)=32.0, next bf16 up=32.25, measured spacing=0.25, formula ulp=0.125, two ulp=0.25
+|x|=32.0: bf16(x)=32.0, next bf16 up=32.25, measured spacing=0.25, formula ulp=0.25, two ulp=0.5
+|x|=50.0: bf16(x)=50.0, next bf16 up=50.25, measured spacing=0.25, formula ulp=0.25, two ulp=0.5
+|x|=64.0: bf16(x)=64.0, next bf16 up=64.5, measured spacing=0.5, formula ulp=0.5, two ulp=1.0
+== 3. generation keywords in the installed GenerationConfig
+scored-like config: disable_compile True | min_new_tokens None | min_length 0 | suppress_tokens None
+sizing-like config: min_new_tokens 1024 max_new_tokens 1024 | scored-like config unchanged: True
