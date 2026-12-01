@@ -1,0 +1,37 @@
+ADR-0033 addendum 2, draft 1: weight bytes by precision (arithmetic; nothing measured)
+limits: peak 34 GiB; batch rule 24 GiB; free margin 4 GiB; machine 48 GiB; other studies up to 12 GiB
+
+Qwen/Qwen2.5-0.5B-Instruct  (parameters 494,032,768; header tensors 290; tied output head: True)
+  2 bytes per parameter (bfloat16 or float16):     988,065,536 B =   0.99 GB =   0.92 GiB
+  4 bytes per parameter (float32):               1,976,131,072 B =   1.98 GB =   1.84 GiB
+  float32 weights against the 34 GiB peak cap:   below the cap by 32.16 GiB (weights alone; no activation, cache or framework byte counted)
+  float32 weights against the 24 GiB batch rule:  below by 22.16 GiB
+  float32 weights + 4 GiB free margin against 48 - 12 = 36 GiB: spare 30.16 GiB
+  16-bit weights against the 34 GiB peak cap:    below the cap by 33.08 GiB
+
+Qwen/Qwen2.5-1.5B-Instruct  (parameters 1,543,714,304; header tensors 338; tied output head: True)
+  2 bytes per parameter (bfloat16 or float16):   3,087,428,608 B =   3.09 GB =   2.88 GiB
+  4 bytes per parameter (float32):               6,174,857,216 B =   6.17 GB =   5.75 GiB
+  float32 weights against the 34 GiB peak cap:   below the cap by 28.25 GiB (weights alone; no activation, cache or framework byte counted)
+  float32 weights against the 24 GiB batch rule:  below by 18.25 GiB
+  float32 weights + 4 GiB free margin against 48 - 12 = 36 GiB: spare 26.25 GiB
+  16-bit weights against the 34 GiB peak cap:    below the cap by 31.12 GiB
+
+Qwen/Qwen2.5-7B-Instruct  (parameters 7,615,616,512; header tensors 339; tied output head: False)
+  2 bytes per parameter (bfloat16 or float16):  15,231,233,024 B =  15.23 GB =  14.19 GiB
+  4 bytes per parameter (float32):              30,462,466,048 B =  30.46 GB =  28.37 GiB
+  float32 weights against the 34 GiB peak cap:   below the cap by  5.63 GiB (weights alone; no activation, cache or framework byte counted)
+  float32 weights against the 24 GiB batch rule:  ABOVE by  4.37 GiB (no batch size, not even 1, can meet the rule)
+  float32 weights + 4 GiB free margin against 48 - 12 = 36 GiB: spare  3.63 GiB
+  16-bit weights against the 34 GiB peak cap:    below the cap by 19.81 GiB
+
+zai-org/GLM-4-9B-0414  (parameters 9,400,279,040; header tensors 523; tied output head: False)
+  2 bytes per parameter (bfloat16 or float16):  18,800,558,080 B =  18.80 GB =  17.51 GiB
+  4 bytes per parameter (float32):              37,601,116,160 B =  37.60 GB =  35.02 GiB
+  float32 weights against the 34 GiB peak cap:   ABOVE the cap by  1.02 GiB (weights alone; no activation, cache or framework byte counted)
+  float32 weights against the 24 GiB batch rule:  ABOVE by 11.02 GiB (no batch size, not even 1, can meet the rule)
+  float32 weights + 4 GiB free margin against 48 - 12 = 36 GiB: short by  3.02 GiB
+  16-bit weights against the 34 GiB peak cap:    below the cap by 16.49 GiB
+
+all four, 16-bit:   38,107,285,248 B =  38.11 GB =  35.49 GiB  (one model in memory at a time; the sum is not a requirement)
+all four, float32:  76,214,570,496 B =  76.21 GB =  70.98 GiB

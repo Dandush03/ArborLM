@@ -1,0 +1,17 @@
+torch 2.8.0 | mps available True | mps built True
+torch.amp.is_autocast_available('mps') = True
+torch.is_autocast_enabled('mps') = False
+torch.get_autocast_dtype('mps') = torch.float16
+torch.amp.is_autocast_available('cpu') = True
+torch.is_autocast_enabled('cpu') = False
+torch.get_autocast_dtype('cpu') = torch.bfloat16
+torch.get_float32_matmul_precision() = highest
+set_float32_matmul_precision docstring says 'only affects one native device type: CUDA': True
+inside autocast(mps, bf16): is_autocast_enabled('mps') = True
+inside autocast(cpu, bf16): is_autocast_enabled('cpu') = True
+after contexts: mps False cpu False
+torch.compiler.is_compiling() = False
+PYTORCH_ENABLE_MPS_FALLBACK in environ: False
+1-element bf16 tensor on mps: torch.bfloat16 mps:0
+toy: after .to('mps'): buffer torch.float32 mps:0 | param torch.bfloat16 mps:0
+toy: after .to(dtype=bfloat16): buffer torch.bfloat16 | named_buffers lists non-persistent: ['inv_freq'] | state_dict keys: ['w']

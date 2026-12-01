@@ -1,0 +1,9 @@
+# ADR-0033 addendum 2 (precision): approval record
+
+- **Approved by the human lead on 2026-12-01**, as draft 3 with the recommended option on each of its eight decisions. His words: "Approve all eight". Full record: `docs/reviews/m0-lineage-decision-2026-11-25/HUMAN_LEAD_WORDS_21.md` on `claude/m0-impl`.
+- Draft 3 as he approved it: commit `dd763298` on `claude/m0-spec`, SHA-256 of the text `fa5c27e58d6bebd9a752c24df5665ab4118c9c7dc9ec6a0dc4a8591ee0bc625c`. The approved text is that draft with its status line changed, in the commit that carries this record.
+- Checks: draft 1, `addendum2_review1/REVIEW.md` (approvable after required changes: 0 blocking, 7 required, 8 notes); draft 2, `addendum2_review2/REVIEW_RECHECK.md` (0 blocking, 5 required, 4 notes). Draft 3 applied the second check in the checker's wording and was not checked again.
+- The eight decisions as approved: (1) the addendum; (2) float16 is never acceptable in M0: bfloat16 or float32 only; (3) the one exception is `model.rotary_emb.inv_freq` at float32, exact dtype, device, shape and values; (4) the numerical check passes a prompt if the sequences are identical or, at the first difference, the token chosen on MPS has a CPU-reference logit within 2 bfloat16 units of the reference's maximum; all 32 prompts must pass; a failure returns to him; (5) memory and batch sizing on synthetic 2,048-token prompts forced to full length, a setting refused at every scored call; (6) the load-gate steps that touch no M0 item run first (loading, G-DTYPE-M0, the numerical check, the template check, sizing) while repeat identity waits; (7) ADR-0033 choice 10's memory numbers confirmed: 34 GiB peak, 24 GiB in the batch rule, 4 GiB free; (8) `attn_implementation="sdpa"`, passed explicitly and checked after load.
+- Authorised: the load-gate steps of decision 6 on the four models of set B. Not authorised: any step that scores an M0 item; any dataset fetch; any training.
+
+Astra review: NOT_PERFORMED
