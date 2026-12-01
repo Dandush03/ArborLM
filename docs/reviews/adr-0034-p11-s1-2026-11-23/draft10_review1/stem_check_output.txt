@@ -1,0 +1,2 @@
+banned lineages: 70
+registered part-A lineages sharing a stem with a banned lineage: []

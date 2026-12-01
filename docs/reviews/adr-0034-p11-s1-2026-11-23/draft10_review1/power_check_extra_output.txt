@@ -1,0 +1,8 @@
+public retention HOLDS per-test power at no true change, delta=0.03, d=0.0: 0.891 (needed for the conjunction: 0.956)
+public retention HOLDS per-test power at no true change, delta=0.03, d=0.01: 0.881 (needed for the conjunction: 0.956)
+public retention HOLDS per-test power at no true change, delta=0.03, d=0.03: 0.861 (needed for the conjunction: 0.956)
+every-cell factor alone, P(all five seed draws > -0.03) with sd 0.015: 0.891
+Tier 4 family-wise false AHEAD (Boole), draft's 0.012 per part: 0.072
+Tier 4 family-wise false AHEAD (Boole), P-in G=8 tau=0.05 (0.028): 0.121
+Tier 4 family-wise false AHEAD (Boole), P-in G=8 tau=0.10 (0.033): 0.135
+Tier 4 family-wise false AHEAD (Boole), P-in G=4 tau=0.10 (0.047): 0.178

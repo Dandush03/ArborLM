@@ -1,0 +1,65 @@
+== Part 1: the draft's normal approximation, reproduced
+half-width t*SE, d=0.20, n=1500:
+  public: 0.028
+  G=13: 0.028 / 0.031 / 0.041 / 0.066
+  G=8: 0.028 / 0.032 / 0.047 / 0.081
+  G=4: 0.031 / 0.039 / 0.067 / 0.122
+smallest lead for AHEAD, power 0.8, bound alone, (t+z0.8)*SE:
+  public: 0.040
+  G=13: 0.040 / 0.043 / 0.057 / 0.092
+  G=8: 0.040 / 0.045 / 0.066 / 0.112
+  G=4: 0.043 / 0.053 / 0.091 / 0.165
+largest tau for LEVEL within +-0.05 at power 0.8, zero true difference, d=0.20:
+  G=13: draft's one-sided z0.8 (gives power 0.60): 0.0368; two-sided z0.9 (power 0.80): 0.0217
+  G=8: draft's one-sided z0.8 (gives power 0.60): 0.0289; two-sided z0.9 (power 0.80): 0.0170
+  G=4: draft's one-sided z0.8 (gives power 0.60): 0.0163; two-sided z0.9 (power 0.80): 0.0066
+  public, power of LEVEL at zero difference: 0.893
+smallest gain read ACQUIRED (gamma_P=0.05), power 0.8, d=0.30, gamma+(t+z0.8)*SE, tau 0.02/0.05/0.10:
+  G=13: 0.099 / 0.112 / 0.145
+  G=8: 0.101 / 0.120 / 0.165
+  G=4: 0.109 / 0.144 / 0.217
+retention HOLDS at delta=0.03, no true change, per-test power Phi(delta/SE - t):
+  d=0.1: public: 0.760; G=13: 0.760/0.649/0.340; G=8: 0.760/0.590/0.250; G=4: 0.686/0.385/0.106
+  d=0.03: public: 0.944; G=13: 0.944/0.825/0.397; G=8: 0.944/0.747/0.278; G=4: 0.914/0.493/0.113
+  d=0.15: public: 0.640; G=13: 0.640/0.552/0.309; G=8: 0.640/0.507/0.233; G=4: 0.555/0.331/0.102
+  per-test power needed for a five-test conjunction at 0.8: independence 0.8^(1/5) = 0.9564 ; Boole 1-0.2/5 = 0.96
+largest tau for per-test power 0.96 at delta=0.05, d=0.15:
+  G=13: 0.0165
+  G=8: 0.0129
+  G=4: 0.0037
+  public per-test power at 0.05, d=0.15: 0.978  d=0.10: 0.995
+
+== Part 2: simulation of the registered estimator (CR1, t on min(4, G-1), seeds, every-cell)
+AHEAD on a gain part, d=0.20: smallest lead with power 0.8 [bound alone | with mu=0.03 and every cell > 0]; false AHEAD at lead 0 (full rule)
+  public/F-para: tau 0.0: 0.040 | 0.042; false 0.0120
+  G=13: tau 0.0: 0.040 | 0.043; false 0.0109; tau 0.02: 0.043 | 0.045; false 0.0150; tau 0.05: 0.058 | 0.058; false 0.0238; tau 0.1: 0.092 | 0.092; false 0.0265
+  G=12: tau 0.0: 0.040 | 0.043; false 0.0091; tau 0.02: 0.044 | 0.045; false 0.0132; tau 0.05: 0.059 | 0.059; false 0.0246; tau 0.1: 0.095 | 0.095; false 0.0272
+  G=11: tau 0.0: 0.040 | 0.043; false 0.0101; tau 0.02: 0.044 | 0.046; false 0.0156; tau 0.05: 0.061 | 0.061; false 0.0250; tau 0.1: 0.099 | 0.099; false 0.0293
+  G=8: tau 0.0: 0.040 | 0.043; false 0.0096; tau 0.02: 0.045 | 0.047; false 0.0155; tau 0.05: 0.066 | 0.066; false 0.0283; tau 0.1: 0.113 | 0.113; false 0.0331
+  G=7: tau 0.0: 0.040 | 0.043; false 0.0098; tau 0.02: 0.046 | 0.048; false 0.0171; tau 0.05: 0.070 | 0.070; false 0.0310; tau 0.1: 0.121 | 0.121; false 0.0357
+  G=6: tau 0.0: 0.040 | 0.043; false 0.0096; tau 0.02: 0.047 | 0.049; false 0.0182; tau 0.05: 0.074 | 0.074; false 0.0350; tau 0.1: 0.130 | 0.130; false 0.0413
+  G=4: tau 0.0: 0.044 | 0.046; false 0.0086; tau 0.02: 0.055 | 0.056; false 0.0183; tau 0.05: 0.093 | 0.093; false 0.0384; tau 0.1: 0.170 | 0.170; false 0.0473
+ACQUIRED (gamma_P=0.05; bound > gamma and every cell > gamma/2), d=0.30: smallest gain with power 0.8
+  G=13: tau 0.02: 0.100; tau 0.05: 0.113; tau 0.1: 0.146
+  G=12: tau 0.02: 0.100; tau 0.05: 0.114; tau 0.1: 0.148
+  G=11: tau 0.02: 0.100; tau 0.05: 0.115; tau 0.1: 0.152
+  G=8: tau 0.02: 0.101; tau 0.05: 0.121; tau 0.1: 0.166
+  G=7: tau 0.02: 0.102; tau 0.05: 0.124; tau 0.1: 0.174
+  G=6: tau 0.02: 0.103; tau 0.05: 0.128; tau 0.1: 0.182
+  G=4: tau 0.02: 0.111; tau 0.05: 0.147; tau 0.1: 0.222
+LEVEL WITHIN +-0.05 at zero true difference, d=0.20: power at tau=0, and the largest tau with power >= 0.8 (bisection)
+  public/F-para: power 0.887
+  G=13: power at tau 0 = 0.874; largest tau = 0.0193
+  G=12: power at tau 0 = 0.878; largest tau = 0.0189
+  G=11: power at tau 0 = 0.874; largest tau = 0.0174
+  G=8: power at tau 0 = 0.867; largest tau = 0.0147
+  G=7: power at tau 0 = 0.866; largest tau = 0.0135
+  G=6: power at tau 0 = 0.864; largest tau = 0.0123
+  G=4: power at tau 0 = 0.785; 0.8 not reached at any tau
+Retention HOLDS (lower bound > -delta and every cell > -delta), delta=0.03, no true change: per-test power
+  d=0.1: public/F-para 0.736; G=13 0.733/0.642/0.366; G=12 0.730/0.633/0.349; G=11 0.730/0.620/0.335; G=8 0.732/0.598/0.295; G=7 0.728/0.572/0.273; G=6 0.726/0.553/0.263; G=4 0.670/0.444/0.202
+  d=0.03: public/F-para 0.862; G=13 0.864/0.782/0.418; G=12 0.860/0.773/0.398; G=11 0.860/0.761/0.377; G=8 0.861/0.721/0.321; G=7 0.860/0.695/0.296; G=6 0.859/0.663/0.281; G=4 0.841/0.523/0.210
+  d=0.15: public/F-para 0.634; G=13 0.633/0.557/0.336; G=12 0.630/0.552/0.321; G=11 0.631/0.542/0.311; G=8 0.638/0.525/0.278; G=7 0.629/0.506/0.259; G=6 0.632/0.496/0.251; G=4 0.570/0.404/0.198
+False HOLDS when the true change is exactly -delta (-0.03), d=0.15 (should be <= 0.05):
+  public/F-para tau 0.0: 0.0193; G=13 tau 0.0: 0.0245; G=13 tau 0.05: 0.0248; G=13 tau 0.1: 0.0265; G=12 tau 0.0: 0.0228; G=12 tau 0.05: 0.0260; G=12 tau 0.1: 0.0273; G=11 tau 0.0: 0.0235; G=11 tau 0.05: 0.0267; G=11 tau 0.1: 0.0294; G=8 tau 0.0: 0.0275; G=8 tau 0.05: 0.0306; G=8 tau 0.1: 0.0331; G=7 tau 0.0: 0.0266; G=7 tau 0.05: 0.0331; G=7 tau 0.1: 0.0361; G=6 tau 0.0: 0.0284; G=6 tau 0.05: 0.0374; G=6 tau 0.1: 0.0411; G=4 tau 0.0: 0.0276; G=4 tau 0.05: 0.0422; G=4 tau 0.1: 0.0478
+Monte Carlo draws per configuration: 40000 ; seed 20261130
