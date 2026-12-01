@@ -1,0 +1,3 @@
+Qwen2.5-0.5B (head_dim 64, theta 1e6): inv_freq length 32; max relative error of bf16 inv_freq 3.65e-03; max rotary angle error over positions < 3072: 2.899 rad; at position 2047: 1.933 rad
+Qwen2.5-1.5B/7B (head_dim 128, theta 1e6): inv_freq length 64; max relative error of bf16 inv_freq 3.65e-03; max rotary angle error over positions < 3072: 3.546 rad; at position 2047: 2.364 rad
+GLM-4-9B-0414 (rotary dim 64 of 128, theta 1e4): inv_freq length 32; max relative error of bf16 inv_freq 3.65e-03; max rotary angle error over positions < 3072: 1.342 rad; at position 2047: 0.894 rad

@@ -1,0 +1,26 @@
+Qwen/Qwen2.5-0.5B-Instruct: header tensors 290; dtypes {'BF16': 290}; header params 494,032,768; config-derived params 494,032,768; config-derived tensors 290; lm_head.weight stored False; tie_word_embeddings True; inv_freq length 32
+  agrees with addendum and config: True; quantization_config in config.json: False; rope_scaling: None
+  float32 weights 1,976,131,072 B = 1.98 GB = 1.8404 GiB (addendum 1.84): True
+  34 GiB peak cap minus float32 weights: +32.1596 GiB; 24 GiB batch rule minus float32 weights: +22.1596 GiB
+  bfloat16 weights 0.9202 GiB; float32 CPU copy + MPS copy coexisting (a possible load transient, not measured): 3.68 GiB
+Qwen/Qwen2.5-1.5B-Instruct: header tensors 338; dtypes {'BF16': 338}; header params 1,543,714,304; config-derived params 1,543,714,304; config-derived tensors 338; lm_head.weight stored False; tie_word_embeddings True; inv_freq length 64
+  agrees with addendum and config: True; quantization_config in config.json: False; rope_scaling: None
+  float32 weights 6,174,857,216 B = 6.17 GB = 5.7508 GiB (addendum 5.75): True
+  34 GiB peak cap minus float32 weights: +28.2492 GiB; 24 GiB batch rule minus float32 weights: +18.2492 GiB
+  bfloat16 weights 2.8754 GiB; float32 CPU copy + MPS copy coexisting (a possible load transient, not measured): 11.50 GiB
+Qwen/Qwen2.5-7B-Instruct: header tensors 339; dtypes {'BF16': 339}; header params 7,615,616,512; config-derived params 7,615,616,512; config-derived tensors 339; lm_head.weight stored True; tie_word_embeddings False; inv_freq length 64
+  agrees with addendum and config: True; quantization_config in config.json: False; rope_scaling: None
+  float32 weights 30,462,466,048 B = 30.46 GB = 28.3704 GiB (addendum 28.37): True
+  34 GiB peak cap minus float32 weights: +5.6296 GiB; 24 GiB batch rule minus float32 weights: -4.3704 GiB
+  bfloat16 weights 14.1852 GiB; float32 CPU copy + MPS copy coexisting (a possible load transient, not measured): 56.74 GiB
+zai-org/GLM-4-9B-0414: header tensors 523; dtypes {'BF16': 523}; header params 9,400,279,040; config-derived params 9,400,279,040; config-derived tensors 523; lm_head.weight stored True; tie_word_embeddings False; inv_freq length 32
+  agrees with addendum and config: True; quantization_config in config.json: False; rope_scaling: None
+  float32 weights 37,601,116,160 B = 37.60 GB = 35.0188 GiB (addendum 35.02): True
+  34 GiB peak cap minus float32 weights: -1.0188 GiB; 24 GiB batch rule minus float32 weights: -11.0188 GiB
+  bfloat16 weights 17.5094 GiB; float32 CPU copy + MPS copy coexisting (a possible load transient, not measured): 70.04 GiB
+7B float32 under peak (GiB): auditor 5.63 / addendum 5.63: True
+7B float32 over batch rule (GiB): auditor 4.37 / addendum 4.37: True
+9B float32 over peak (GiB): auditor 1.02 / addendum 1.02: True
+7B float32 (GB): auditor 30.46 / addendum 30.46: True
+9B float32 (GB): auditor 37.6 / addendum 37.6: True
+FAILURES: 0
