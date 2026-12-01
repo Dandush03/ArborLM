@@ -1,0 +1,57 @@
+inputs (SHA-256):
+  map_of_record.json: 1ba6ddd520dfe6514dfd282883ce4bc84660b7dca1abfefdac58285dcab5809c
+  registration_record.json: 55fac375ee6e8d10a936f8685ab23b452b497020dac68d05b317bab1b084c170
+  partition_of_record.json: 750715d846a086f901ccf2525ab8c87c13f61b543f44e44dca2aeb0d401a37e9
+  status_record_v1.json: 46423504fe4d974936fbc8d480fabfbd91255adf2a588553d9e6244b2d272400
+
+per evaluation:
+eval  written  base_names  clusters_in_map  registered_lineages  registered_clusters(A+B)  registered_base_names  registered_ids_without_revision_suffix  borderline_groups_holding_a_registered_cluster(A+B)
+R1    122      43          25               6                    5 (4+1)               6                      1                                       2 (1+1)
+      yields: registered clusters / base names = 0.116; / written lineages = 0.041; groups / base names = 0.047; registered lineages / written = 0.049
+R2    44       44          37               15                   14 (8+6)               15                     15                                      7 (1+6)
+      yields: registered clusters / base names = 0.318; / written lineages = 0.318; groups / base names = 0.159; registered lineages / written = 0.341
+M1    95       38          23               23                   14 (8+6)               23                     1                                       7 (1+6)
+      yields: registered clusters / base names = 0.368; / written lineages = 0.147; groups / base names = 0.184; registered lineages / written = 0.242
+C1    84       40          34               21                   17 (13+4)               21                     2                                       5 (1+4)
+      yields: registered clusters / base names = 0.425; / written lineages = 0.202; groups / base names = 0.125; registered lineages / written = 0.250
+
+all four: written 345, base names 165 (summed over evaluations), global clusters in the map 92, registered lineages 65, distinct registered global clusters 43 (A 29, B 14), borderline groups holding a registered cluster 13
+  distinct registered global clusters / base names = 0.261; groups / base names = 0.079; registered lineages / written = 0.188
+  group sizes of the map (clusters per group): [57, 5, 2, 2, 1, 1] ... 30 groups
+  borderline pairs 99; links 294
+
+status record, counts by stage:
+{
+ "C1": {
+  "before the survivor list: final_checks": 1,
+  "before the survivor list: fix_round_4_manifest": 10,
+  "before the survivor list: lineage_module_table": 4,
+  "before the survivor list: no_single_committed_reason_found": 38,
+  "before the survivor list: superseded": 5,
+  "stage 1S, fresh run": 5
+ },
+ "M1": {
+  "before the survivor list: fix_round_4_manifest": 8,
+  "before the survivor list: lineage_module_table": 1,
+  "before the survivor list: no_single_committed_reason_found": 51,
+  "before the survivor list: superseded": 6,
+  "stage 1S, fresh run": 5,
+  "stage 4, capacity": 1
+ },
+ "R1": {
+  "before the survivor list: final_checks": 2,
+  "before the survivor list: fix_round_4_manifest": 25,
+  "before the survivor list: lineage_module_table": 9,
+  "before the survivor list: no_single_committed_reason_found": 48,
+  "before the survivor list: superseded": 28,
+  "stage 1S, fresh run": 4
+ },
+ "R2": {
+  "before the survivor list: final_checks": 2,
+  "before the survivor list: fix_round_4_manifest": 21,
+  "before the survivor list: no_single_committed_reason_found": 4,
+  "stage 1S, fresh run": 1,
+  "stage 4, capacity": 1
+ }
+}
+{"NOT REGISTERED": 280, "REGISTERED": 65}

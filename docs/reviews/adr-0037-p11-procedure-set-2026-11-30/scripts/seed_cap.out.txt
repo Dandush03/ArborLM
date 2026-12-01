@@ -1,0 +1,18 @@
+margin  sigma    bound_alone  every_cell_limit   (target for a five-test conjunction: 0.956; single test: 0.80)
+0.03    0.0050   1.0000       1.0000  
+0.03    0.0075   1.0000       0.9998  
+0.03    0.0100   0.9999       0.9933  
+0.03    0.0150   0.9748       0.8913  
+0.03    0.0212   0.8263       0.6644  
+0.03    0.0300   0.5797       0.4216  
+0.05    0.0050   1.0000       1.0000  
+0.05    0.0075   1.0000       1.0000  
+0.05    0.0100   1.0000       1.0000  
+0.05    0.0150   1.0000       0.9979  
+0.05    0.0212   0.9949       0.9550  
+0.05    0.0300   0.9163       0.7828  
+
+Seeds needed for the bound alone to reach 0.956 at margin 0.03 with unlimited items and clusters (t on n - 1):
+  sigma 0.015: 5 seeds (and every one of the 5 cells above -0.03 then has probability 0.891)
+  sigma 0.0212: 8 seeds (and every one of the 8 cells above -0.03 then has probability 0.520)
+  sigma 0.03: 13 seeds (and every one of the 13 cells above -0.03 then has probability 0.106)

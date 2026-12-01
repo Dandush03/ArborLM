@@ -1,0 +1,122 @@
+ADR-0037 draft 1 -- sizing_sim.py -- simulation on synthetic data, nothing measured
+reps per point 20000; Monte Carlo SE at 0.80 is 0.0028, at 0.956 0.0015
+
+== 0. Checks against the audited figures of ADR-0034 (STATISTICAL_JUSTIFICATION.md) ==
+AHEAD, item unit (tau 0, n 1500), lead 0.04: audit 0.758: mine 0.7599
+AHEAD, item unit, lead 0.05: audit 0.9255: mine 0.9255
+AHEAD, item unit, lead 0: audit 0.0118: mine 0.0116
+AHEAD, G 13, tau 0.05, lead 0.057, n 1500: audit 0.793: mine 0.7914
+AHEAD, G 8, tau 0.05, lead 0.066: audit 0.797: mine 0.7901
+AHEAD, G 4, tau 0.05, lead 0.091: audit 0.788: mine 0.7816
+HOLDS 0.03, item unit, d 0.03, true 0: audit 0.860: mine 0.8629
+HOLDS 0.03, item unit, d 0.10, true 0: audit 0.737: mine 0.7369
+
+== 1. Clusters needed under the five-seed rule, sigma = 0.015 ==
+Each cell: items per cluster m = 100 / 300 / 1000.  'none' = the power target is not reached at any G
+(either the limit G -> infinity is under the target, or G = 10,000 is).  cap = power as G -> infinity.
+G is searched on a grid (steps of 1 to 30, 2 to 60, 5 to 100, 10 to 200, 25 to 500, 50 to 1000).
+
+-- acquired gain 0.10 (gamma 0.05)  [d = 0.3] --
+  tau 0.03: power 0.80: 17/9/6             power 0.956: 34/16/11           cap 1.000/1.000/1.000
+  tau 0.05: power 0.80: 24/15/13           power 0.956: 46/30/24           cap 1.000/1.000/1.000
+  tau 0.10: power 0.80: 56/48/46           power 0.956: 110/95/85          cap 1.000/1.000/1.000
+
+-- acquired gain 0.15 (gamma 0.05)  [d = 0.3] --
+  tau 0.03: power 0.80: 5/4/3              power 0.956: 7/5/4              cap 1.000/1.000/1.000
+  tau 0.05: power 0.80: 6/4/4              power 0.956: 10/7/6             cap 1.000/1.000/1.000
+  tau 0.10: power 0.80: 13/11/10           power 0.956: 22/19/18           cap 1.000/1.000/1.000
+
+-- acquired gain 0.25 (gamma 0.05)  [d = 0.3] --
+  tau 0.03: power 0.80: 3/3/3              power 0.956: 4/3/3              cap 1.000/1.000/1.000
+  tau 0.05: power 0.80: 3/3/3              power 0.956: 4/3/3              cap 1.000/1.000/1.000
+  tau 0.10: power 0.80: 4/4/4              power 0.956: 6/5/5              cap 1.000/1.000/1.000
+
+-- holds margin 0.03, true change 0, d 0.10  [d = 0.1] --
+  tau 0.03: power 0.80: 44/28/23           power 0.956: none/none/none     cap 0.888/0.889/0.893
+  tau 0.05: power 0.80: 75/65/58           power 0.956: none/none/none     cap 0.887/0.891/0.891
+  tau 0.10: power 0.80: 250/250/225        power 0.956: none/none/none     cap 0.892/0.884/0.887
+
+-- holds margin 0.03, true change 0, d 0.03  [d = 0.03] --
+  tau 0.03: power 0.80: 26/23/22           power 0.956: none/none/none     cap 0.886/0.883/0.891
+  tau 0.05: power 0.80: 65/58/56           power 0.956: none/none/none     cap 0.888/0.892/0.887
+  tau 0.10: power 0.80: 225/225/225        power 0.956: none/none/none     cap 0.893/0.891/0.890
+
+-- holds margin 0.05 (ADR-0034 rho), true change 0, d 0.10  [d = 0.1] --
+  tau 0.03: power 0.80: 9/6/5              power 0.956: 17/12/9            cap 0.998/0.998/0.998
+  tau 0.05: power 0.80: 15/13/12           power 0.956: 32/25/23           cap 0.999/0.998/0.998
+  tau 0.10: power 0.80: 48/44/44           power 0.956: 95/90/90           cap 0.998/0.998/0.998
+
+-- fails margin 0.03, true drop 0.05  [d = 0.1] --
+  tau 0.03: power 0.80: none/none/none     power 0.956: none/none/none     cap 0.788/0.785/0.786
+  tau 0.05: power 0.80: none/none/none     power 0.956: none/none/none     cap 0.788/0.795/0.780
+  tau 0.10: power 0.80: none/none/none     power 0.956: none/none/none     cap 0.794/0.785/0.788
+
+-- fails margin 0.03, true drop 0.10  [d = 0.1] --
+  tau 0.03: power 0.80: 5/4/4              power 0.956: 8/5/5              cap 1.000/1.000/1.000
+  tau 0.05: power 0.80: 8/6/6              power 0.956: 13/11/10           cap 1.000/1.000/1.000
+  tau 0.10: power 0.80: 22/21/21           power 0.956: 40/38/38           cap 1.000/1.000/1.000
+
+-- fails margin 0.03, true drop 0.15  [d = 0.1] --
+  tau 0.03: power 0.80: 3/3/3              power 0.956: 4/3/3              cap 1.000/1.000/1.000
+  tau 0.05: power 0.80: 4/4/3              power 0.956: 5/5/4              cap 1.000/1.000/1.000
+  tau 0.10: power 0.80: 8/7/7              power 0.956: 13/12/12           cap 1.000/1.000/1.000
+
+-- fails margin 0.03, true drop 0.25  [d = 0.1] --
+  tau 0.03: power 0.80: 3/2/2              power 0.956: 3/3/3              cap 1.000/1.000/1.000
+  tau 0.05: power 0.80: 3/3/3              power 0.956: 3/3/3              cap 1.000/1.000/1.000
+  tau 0.10: power 0.80: 4/4/4              power 0.956: 5/5/5              cap 1.000/1.000/1.000
+
+-- ahead lead 0.03 (mu 0.03)  [d = 0.2] --
+  tau 0.03: power 0.80: none/none/none     power 0.956: none/none/none     cap 0.489/0.484/0.484
+  tau 0.05: power 0.80: none/none/none     power 0.956: none/none/none     cap 0.484/0.484/0.489
+  tau 0.10: power 0.80: none/none/none     power 0.956: none/none/none     cap 0.483/0.488/0.489
+
+-- ahead lead 0.05  [d = 0.2] --
+  tau 0.03: power 0.80: 13/8/6             power 0.956: 36/21/14           cap 0.997/0.996/0.997
+  tau 0.05: power 0.80: 20/15/13           power 0.956: 54/40/34           cap 0.997/0.995/0.996
+  tau 0.10: power 0.80: 52/46/44           power 0.956: 150/130/120        cap 0.996/0.997/0.997
+
+-- ahead lead 0.10  [d = 0.2] --
+  tau 0.03: power 0.80: 4/3/3              power 0.956: 6/4/4              cap 1.000/1.000/1.000
+  tau 0.05: power 0.80: 5/4/4              power 0.956: 8/6/5              cap 1.000/1.000/1.000
+  tau 0.10: power 0.80: 12/11/10           power 0.956: 20/18/17           cap 1.000/1.000/1.000
+
+-- ahead lead 0.15  [d = 0.2] --
+  tau 0.03: power 0.80: 3/3/3              power 0.956: 4/3/3              cap 1.000/1.000/1.000
+  tau 0.05: power 0.80: 4/3/3              power 0.956: 5/4/4              cap 1.000/1.000/1.000
+  tau 0.10: power 0.80: 5/5/5              power 0.956: 9/8/8              cap 1.000/1.000/1.000
+
+-- ahead lead 0.25  [d = 0.2] --
+  tau 0.03: power 0.80: 3/2/2              power 0.956: 3/3/3              cap 1.000/1.000/1.000
+  tau 0.05: power 0.80: 3/3/3              power 0.956: 3/3/3              cap 1.000/1.000/1.000
+  tau 0.10: power 0.80: 4/3/3              power 0.956: 4/4/4              cap 1.000/1.000/1.000
+
+-- level +/-0.05, true difference 0  [d = 0.2] --
+  tau 0.03: power 0.80: 18/10/7            power 0.956: 32/18/12           cap 1.000/1.000/1.000
+  tau 0.05: power 0.80: 28/20/17           power 0.956: 48/34/29           cap 1.000/1.000/1.000
+  tau 0.10: power 0.80: 75/65/65           power 0.956: 130/110/110        cap 1.000/1.000/1.000
+
+== 2. Sensitivity to the seed spread (m = 300) ==
+-- holds margin 0.03, true change 0, d 0.10 --
+  sigma 0.0   : tau 0.03: 0.80 -> 13     0.956 -> 21     cap 1.000 | tau 0.05: 0.80 -> 29     0.956 -> 48     cap 1.000 | tau 0.10: 0.80 -> 110    0.956 -> 170    cap 1.000 | 
+  sigma 0.015 : tau 0.03: 0.80 -> 28     0.956 -> none   cap 0.889 | tau 0.05: 0.80 -> 65     0.956 -> none   cap 0.891 | tau 0.10: 0.80 -> 250    0.956 -> none   cap 0.884 | 
+  sigma 0.0212: tau 0.03: 0.80 -> none   0.956 -> none   cap 0.653 | tau 0.05: 0.80 -> none   0.956 -> none   cap 0.656 | tau 0.10: 0.80 -> none   0.956 -> none   cap 0.663 | 
+  sigma 0.03  : tau 0.03: 0.80 -> none   0.956 -> none   cap 0.406 | tau 0.05: 0.80 -> none   0.956 -> none   cap 0.409 | tau 0.10: 0.80 -> none   0.956 -> none   cap 0.403 | 
+-- ahead lead 0.05 --
+  sigma 0.0   : tau 0.03: 0.80 -> 7      0.956 -> 13     cap 1.000 | tau 0.05: 0.80 -> 12     0.956 -> 24     cap 1.000 | tau 0.10: 0.80 -> 38     0.956 -> 80     cap 1.000 | 
+  sigma 0.015 : tau 0.03: 0.80 -> 8      0.956 -> 21     cap 0.996 | tau 0.05: 0.80 -> 15     0.956 -> 40     cap 0.995 | tau 0.10: 0.80 -> 46     0.956 -> 130    cap 0.997 | 
+  sigma 0.0212: tau 0.03: 0.80 -> 10     0.956 -> none   cap 0.944 | tau 0.05: 0.80 -> 19     0.956 -> none   cap 0.946 | tau 0.10: 0.80 -> 65     0.956 -> none   cap 0.944 | 
+  sigma 0.03  : tau 0.03: 0.80 -> none   0.956 -> none   cap 0.759 | tau 0.05: 0.80 -> none   0.956 -> none   cap 0.762 | tau 0.10: 0.80 -> none   0.956 -> none   cap 0.764 | 
+
+== 3. Power at fixed G for the retention reading (holds, margin 0.03, true change 0, d 0.10, m 300, sigma 0.015) ==
+  tau 0.03: G=8: 0.516  G=13: 0.644  G=20: 0.749  G=30: 0.816  G=40: 0.839  G=60: 0.859  G=100: 0.874  G=200: 0.885  
+  tau 0.05: G=8: 0.302  G=13: 0.412  G=20: 0.526  G=30: 0.644  G=40: 0.723  G=60: 0.789  G=100: 0.844  G=200: 0.867  
+  tau 0.10: G=8: 0.137  G=13: 0.169  G=20: 0.213  G=30: 0.280  G=40: 0.353  G=60: 0.467  G=100: 0.619  G=200: 0.784  
+
+== 4. Power at fixed G for AHEAD (lead 0.05 and 0.10, d 0.20, m 300, sigma 0.015) ==
+  lead 0.05 tau 0.03: G=8: 0.832  G=13: 0.927  G=20: 0.962  G=30: 0.977  G=40: 0.981  G=60: 0.988  G=100: 0.992  
+  lead 0.05 tau 0.05: G=8: 0.606  G=13: 0.776  G=20: 0.893  G=30: 0.941  G=40: 0.960  G=60: 0.975  G=100: 0.986  
+  lead 0.05 tau 0.10: G=8: 0.262  G=13: 0.358  G=20: 0.494  G=30: 0.639  G=40: 0.750  G=60: 0.880  G=100: 0.944  
+  lead 0.10 tau 0.03: G=8: 1.000  G=13: 1.000  G=20: 1.000  G=30: 1.000  G=40: 1.000  G=60: 1.000  G=100: 1.000  
+  lead 0.10 tau 0.05: G=8: 0.991  G=13: 1.000  G=20: 1.000  G=30: 1.000  G=40: 1.000  G=60: 1.000  G=100: 1.000  
+  lead 0.10 tau 0.10: G=8: 0.712  G=13: 0.885  G=20: 0.975  G=30: 0.997  G=40: 1.000  G=60: 1.000  G=100: 1.000  

@@ -1,0 +1,182 @@
+ADR-0037 draft 2 -- d2_run_cost.py -- arithmetic on ASSUMED rates; nothing measured
+
+== 0. Checks against ADR-0034 draft 12 section 13.1 ==
+Tier 4, U 1,000: training 9.35 worked 36.33 direct 4.36 total 52.05  (ADR-0034: 9.3, 36.3, 4.4, 52.0)
+Tier 4, U 500: total 47.37  (ADR-0034: 47.4)
+Tier 4, U 1,000, held-out 500 scored, treatment B: 56.45  (draft 10: 56.5)
+Tier 4, U 1,000, with the composition block: 53.92  (ADR-0034: 53.9)
+all four reproduce
+
+== 1. The run on this set: hours (bound in days) [fits 59.4 h = 6 days?] ==
+K seeds | teach+held clusters | items/cluster | U | treatment A | treatment B
+5    20+20  m 50   U 1000  A   50.8 h ( 5.20 d) fits | B   53.2 h ( 5.43 d) fits
+5    20+20  m 50   U 500   A   46.1 h ( 4.77 d) fits | B   48.6 h ( 5.00 d) fits
+5    20+20  m 75   U 1000  A   61.6 h ( 6.21 d) NO   | B   65.3 h ( 6.54 d) NO
+5    20+20  m 75   U 500   A   57.0 h ( 5.77 d) fits | B   60.6 h ( 6.11 d) NO
+5    20+20  m 100  U 1000  A   72.5 h ( 7.21 d) NO   | B   77.3 h ( 7.66 d) NO
+5    20+20  m 100  U 500   A   67.8 h ( 6.78 d) NO   | B   72.6 h ( 7.23 d) NO
+5    20+20  m 300  U 1000  A  159.1 h (15.23 d) NO   | B  173.7 h (16.58 d) NO
+5    20+20  m 300  U 500   A  154.5 h (14.80 d) NO   | B  169.0 h (16.15 d) NO
+5    20+0   m 50   U 1000  A   44.4 h ( 4.61 d) fits | B   44.4 h ( 4.61 d) fits
+5    20+0   m 50   U 500   A   39.7 h ( 4.18 d) fits | B   39.7 h ( 4.18 d) fits
+5    20+0   m 75   U 1000  A   52.0 h ( 5.32 d) fits | B   52.0 h ( 5.32 d) fits
+5    20+0   m 75   U 500   A   47.4 h ( 4.89 d) fits | B   47.4 h ( 4.89 d) fits
+5    20+0   m 100  U 1000  A   59.7 h ( 6.03 d) NO   | B   59.7 h ( 6.03 d) NO
+5    20+0   m 100  U 500   A   55.0 h ( 5.59 d) fits | B   55.0 h ( 5.59 d) fits
+5    20+0   m 300  U 1000  A  120.8 h (11.68 d) NO   | B  120.8 h (11.68 d) NO
+5    20+0   m 300  U 500   A  116.1 h (11.25 d) NO   | B  116.1 h (11.25 d) NO
+10   20+20  m 50   U 1000  A   92.5 h ( 9.07 d) NO   | B   97.4 h ( 9.52 d) NO
+10   20+20  m 50   U 500   A   83.2 h ( 8.21 d) NO   | B   88.1 h ( 8.66 d) NO
+10   20+20  m 75   U 1000  A  112.4 h (10.91 d) NO   | B  119.7 h (11.58 d) NO
+10   20+20  m 75   U 500   A  103.1 h (10.04 d) NO   | B  110.4 h (10.72 d) NO
+10   20+20  m 100  U 1000  A  132.2 h (12.74 d) NO   | B  142.0 h (13.64 d) NO
+10   20+20  m 100  U 500   A  122.9 h (11.88 d) NO   | B  132.7 h (12.78 d) NO
+10   20+20  m 300  U 1000  A  291.1 h (27.46 d) NO   | B  320.3 h (30.16 d) NO
+10   20+20  m 300  U 500   A  281.8 h (26.60 d) NO   | B  311.0 h (29.30 d) NO
+10   20+0   m 50   U 1000  A   80.9 h ( 7.99 d) NO   | B   80.9 h ( 7.99 d) NO
+10   20+0   m 50   U 500   A   71.6 h ( 7.13 d) NO   | B   71.6 h ( 7.13 d) NO
+10   20+0   m 75   U 1000  A   95.0 h ( 9.29 d) NO   | B   95.0 h ( 9.29 d) NO
+10   20+0   m 75   U 500   A   85.7 h ( 8.43 d) NO   | B   85.7 h ( 8.43 d) NO
+10   20+0   m 100  U 1000  A  109.0 h (10.60 d) NO   | B  109.0 h (10.60 d) NO
+10   20+0   m 100  U 500   A   99.8 h ( 9.74 d) NO   | B   99.8 h ( 9.74 d) NO
+10   20+0   m 300  U 1000  A  221.5 h (21.01 d) NO   | B  221.5 h (21.01 d) NO
+10   20+0   m 300  U 500   A  212.2 h (20.15 d) NO   | B  212.2 h (20.15 d) NO
+20   20+20  m 50   U 1000  A  176.0 h (16.79 d) NO   | B  185.7 h (17.69 d) NO
+20   20+20  m 50   U 500   A  157.4 h (15.08 d) NO   | B  167.1 h (15.98 d) NO
+20   20+20  m 75   U 1000  A  213.9 h (20.30 d) NO   | B  228.5 h (21.65 d) NO
+20   20+20  m 75   U 500   A  195.3 h (18.59 d) NO   | B  209.9 h (19.94 d) NO
+20   20+20  m 100  U 1000  A  251.8 h (23.81 d) NO   | B  271.2 h (25.61 d) NO
+20   20+20  m 100  U 500   A  233.3 h (22.10 d) NO   | B  252.7 h (23.90 d) NO
+20   20+20  m 300  U 1000  A  555.1 h (51.90 d) NO   | B  613.5 h (57.30 d) NO
+20   20+20  m 300  U 500   A  536.6 h (50.18 d) NO   | B  594.9 h (55.59 d) NO
+20   20+0   m 50   U 1000  A  153.9 h (14.75 d) NO   | B  153.9 h (14.75 d) NO
+20   20+0   m 50   U 500   A  135.4 h (13.04 d) NO   | B  135.4 h (13.04 d) NO
+20   20+0   m 75   U 1000  A  180.8 h (17.25 d) NO   | B  180.8 h (17.25 d) NO
+20   20+0   m 75   U 500   A  162.3 h (15.53 d) NO   | B  162.3 h (15.53 d) NO
+20   20+0   m 100  U 1000  A  207.8 h (19.74 d) NO   | B  207.8 h (19.74 d) NO
+20   20+0   m 100  U 500   A  189.2 h (18.02 d) NO   | B  189.2 h (18.02 d) NO
+20   20+0   m 300  U 1000  A  423.0 h (39.67 d) NO   | B  423.0 h (39.67 d) NO
+20   20+0   m 300  U 500   A  404.5 h (37.95 d) NO   | B  404.5 h (37.95 d) NO
+
+== 2. Largest items per cluster that fits 59.4 h, five seeds, treatment B (A in brackets) ==
+20+20 clusters, U 1000, composition block no : 62 (69)
+20+20 clusters, U 1000, composition block yes: 58 (65)
+20+20 clusters, U 500, composition block no : 72 (80)
+20+20 clusters, U 500, composition block yes: 69 (77)
+20+0 clusters, U 1000, composition block no : 99 (99)
+20+0 clusters, U 1000, composition block yes: 92 (92)
+20+0 clusters, U 500, composition block no : 114 (114)
+20+0 clusters, U 500, composition block yes: 109 (109)
+13+13 clusters, U 1000, composition block no : 96 (107)
+13+13 clusters, U 1000, composition block yes: 90 (100)
+13+13 clusters, U 500, composition block no : 111 (124)
+13+13 clusters, U 500, composition block yes: 106 (118)
+30+30 clusters, U 1000, composition block no : 41 (46)
+30+30 clusters, U 1000, composition block yes: 39 (43)
+30+30 clusters, U 500, composition block no : 48 (53)
+30+30 clusters, U 500, composition block yes: 46 (51)
+40+40 clusters, U 1000, composition block no : 31 (34)
+40+40 clusters, U 1000, composition block yes: 29 (32)
+40+40 clusters, U 500, composition block no : 36 (40)
+40+40 clusters, U 500, composition block yes: 34 (38)
+
+== 3. Rate sensitivity at 20+20, 50 items per cluster, U 1,000, treatment B: every variable rate x f ==
+f 0.5  :   27.6 h fits
+f 0.75 :   40.4 h fits
+f 1.0  :   53.2 h fits
+f 1.1  :   58.3 h fits
+f 1.25 :   66.0 h NO
+f 1.5  :   78.8 h NO
+f 2.5  :  130.1 h NO
+admissible up to f = 1.121
+at U 500: 48.6 h; admissible up to f = 1.233
+
+== 4. The seed levers on this set (retention at 0.03): hours at the taught counts the reviewer gives ==
+lever | K runs per arm | taught + held-out | m | U | treatment B hours (days)
+seed-averaged cells b=2 (sigma 0.015), tau 0.03    K 10   38+0   m 50   U 1000    106.2 h ( 10.3 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.03    K 10   38+0   m 50   U 500      96.9 h (  9.5 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.03    K 10   38+0   m 300  U 1000    373.4 h ( 35.1 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.03    K 10   38+0   m 300  U 500     364.1 h ( 34.2 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.03    K 10   38+20  m 50   U 1000    122.7 h ( 11.9 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.03    K 10   38+20  m 50   U 500     113.4 h ( 11.0 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.03    K 10   38+20  m 300  U 1000    472.2 h ( 44.2 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.03    K 10   38+20  m 300  U 500     462.9 h ( 43.4 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.05    K 10   88+0   m 50   U 1000    176.5 h ( 16.8 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.05    K 10   88+0   m 50   U 500     167.2 h ( 16.0 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.05    K 10   88+0   m 300  U 1000    795.3 h ( 74.1 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.05    K 10   88+0   m 300  U 500     786.0 h ( 73.3 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.05    K 10   88+20  m 50   U 1000    193.0 h ( 18.4 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.05    K 10   88+20  m 50   U 500     183.7 h ( 17.5 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.05    K 10   88+20  m 300  U 1000    894.0 h ( 83.3 d) NO
+seed-averaged cells b=2 (sigma 0.015), tau 0.05    K 10   88+20  m 300  U 500     884.8 h ( 82.4 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.03   K 20   40+0   m 50   U 1000    207.8 h ( 19.7 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.03   K 20   40+0   m 50   U 500     189.2 h ( 18.0 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.03   K 20   40+0   m 300  U 1000    746.0 h ( 69.6 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.03   K 20   40+0   m 300  U 500     727.4 h ( 67.9 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.03   K 20   40+20  m 50   U 1000    239.5 h ( 22.7 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.03   K 20   40+20  m 50   U 500     221.0 h ( 21.0 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.03   K 20   40+20  m 300  U 1000    936.4 h ( 87.2 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.03   K 20   40+20  m 300  U 500     917.8 h ( 85.5 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.05   K 20   90+0   m 50   U 1000    342.3 h ( 32.2 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.05   K 20   90+0   m 50   U 500     323.8 h ( 30.5 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.05   K 20   90+0   m 300  U 1000   1553.2 h (144.3 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.05   K 20   90+0   m 300  U 500    1534.7 h (142.6 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.05   K 20   90+20  m 50   U 1000    374.0 h ( 35.1 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.05   K 20   90+20  m 50   U 500     355.5 h ( 33.4 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.05   K 20   90+20  m 300  U 1000   1743.7 h (161.9 d) NO
+seed-averaged cells b=4 (sigma 0.0212), tau 0.05   K 20   90+20  m 300  U 500    1725.1 h (160.2 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.03      K 10   29+0   m 50   U 1000     93.6 h (  9.2 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.03      K 10   29+0   m 50   U 500      84.3 h (  8.3 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.03      K 10   29+0   m 300  U 1000    297.5 h ( 28.0 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.03      K 10   29+0   m 300  U 500     288.2 h ( 27.2 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.03      K 10   29+20  m 50   U 1000    110.0 h ( 10.7 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.03      K 10   29+20  m 50   U 500     100.7 h (  9.8 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.03      K 10   29+20  m 300  U 1000    396.2 h ( 37.2 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.03      K 10   29+20  m 300  U 500     386.9 h ( 36.3 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.05      K 10   62+0   m 50   U 1000    140.0 h ( 13.5 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.05      K 10   62+0   m 50   U 500     130.7 h ( 12.6 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.05      K 10   62+0   m 300  U 1000    575.9 h ( 53.8 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.05      K 10   62+0   m 300  U 500     566.6 h ( 53.0 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.05      K 10   62+20  m 50   U 1000    156.4 h ( 15.0 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.05      K 10   62+20  m 50   U 500     147.1 h ( 14.1 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.05      K 10   62+20  m 300  U 1000    674.7 h ( 63.0 d) NO
+bound alone, 10 seeds (sigma 0.015), tau 0.05      K 10   62+20  m 300  U 500     665.4 h ( 62.1 d) NO
+seed-averaged cells b=2 at the drafter's own counts for 50 and 100 items per cluster (d2_sizing_items.py), taught part only and with 20 held-out:
+  K 10  91+0   m 50  : U 1,000   180.8 h ( 17.2 d), U 500   171.5 h ( 16.4 d)
+  K 10  91+20  m 50  : U 1,000   197.2 h ( 18.8 d), U 500   187.9 h ( 17.9 d)
+  K 10 141+0   m 50  : U 1,000   251.1 h ( 23.7 d), U 500   241.8 h ( 22.9 d)
+  K 10 141+20  m 50  : U 1,000   267.5 h ( 25.3 d), U 500   258.2 h ( 24.4 d)
+  K 10  60+0   m 100 : U 1,000   221.5 h ( 21.0 d), U 500   212.2 h ( 20.2 d)
+  K 10  60+20  m 100 : U 1,000   254.5 h ( 24.1 d), U 500   245.2 h ( 23.2 d)
+  K 10 110+0   m 100 : U 1,000   362.2 h ( 34.0 d), U 500   352.9 h ( 33.2 d)
+  K 10 110+20  m 100 : U 1,000   395.1 h ( 37.1 d), U 500   385.8 h ( 36.2 d)
+  K 10  39+0   m 300 : U 1,000   381.9 h ( 35.9 d), U 500   372.6 h ( 35.0 d)
+  K 10  39+20  m 300 : U 1,000   480.6 h ( 45.0 d), U 500   471.3 h ( 44.1 d)
+  K 10  87+0   m 300 : U 1,000   786.9 h ( 73.4 d), U 500   777.6 h ( 72.5 d)
+  K 10  87+20  m 300 : U 1,000   885.6 h ( 82.5 d), U 500   876.3 h ( 81.6 d)
+retention at margin 0.05 at the translated 0.956, five seeds, the drafter's counts (tau 0.03 / 0.05), taught + 20 held-out and taught + as many held-out:
+  K 5  25+0   m 50  : U 1,000   48.2 h fits, U 500   43.6 h fits
+  K 5  25+20  m 50  : U 1,000   57.0 h fits, U 500   52.4 h fits
+  K 5  25+25  m 50  : U 1,000   59.2 h fits, U 500   54.6 h fits
+  K 5  40+0   m 50  : U 1,000   59.7 h NO  , U 500   55.0 h fits
+  K 5  40+20  m 50  : U 1,000   68.5 h NO  , U 500   63.8 h NO
+  K 5  40+40  m 50  : U 1,000   77.3 h NO  , U 500   72.6 h NO
+  K 5  17+0   m 100 : U 1,000   55.1 h fits, U 500   50.4 h fits
+  K 5  17+20  m 100 : U 1,000   72.7 h NO  , U 500   68.1 h NO
+  K 5  17+17  m 100 : U 1,000   70.1 h NO  , U 500   65.4 h NO
+  K 5  30+0   m 100 : U 1,000   75.0 h NO  , U 500   70.3 h NO
+  K 5  30+20  m 100 : U 1,000   92.6 h NO  , U 500   87.9 h NO
+  K 5  30+30  m 100 : U 1,000  101.4 h NO  , U 500   96.7 h NO
+on ADR-0034's own 1,500-item part, no held-out part (the reviewer's column):
+  K 5  : U 1,000   52.0 h, U 500   47.4 h
+  K 6  : U 1,000   60.6 h, U 500   55.0 h
+  K 7  : U 1,000   69.2 h, U 500   62.7 h
+  K 10 : U 1,000   95.0 h, U 500   85.7 h
+  K 15 : U 1,000  137.9 h, U 500  124.0 h
+  K 20 : U 1,000  180.8 h, U 500  162.3 h
+
+== 5. The every-cell ceiling, exact: P(all K cells above -0.03 | no change, unlimited clusters and items) = Phi(0.03/sigma)^K ==
+sigma 0.015: K=5: 0.891  K=7: 0.851  K=10: 0.794  K=15: 0.708  K=20: 0.631
+sigma 0.0212: K=5: 0.664  K=7: 0.564  K=10: 0.441  K=15: 0.293  K=20: 0.195
+margin 0.05, sigma 0.015, K 5: 0.9979 ; sigma 0.0212: 0.955
+five seed-averaged cells, cell spread sigma/sqrt(b): sigma 0.015 b=2: 0.988  sigma 0.015 b=3: 0.999  sigma 0.015 b=4: 1.000  sigma 0.0212 b=2: 0.892  sigma 0.0212 b=3: 0.965  sigma 0.0212 b=4: 0.988
